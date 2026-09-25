@@ -1,0 +1,38 @@
+import { describe, expect, it } from 'vitest'
+
+import { parsePendingNotificationPage } from './parsePendingNotificationPage'
+
+describe('parsePendingNotificationPage', () => {
+  it('maps pending items with the pending state and their expiration date', () => {
+    const result = parsePendingNotificationPage({
+      items: [
+        {
+          identifier: 'N200000001',
+          concept: 'REGULARIZACION AUTONOMOS',
+          emitterEntity: 'Tesoreria General de la Seguridad Social',
+          availabilityDate: '2026-01-28T00:15:25+01:00',
+          expirationDate: '2026-02-07T00:15:25+01:00',
+          nifTitular: '12345678Z',
+        },
+      ],
+    })
+    expect(result).toEqual([
+      {
+        id: 'N200000001',
+        subject: 'REGULARIZACION AUTONOMOS',
+        issuer: 'Tesoreria General de la Seguridad Social',
+        holderNif: '12345678Z',
+        holderName: undefined,
+        createdAt: '2026-01-28T00:15:25+01:00',
+        expiresAt: '2026-02-07T00:15:25+01:00',
+        state: 'pending',
+        kind: undefined,
+        source: 'tgss',
+      },
+    ])
+  })
+
+  it('returns an empty list for a response with no items', () => {
+    expect(parsePendingNotificationPage({})).toEqual([])
+  })
+})
