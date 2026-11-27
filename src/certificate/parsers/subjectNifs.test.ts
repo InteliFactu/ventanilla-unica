@@ -6,14 +6,14 @@ describe('subjectNifs', () => {
   it('reads the holder and the represented entity', () => {
     expect(
       subjectNifs(
-        'serialNumber=IDCES-00000000T\nGN=ANA\norganizationIdentifier=VATES-E00000059\nO=EJEMPLO HOSTELERIA E.S.P.J.',
+        'serialNumber=IDCES-00000003A\nGN=ANA\norganizationIdentifier=VATES-E00000059\nO=EJEMPLO HOSTELERIA E.S.P.J.',
       ),
-    ).toEqual(['00000000T', 'E00000059'])
+    ).toEqual(['00000003A', 'E00000059'])
   })
 
   it('reads a natural person alone', () => {
-    expect(subjectNifs('C=ES\nserialNumber=IDCES-12345678Z\nCN=X')).toEqual([
-      '12345678Z',
+    expect(subjectNifs('C=ES\nserialNumber=IDCES-00000001R\nCN=X')).toEqual([
+      '00000001R',
     ])
   })
 })
