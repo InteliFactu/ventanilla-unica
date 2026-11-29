@@ -18,6 +18,14 @@ pre-commit:
     format:
       glob: '*.{js,jsx,ts,tsx,vue,astro,mjs,cjs,json,md,css,yml,yaml}'
       run: pnpm exec prettier --check {staged_files}
+    test:affected:
+      glob: '*'
+      exclude:
+        - '*.md'
+        - 'docs/**'
+        - 'todo/**'
+        - 'TODO_HISTORY_INDEX.jsonl'
+      run: pnpm test:affected
 
 # The release tooling reads the commit type to pick the semver bump and to
 # build the changelog, so a mistyped subject is a silent release defect. This
@@ -32,3 +40,5 @@ pre-push:
   commands:
     secrets:
       run: gitleaks detect --no-banner --redact
+    gate:
+      run: pnpm check:ci
