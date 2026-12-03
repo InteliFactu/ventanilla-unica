@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-782cd0cf-3e66-4401-a729-b02321012598",
+  "title": "Add a TGSS RETA alta command with the tarifa plana request (Import@ss)",
+  "state": "pending",
+  "category": "integrations",
+  "type": "feature",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-03",
+  "due": "2026-12-30",
+  "notes": [
+    "No command files an alta in the RETA. Needed for Alba Prieto's alta with effect 04/01/2027 with the cuota reducida of LETA art. 38 ter requested in the same alta, CNAE, domicile and direct-debit account (gestoria task on her autoempleo). Plan offline by default, write only behind --confirmar si."
+  ],
+  "done_when": [
+    "the command plans the alta offline and, if Import@ss offers it, reaches the final confirmation screen without submitting"
+  ]
+}

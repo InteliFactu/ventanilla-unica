@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-ed0f101a-d888-43fa-bc6c-016296cf374d",
+  "title": "Add a modelo 036 alta of a natural-person entrepreneur (start of activity, IVA and IRPF pages) to aeat actividades",
+  "state": "pending",
+  "category": "integrations",
+  "type": "feature",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-03",
+  "due": "2026-12-30",
+  "notes": [
+    "aeat actividades only fills the 036 activity page (casilla 127, outside premises) for a holder already in the census as an entrepreneur. A first alta of a natural person also needs the start-of-activity declaration and the IVA (régimen general, quarterly 303) and IRPF (estimación directa simplificada, quarterly 130) pages. Needed for Alba Prieto's alta with effect 04/01/2027 (gestoria task on her autoempleo). Write acts behind --confirmar si; --validar si validates without filing."
+  ],
+  "done_when": [
+    "a --validar si run for the holder fills every page of the alta 036 and the AEAT validates it without errors, filing nothing"
+  ]
+}
