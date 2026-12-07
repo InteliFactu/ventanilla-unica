@@ -11,6 +11,8 @@ export const dgtContacto: Command = {
     "Register or change the holder's email and phone at the DGT (Mis datos de contacto y suscripciones, with the avisos service); --confirmar si to save. The postal address is not touched",
   options: ['nif', 'correo', 'telefono'],
   effect: 'write',
+  nifFromCertificate: true,
+  required: ['correo', 'telefono'],
   run: async (client, options) =>
     updateDgtContact(client, validateDgtContactQuery(options), {
       confirmed: isConfirmed(options),

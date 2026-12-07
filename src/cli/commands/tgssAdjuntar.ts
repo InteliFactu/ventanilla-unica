@@ -10,6 +10,7 @@ export const tgssAdjuntar: Command = {
     'Plan attaching a PDF to a Seguridad Social expediente (CEUS, tipo 1006/1010/1008); --confirmar si to submit',
   options: ['expediente', 'documento', 'tipo'],
   effect: 'write',
+  required: ['documento', 'expediente', 'tipo'],
   run: async (_client, options): Promise<unknown> =>
     attachToExpediente(validateAttachmentQuery(options), isConfirmed(options)),
 }

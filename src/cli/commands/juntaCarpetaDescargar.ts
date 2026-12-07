@@ -8,6 +8,7 @@ export const juntaCarpetaDescargar: Command = {
   description:
     'Download the PDF of a notification already accepted ("Notificado") in the Junta de Extremadura Carpeta Ciudadana (--id <notification number> --out d); refuses a pending one, which only carpeta-comparecer can open',
   options: ['id'],
+  required: ['id', 'out'],
   run: async (client, options): Promise<unknown> => {
     const id = options['id']
     const outDir = options['out']

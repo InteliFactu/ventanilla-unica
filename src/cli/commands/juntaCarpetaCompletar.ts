@@ -10,6 +10,7 @@ export const juntaCarpetaCompletar: Command = {
   description:
     'Complete --comunidad/--provincia/--municipio territorial codes (as offered by the live form) and --telefono/--correo in an existing Carpeta Ciudadana profile. --confirmar si signs and files the profile update. --out saves the live preview and signing responses. Does not replace the existing street address.',
   options: ['telefono', 'correo', 'comunidad', 'provincia', 'municipio'],
+  required: ['correo', 'out', 'telefono'],
   run: async (client, options, identity): Promise<unknown> => {
     if (
       !identity ||

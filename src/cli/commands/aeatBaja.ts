@@ -21,6 +21,7 @@ export const aeatBaja: Command = {
   ],
   effect: 'write',
   nifFromCertificate: true,
+  required: ['calidad', 'causa', 'fecha', 'firmado', 'lugar', 'sucesores'],
   run: async (client, options): Promise<unknown> => {
     const nif = options['nif']
     if (!nif) throw new Error('--nif is required')

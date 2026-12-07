@@ -10,6 +10,7 @@ export const justiciaDocumentos: Command = {
   description:
     'List the documents of one expediente in the Atenea IRIS visor of the Carpeta Justicia (--expediente <index> from `justicia expedientes`); with --out, download each one',
   options: ['expediente'],
+  required: ['expediente'],
   run: async (client: HttpClient, options: CliOptions): Promise<unknown> => {
     const index = Number(options['expediente'])
     if (

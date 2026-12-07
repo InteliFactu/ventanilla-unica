@@ -11,6 +11,7 @@ export const aeatPresentarDeclaracion: Command = {
     "File a 390 file through the AEAT's Envío Fichero page, as the holder or an apoderado: --fichero f.txt. Without --confirmar si it reads the file (format and casilla checks) and opens the signature dialog, reporting who signs for whom, and files nothing; confirmed, it ticks Conforme and presents the declaration once, and keeps the page's answers with --out",
   options: ['fichero'],
   effect: 'write',
+  required: ['fichero'],
   run: async (client, options): Promise<unknown> => {
     const fichero = options['fichero']
     if (!fichero) throw new Error('--fichero is required')

@@ -19,6 +19,7 @@ export const caceresTramite: Command = {
     'campos',
   ],
   effect: 'write',
+  required: ['asunto', 'dboid', 'documentos', 'slots'],
   run: async (client, options, identity): Promise<unknown> => {
     if (identity === undefined)
       throw new Error(

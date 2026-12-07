@@ -17,6 +17,8 @@ export const aeatModelo190: Command = {
     'correo',
   ],
   needsCertificate: false,
+  nifFromCertificate: true,
+  required: ['contacto', 'datos', 'ejercicio', 'nombre', 'out', 'telefono'],
   run: async (_client, options): Promise<unknown> =>
     writeModel190File(validateModel190Options(options)),
 }

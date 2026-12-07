@@ -9,6 +9,7 @@ export const aeatResolucionAplazamiento: Command = {
   description:
     'Save the existing resolution PDF for one of the certificate holder’s deferral agreements (--acuerdo, --out)',
   options: ['acuerdo'],
+  required: ['acuerdo', 'out'],
   run: async (client, options): Promise<unknown> => {
     const agreement = options['acuerdo']
     const out = options['out']

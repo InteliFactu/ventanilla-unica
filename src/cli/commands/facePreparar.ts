@@ -10,6 +10,7 @@ export const facePreparar: Command = {
     'Sign one local Facturae 3.2.2 invoice for FACe (--in invoice.xml, --out invoice.xsig)',
   options: ['in'],
   effect: 'sign',
+  required: ['in', 'out'],
   run: async (_client, options, identity): Promise<unknown> => {
     const input = options['in']
     const out = options['out']

@@ -8,6 +8,7 @@ export const calendarioFiscal: Command = {
     'AEAT filing and direct-debit deadlines falling in one calendar year, optionally for one --modelo and --periodo, from verified AEAT pages only',
   options: ['ejercicio', 'modelo', 'periodo'],
   needsCertificate: false,
+  required: ['ejercicio'],
   run: async (_client, options): Promise<unknown> => {
     const ejercicio = options['ejercicio']
     if (!ejercicio || !/^\d{4}$/.test(ejercicio))

@@ -8,6 +8,7 @@ export const aeatCotejo: Command = {
   description:
     'Save the PDF behind an Agencia Tributaria CSV (Cotejo de documentos) into --out, read-only (--csv, --nif of the addressee)',
   options: ['csv', 'nif'],
+  required: ['csv', 'out'],
   run: async (client, options): Promise<unknown> => {
     const csv = options['csv']
     const out = options['out']

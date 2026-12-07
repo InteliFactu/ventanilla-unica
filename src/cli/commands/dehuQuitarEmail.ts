@@ -10,6 +10,7 @@ export const dehuQuitarEmail: Command = {
     'Remove one address (--email) from the emails DEHU mails its notices of new notifications to; without --confirmar si it only shows the emails that would remain',
   options: ['email'],
   effect: 'write',
+  required: ['email'],
   run: async (client, options) => {
     const email = options['email']
     if (!email) throw new Error('--email is required')

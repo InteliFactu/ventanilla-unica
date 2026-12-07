@@ -11,6 +11,7 @@ export const validarFicheroBoe: Command = {
     'Check a TGVI file or a tagged modelo 303 offline, with field checks for 190 and 347 (2025) and 303 (2025–2026)',
   options: ['fichero'],
   needsCertificate: false,
+  required: ['fichero'],
   run: async (_client, options): Promise<BoeFileValidation> => {
     const fichero = options['fichero']
     if (!fichero) throw new Error('--fichero is required')

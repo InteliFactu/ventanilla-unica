@@ -12,6 +12,7 @@ export const aeatCartaPago: Command = {
   options: ['nif', 'clave', 'importe'],
   effect: 'write',
   nifFromCertificate: true,
+  required: ['clave', 'importe'],
   run: async (client, options): Promise<unknown> => {
     const nif = options['nif']
     const clave = options['clave']

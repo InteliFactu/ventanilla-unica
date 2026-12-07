@@ -19,6 +19,7 @@ export const caceresAportar: Command = {
     'telefono',
   ],
   effect: 'write',
+  required: ['descripciones', 'documentos', 'referencia', 'tipos'],
   run: async (client, options, identity): Promise<unknown> => {
     if (identity === undefined)
       throw new Error(

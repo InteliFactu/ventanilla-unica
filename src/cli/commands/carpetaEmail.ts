@@ -10,6 +10,7 @@ export const carpetaEmail: Command = {
     'Set the email the state Carpeta Ciudadana sends alerts to (--email); --confirmar si records it and has the Carpeta mail a confirmation link, which `carpeta confirmar-email` completes',
   options: ['email'],
   effect: 'write',
+  required: ['email'],
   run: async (client, options) => {
     const email = options['email']
     if (!email) throw new Error('--email is required')

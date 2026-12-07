@@ -21,6 +21,7 @@ export const firmarPdf: Command = {
     'sello',
   ],
   effect: 'sign',
+  required: ['in', 'out'],
   run: async (_client, options, identity): Promise<unknown> => {
     const request = validateSignPdfQuery(options)
     if (!identity)

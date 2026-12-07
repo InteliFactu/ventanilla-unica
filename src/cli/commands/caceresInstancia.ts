@@ -18,6 +18,7 @@ export const caceresInstancia: Command = {
     'telefono',
   ],
   effect: 'write',
+  required: ['asunto', 'documentos', 'filas'],
   run: async (client, options, identity): Promise<unknown> => {
     if (identity === undefined)
       throw new Error(

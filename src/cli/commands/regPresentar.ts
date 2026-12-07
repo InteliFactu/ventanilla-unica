@@ -23,6 +23,18 @@ export const regPresentar: Command = {
     'telefono',
   ],
   effect: 'write',
+  required: [
+    'asunto',
+    'cp',
+    'documentos',
+    'expone',
+    'municipio',
+    'organismo',
+    'provincia',
+    'solicita',
+    'tipo-via',
+    'via',
+  ],
   run: async (client, options, identity): Promise<unknown> => {
     if (identity === undefined)
       throw new Error(

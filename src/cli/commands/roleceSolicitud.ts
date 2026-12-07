@@ -18,6 +18,8 @@ export const roleceSolicitud: Command = {
     'poderes',
   ],
   effect: 'write',
+  nifFromCertificate: true,
+  required: ['comunidad', 'email', 'out', 'provincia'],
   run: async (client, options, identity): Promise<unknown> =>
     planRoleceRegistration(
       client,

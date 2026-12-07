@@ -8,6 +8,7 @@ export const aeatCertificadoCensal: Command = {
     "Emit the holder's 'certificado de situación censal' at the Agencia Tributaria (the PDF with --out; the same day answers the cached one)",
   options: ['nif', 'nombre'],
   nifFromCertificate: true,
+  required: ['nombre'],
   run: async (client, options): Promise<unknown> => {
     const nif = options['nif']
     const nombre = options['nombre']

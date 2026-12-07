@@ -9,6 +9,7 @@ export const firmarXml: Command = {
     'Sign an XML file locally as XAdES (--modo enveloped|enveloping|detached|internally-detached, --politica facturae|age|ninguna, --tsa url for XAdES-T) into --out',
   options: ['in', 'modo', 'politica', 'tsa'],
   effect: 'sign',
+  required: ['in', 'out'],
   run: async (_client, options, identity): Promise<unknown> => {
     const request = validateSignXmlQuery(options)
     if (identity === undefined)

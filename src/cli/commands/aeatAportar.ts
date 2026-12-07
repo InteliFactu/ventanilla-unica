@@ -18,6 +18,7 @@ export const aeatAportar: Command = {
     'tipos',
   ],
   effect: 'write',
+  required: ['asunto', 'como', 'csv', 'documentos', 'telefono'],
   run: async (client, options): Promise<unknown> =>
     fileDocumentsWithCsv(client, validateDocumentFilingOptions(options), {
       confirmed: isConfirmed(options),

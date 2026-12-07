@@ -10,6 +10,7 @@ export const tgssContacto: Command = {
     'Plan changing the mobile, e-mail and landline the Seguridad Social holds (--movil, --correo, --fijo); --confirmar si to save',
   options: ['movil', 'correo', 'fijo'],
   effect: 'write',
+  required: ['correo', 'movil'],
   run: async (client, options): Promise<unknown> =>
     updateContactData(
       client,

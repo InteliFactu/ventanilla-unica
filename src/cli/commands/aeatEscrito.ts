@@ -18,6 +18,7 @@ export const aeatEscrito: Command = {
     'tipos',
   ],
   effect: 'write',
+  required: ['asunto', 'documentos', 'telefono', 'tramite'],
   run: async (client, options): Promise<unknown> =>
     fileProcedureWriting(client, validateProcedureFilingOptions(options), {
       confirmed: isConfirmed(options),

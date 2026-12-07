@@ -19,7 +19,24 @@ const echo: Command = {
   },
 }
 
+const needsId: Command = {
+  ...echo,
+  action: 'needs',
+  options: ['id'],
+  required: ['id'],
+}
+
 describe('runCli', () => {
+  it('refuses a command whose required option is missing and points at its help', async () => {
+    await expect(
+      runCli(
+        ['demo', 'needs', '--cert', 'c', '--key', 'k'],
+        [needsId],
+        () => undefined,
+      ),
+    ).rejects.toThrow('missing --id; see `ventanilla-unica demo needs --help`')
+  })
+
   it('prints usage and a usage exit code for an unknown command', async () => {
     const out: string[] = []
     const code = await runCli(['nope', 'x'], [echo], (text) => out.push(text))

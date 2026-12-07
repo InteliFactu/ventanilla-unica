@@ -10,6 +10,7 @@ export const dehuComparecer: Command = {
     'Appear (comparecer) at pending DEHU notifications. Without --confirmar si it only lists which of --id (comma-separated identifiers) are pending and plans; confirmed, it opens each, which counts as notified today and STARTS every legal deadline the act carries, then saves the document and the acuse with --out',
   options: ['id'],
   effect: 'write',
+  required: ['id'],
   run: async (client, options): Promise<unknown> => {
     const ids = (options['id'] ?? '')
       .split(',')

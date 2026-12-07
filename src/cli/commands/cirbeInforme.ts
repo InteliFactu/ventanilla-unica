@@ -10,6 +10,7 @@ export const cirbeInforme: Command = {
     "Ask the Banco de España for the holder's own CIRBE risk report (--nacimiento dd-mm-aaaa, --email for the ready notice); it resolves in 14 minutes to 2 hours, then `cirbe estado --out` downloads it",
   options: ['nacimiento', 'email'],
   effect: 'emit',
+  required: ['email', 'nacimiento'],
   run: async (client: HttpClient, options: CliOptions): Promise<unknown> => {
     const birthDate = options['nacimiento']
     const email = options['email']

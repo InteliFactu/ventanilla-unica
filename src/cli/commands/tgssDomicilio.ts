@@ -21,6 +21,7 @@ export const tgssDomicilio: Command = {
     'localidad',
   ],
   effect: 'write',
+  required: ['codigo-postal', 'localidad', 'numero', 'tipo-via', 'via'],
   run: async (client, options): Promise<unknown> =>
     planAddressChange(
       client,

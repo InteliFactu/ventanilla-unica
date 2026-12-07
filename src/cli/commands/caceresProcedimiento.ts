@@ -8,6 +8,7 @@ export const caceresProcedimiento: Command = {
   description:
     'Open a Cáceres sede catalogue procedure\'s Relec form (--dboid, e.g. 6269000000342016807935 "Instancia general"). List its "Solicito" fields, the extra text fields accepted by caceres tramite --campos, and its document rows without filing anything',
   options: ['dboid'],
+  required: ['dboid'],
   run: async (client, options): Promise<unknown> => {
     const dboid = options['dboid'] ?? ''
     if (!/^\d{22}$/.test(dboid))

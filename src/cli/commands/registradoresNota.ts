@@ -19,6 +19,7 @@ export const registradoresNota: Command = {
     'irpf',
   ],
   effect: 'write',
+  required: ['email', 'nif', 'telefono'],
   run: async (client, options): Promise<unknown> => {
     const confirmed = isConfirmed(options)
     return requestNotaInformativa(

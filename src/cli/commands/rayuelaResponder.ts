@@ -10,6 +10,7 @@ export const rayuelaResponder: Command = {
   login: 'password',
   options: ['id', 'texto'],
   effect: 'write',
+  required: ['id', 'texto'],
   run: async (client, options): Promise<unknown> => {
     const messageId = options['id']?.trim() ?? ''
     if (!/^\d+$/.test(messageId))

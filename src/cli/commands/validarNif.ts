@@ -8,6 +8,7 @@ export const validarNif: Command = {
     'Check the shape and control character of a DNI, NIE, K/L/M NIF or entity NIF offline, with no certificate and no portal',
   options: ['nif'],
   needsCertificate: false,
+  required: ['nif'],
   run: async (_client, options): Promise<unknown> => {
     const nif = options['nif']
     if (!nif) throw new Error('--nif is required')

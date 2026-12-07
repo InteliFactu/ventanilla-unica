@@ -11,6 +11,7 @@ export const oargtDatosContacto: Command = {
     'Answer the OARGT Cáceres sede (sede.oargt.es) contact-data gate (CONFIRMACION_DATOS_PERSONALES): --correo (required) and --telefono are saved when the sede holds none; when it already holds them only "Sí" is pressed; without --confirmar si it only says whether the gate is up',
   options: ['correo', 'telefono'],
   effect: 'write',
+  required: ['correo'],
   run: async (client, options): Promise<unknown> =>
     confirmStaContactData(
       client,

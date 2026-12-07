@@ -10,6 +10,7 @@ export const carpetaConfirmarEmail: Command = {
     'Follow the confirmation link the Carpeta Ciudadana mailed (--enlace, the link or its hashToken); --confirmar si marks the address verified',
   options: ['enlace'],
   effect: 'write',
+  required: ['enlace'],
   run: async (client, options) => {
     const link = options['enlace']
     if (!link) throw new Error('--enlace is required')

@@ -9,6 +9,7 @@ export const dehuDocumentos: Command = {
   description:
     "Download the document and voucher of the holder's realized notifications at DEHU into --out (reads only notifications already realized; none is opened)",
   options: ['year', 'id'],
+  required: ['out'],
   run: async (client: HttpClient, options: CliOptions): Promise<unknown> => {
     const outDir = options['out']
     if (!outDir) throw new Error('--out <dir> is required for dehu documentos')

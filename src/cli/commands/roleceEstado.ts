@@ -8,6 +8,7 @@ export const roleceEstado: Command = {
   description:
     'Whether a company is inscribed in ROLECE (Registro Oficial de Licitadores), and whether an initial application is due; --out reports why the certificate is not downloaded (captcha)',
   options: ['nif'],
+  nifFromCertificate: true,
   run: async (client, options): Promise<unknown> =>
     readRoleceStatus(client, validateRoleceNif(options['nif']), options['out']),
 }

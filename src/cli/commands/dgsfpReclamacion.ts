@@ -28,6 +28,18 @@ export const dgsfpReclamacion: Command = {
     'declaro-no-litigio',
   ],
   effect: 'write',
+  required: [
+    'cp',
+    'declaro-no-litigio',
+    'direccion',
+    'email',
+    'entidad',
+    'escrito',
+    'municipio',
+    'nif-entidad',
+    'provincia',
+    'sac',
+  ],
   run: async (client, options, identity): Promise<unknown> => {
     if (identity === undefined)
       throw new Error(

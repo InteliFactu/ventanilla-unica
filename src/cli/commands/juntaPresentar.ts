@@ -10,6 +10,7 @@ export const juntaPresentar: Command = {
     "File a PDF writ in the Junta de Extremadura's Registro Electrónico General in the holder's own name (--destino DIR3, --telefono, --asunto, --documentos a.pdf,b.pdf); --confirmar si to submit, with --out to save the justificante",
   options: ['destino', 'telefono', 'asunto', 'documentos'],
   effect: 'write',
+  required: ['asunto', 'destino', 'documentos', 'telefono'],
   run: async (client, options, identity): Promise<unknown> => {
     if (identity === undefined)
       throw new Error(

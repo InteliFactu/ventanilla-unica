@@ -10,6 +10,7 @@ export const placspPregunta: Command = {
     'Plan a question to the contracting body of a published PLACSP tender ("Solicitar Información"); --confirmar si refuses until an operator account exists and the form is captured',
   options: ['expediente', 'texto-file'],
   effect: 'write',
+  required: ['expediente', 'texto-file'],
   run: async (client, options): Promise<unknown> =>
     planPlacspQuestion(
       client,

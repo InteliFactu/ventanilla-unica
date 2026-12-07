@@ -11,6 +11,7 @@ export const juntaAltaTerceros: Command = {
   description:
     'Register the holder and --iban for Junta payments (P5145), authorizing AEAT identity and bank-ownership verification. --telefono and --out required. Only --confirmar si creates, signs and files the application; it never requests BAJA or changes a grant Annex I.',
   options: ['iban', 'telefono'],
+  required: ['iban', 'out', 'telefono'],
   run: async (client, options, identity): Promise<unknown> => {
     if (
       !identity ||
