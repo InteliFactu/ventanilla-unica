@@ -22,17 +22,15 @@ describe('usageText', () => {
     expect(lines).toContain(`  ine x${' '.repeat(23)}desc`)
   })
 
-  it('marks a --nif that defaults to the certificate holder as optional', () => {
+  it('prints required options bare and optional ones in brackets', () => {
     const text = usageText([
       {
-        ...command('aeat', 'deudas'),
-        options: ['nif'],
-        nifFromCertificate: true,
+        ...command('aeat', 'cotejo'),
+        options: ['csv', 'nif'],
+        required: ['csv', 'out'],
       },
-      { ...command('dehu', 'list'), options: ['nif'] },
     ])
 
-    expect(text).toContain('desc ([--nif])')
-    expect(text).toContain('desc (--nif)')
+    expect(text).toContain('desc (--csv [--nif] --out)')
   })
 })

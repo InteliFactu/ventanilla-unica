@@ -8,6 +8,8 @@ export const aeatDeclaraciones: Command = {
   description:
     'Declarations filed at the Agencia Tributaria for one modelo and ejercicio, with the CSV of each receipt (autoliquidaciones only)',
   options: ['nif', 'nombre', 'modelo', 'ejercicio', 'periodo'],
+  nifFromCertificate: true,
+  required: ['ejercicio', 'modelo'],
   run: async (client, options, identity) => {
     const nif = options['nif']
     const modelo = options['modelo']

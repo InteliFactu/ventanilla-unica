@@ -1,11 +1,12 @@
 import { loadCertificateIdentity } from '../certificate/loadCertificateIdentity'
 import { createHttpClient } from '../http/createHttpClient'
+import { cliHelpText } from './cliHelpText'
 import { commandOptionNames } from './mappers/commandOptionNames'
+import { missingRequiredOptions } from './mappers/missingRequiredOptions'
 import { withHolderNif } from './mappers/withHolderNif'
 import { offlineHttpClient } from './offlineHttpClient'
 import { parseCliOptions } from './parseCliOptions'
 import type { Command } from './types/Command'
-import { usageText } from './usageText'
 
 /**
  * Resolve the command from the first two words, parse its options, build the
@@ -21,11 +22,17 @@ export const runCli = async (
   const command = commands.find(
     (candidate) => candidate.portal === portal && candidate.action === action,
   )
-  if (!command || argv.includes('--help')) {
-    write(usageText(commands) + '\n')
-    return command ? 0 : exitUsage
+  const wantsHelp = argv.includes('--help') || argv.includes('-h')
+  if (!command || wantsHelp) {
+    write(cliHelpText(argv, commands) + '\n')
+    return wantsHelp ? 0 : exitUsage
   }
   const options = parseCliOptions(argv.slice(2), commandOptionNames(command))
+  const missing = missingRequiredOptions(command, options)
+  if (missing.length > 0)
+    throw new Error(
+      `missing ${missing.map((name) => `--${name}`).join(', ')}; see \`ventanilla-unica ${command.portal} ${command.action} --help\``,
+    )
   if (command.needsCertificate === false) {
     const offline = await command.run(offlineHttpClient, options)
     write(JSON.stringify(offline, null, 2) + '\n')

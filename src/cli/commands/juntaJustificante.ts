@@ -7,6 +7,7 @@ export const juntaJustificante: Command = {
   description:
     'Save the justificante PDF of a Junta registry entry (--csv, --nif of the filer, --registro number) into --out',
   options: ['csv', 'nif', 'registro'],
+  required: ['csv', 'nif', 'out', 'registro'],
   run: async (client, options): Promise<unknown> => {
     const csv = options['csv']?.trim()
     const nif = options['nif']?.trim().toUpperCase()

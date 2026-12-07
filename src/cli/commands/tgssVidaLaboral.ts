@@ -7,6 +7,7 @@ export const tgssVidaLaboral: Command = {
   description:
     "Emit and download the holder's 'informe de vida laboral acotado' at the Seguridad Social for a date range",
   options: ['desde', 'hasta'],
+  required: ['desde'],
   run: async (client, options): Promise<unknown> => {
     const desde = options['desde']
     if (!desde) throw new Error('--desde is required (DD/MM/AAAA)')

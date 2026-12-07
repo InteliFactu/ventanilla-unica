@@ -9,6 +9,7 @@ export const aeatValidarAutoliquidacion: Command = {
   description:
     "Run a 303 file through the AEAT's real presentation form of its holder (census window, Importar, Validar), as the holder or an apoderado: lists the import's and Validar's errors and avisos and, with --out, saves the Vista previa. Guardar and Presentar are never pressed: --fichero f.txt",
   options: ['fichero'],
+  required: ['fichero'],
   run: async (client, options): Promise<unknown> => {
     const fichero = options['fichero']
     if (!fichero) throw new Error('--fichero is required')

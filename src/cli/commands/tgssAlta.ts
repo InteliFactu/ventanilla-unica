@@ -7,6 +7,7 @@ export const tgssAlta: Command = {
   description:
     "Emit and download the holder's 'informe de alta laboral a fecha concreta' at the Seguridad Social",
   options: ['fecha'],
+  required: ['fecha'],
   run: async (client, options): Promise<unknown> => {
     const fecha = options['fecha']
     if (!fecha) throw new Error('--fecha is required (DD/MM/AAAA)')

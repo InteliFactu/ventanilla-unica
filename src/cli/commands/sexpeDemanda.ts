@@ -11,6 +11,7 @@ export const sexpeDemanda: Command = {
     'Read employment demand status offline from a saved SNE result in Latin-1 HTML',
   options: ['captura'],
   needsCertificate: false,
+  required: ['captura'],
   run: async (_client, options): Promise<SexpeDemand> => {
     const capture = options['captura']
     if (!capture) throw new Error('--captura is required')

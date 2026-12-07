@@ -7,6 +7,7 @@ export const sepeCertificado: Command = {
   description:
     "Emit and download the holder's 'certificado de situación' (unemployment benefits) at the SEPE as a PDF; --out is required",
   options: [],
+  required: ['out'],
   run: async (client, options): Promise<unknown> =>
     emitSituationCertificate(client, options['out']),
 }

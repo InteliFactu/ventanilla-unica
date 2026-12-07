@@ -11,6 +11,7 @@ export const caceresDatosContacto: Command = {
     'Answer the Ayuntamiento de Cáceres sede contact-data gate (CONFIRMACION_DATOS_PERSONALES) that a certificate meets on its first login: --correo (required) and --telefono; without --confirmar si it only says whether the gate is up',
   options: ['correo', 'telefono'],
   effect: 'write',
+  required: ['correo'],
   run: async (client, options): Promise<unknown> =>
     confirmStaContactData(
       client,

@@ -10,6 +10,8 @@ export const tgssAplazamiento: Command = {
     'Plan an aplazamiento of Seguridad Social debt (XV207A01) with a guarantee exemption and the SEPA mandate PDF; --confirmar si to submit',
   options: ['nif', 'plazos', 'garantia', 'documento'],
   effect: 'write',
+  nifFromCertificate: true,
+  required: ['documento', 'garantia', 'plazos'],
   run: async (_client, options): Promise<unknown> =>
     requestDeferral(validateDeferralQuery(options), isConfirmed(options)),
 }

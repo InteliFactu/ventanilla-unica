@@ -10,6 +10,7 @@ export const tgssCorriente: Command = {
     "Emit and download a TGSS 'certificado de estar al corriente' (dated kinds need --fecha DD/MM/YYYY; both tender kinds need --entidad <NIF>; each emission counts against the daily cap)",
   options: ['nif', 'tipo', 'entidad', 'fecha'],
   nifFromCertificate: true,
+  required: ['tipo'],
   run: async (client, options): Promise<unknown> => {
     const nif = options['nif']
     if (!nif) throw new Error('--nif is required')

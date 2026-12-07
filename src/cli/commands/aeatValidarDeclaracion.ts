@@ -9,6 +9,7 @@ export const aeatValidarDeclaracion: Command = {
   description:
     "Read a model file (390) on the AEAT's Envío Fichero page, as the holder or an apoderado: the AEAT runs the model's format and casilla checks and lists its errors and avisos. Firmar y enviar is never pressed: --fichero f.txt",
   options: ['fichero'],
+  required: ['fichero'],
   run: async (client, options): Promise<unknown> => {
     const fichero = options['fichero']
     if (!fichero) throw new Error('--fichero is required')

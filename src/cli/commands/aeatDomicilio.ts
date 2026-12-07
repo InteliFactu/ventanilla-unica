@@ -21,6 +21,7 @@ export const aeatDomicilio: Command = {
   ],
   effect: 'write',
   nifFromCertificate: true,
+  required: ['codigo-postal', 'via'],
   run: async (client, options): Promise<unknown> => {
     const nif = options['nif']
     if (!nif) throw new Error('--nif is required')

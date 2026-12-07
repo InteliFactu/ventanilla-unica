@@ -59,6 +59,16 @@ because a reader should find a file from its name alone. Shared modules (`http`,
 One file per CLI command under `src/cli/commands/`, registered in
 `src/cli/commandRegistry.ts`; export the public pieces from `src/index.ts`.
 
+Every option a command takes must be visible in its help. Declare it in
+`options`, list the ones it cannot run without in `required` (global ones such
+as `out` included), and set `nifFromCertificate` when `--nif` names the holder.
+The help, the missing-option error and the README syntax all come from those
+fields. Give the command a row in the README table that writes the required
+options bare and the optional ones in brackets.
+`src/cli/commandRegistry.test.ts` fails when a command refuses to run without an
+option it does not declare as required, or when its README row disagrees with
+`required`.
+
 ## Commits and releases
 
 Conventional commits (`feat:`, `fix:`, `docs:`, ...), enforced by commitlint on

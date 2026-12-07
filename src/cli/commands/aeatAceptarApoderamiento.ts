@@ -11,6 +11,7 @@ export const aeatAceptarApoderamiento: Command = {
   options: ['nif', 'id'],
   effect: 'write',
   nifFromCertificate: true,
+  required: ['id'],
   run: async (client, options) => {
     const nif = options['nif']
     if (!nif) throw new Error('--nif is required')

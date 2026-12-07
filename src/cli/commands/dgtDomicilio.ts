@@ -22,6 +22,15 @@ export const dgtDomicilio: Command = {
     'localidad',
   ],
   effect: 'write',
+  nifFromCertificate: true,
+  required: [
+    'codigo-postal',
+    'municipio',
+    'numero',
+    'provincia',
+    'tipo-via',
+    'via',
+  ],
   run: async (client, options): Promise<unknown> =>
     planDgtAddressChange(
       client,

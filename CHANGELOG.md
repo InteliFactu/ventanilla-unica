@@ -171,6 +171,14 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- Every command declares its required options. The help writes them bare and the
+  optional ones in brackets, `ventanilla-unica <portal> --help` lists one portal
+  and `ventanilla-unica <portal> <action> --help` explains one command, and a
+  missing required option fails before any request with a pointer to that help.
+  Nine more commands take `--nif` from the certificate: `aeat pagar`,
+  `aeat cita`, `aeat modelo190`, `aeat declaraciones`, `tgss aplazamiento`,
+  `rolece estado`, `rolece solicitud`, `dgt contacto` and `dgt domicilio`. The
+  README documents the 13 commands it lacked.
 - `--nif` is optional on the 18 commands that required it (the AEAT reads and
   acts, `tgss deuda`, `tgss corriente`, `tea expedientes`, `dgt datos`): it
   defaults to the NIF the certificate acts for, the entity's on a

@@ -9,6 +9,7 @@ export const regRegistro: Command = {
   description:
     'Show one REG entry by its uuid from `reg registros`: data, documents and SIR trace; --out downloads every document, the signed justificante included',
   options: ['uuid'],
+  required: ['uuid'],
   run: async (client: HttpClient, options: CliOptions): Promise<unknown> => {
     const uuid = options['uuid']
     if (!uuid) throw new Error('reg registro needs --uuid')

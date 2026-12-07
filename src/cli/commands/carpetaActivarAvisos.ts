@@ -11,6 +11,7 @@ export const carpetaActivarAvisos: Command = {
   description:
     'Plan enabling email for calendar groups (--grupos, levels from `carpeta avisos`) with --primer-aviso and --segundo-aviso in days. Plan only.',
   options: ['grupos', 'primer-aviso', 'segundo-aviso', 'confirmar'],
+  required: ['grupos'],
   run: async (client, options): Promise<unknown> => {
     if (isConfirmed(options))
       throw new Error('Carpeta: alert group changes are plan only')

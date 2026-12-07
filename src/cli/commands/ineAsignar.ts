@@ -11,6 +11,7 @@ export const ineAsignar: Command = {
     "Assign a survey to the IRIA account of the certificate's NIF with the nº de orden and contraseña printed on the INE letter: --orden 1005484700I --clave xxxxxxxx, --aviso-correo si to have IRIA mail a notice when each questionnaire opens. --confirmar si to assign",
   options: ['orden', 'clave', 'aviso-correo'],
   effect: 'write',
+  required: ['clave', 'orden'],
   run: async (_client, options, identity): Promise<unknown> => {
     const numeroOrden = validateIriaOrderNumber(options['orden'])
     const contrasena = options['clave']?.trim() ?? ''

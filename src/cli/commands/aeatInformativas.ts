@@ -9,6 +9,7 @@ export const aeatInformativas: Command = {
     'Informativas filed at the Agencia Tributaria for one modelo and ejercicio (2020 onwards), with the CSV of each receipt and the PDFs when --out is given',
   options: ['nif', 'nombre', 'modelo', 'ejercicio'],
   nifFromCertificate: true,
+  required: ['ejercicio', 'modelo'],
   run: async (client, options, identity): Promise<unknown> => {
     const nif = options['nif']
     const modelo = options['modelo']

@@ -19,6 +19,8 @@ export const aeatPagar: Command = {
     'key-obligado',
   ],
   effect: 'write',
+  nifFromCertificate: true,
+  required: ['iban', 'importe', 'justificante', 'modelo'],
   run: async (client, options): Promise<unknown> => {
     const request = validateAccountPaymentRequest(options)
     return payByAccountDebit(
