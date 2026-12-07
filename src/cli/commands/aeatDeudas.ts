@@ -9,6 +9,7 @@ export const aeatDeudas: Command = {
   description:
     'Pending debts, their detail and deferral agreements at the Agencia Tributaria',
   options: ['nif'],
+  nifFromCertificate: true,
   run: async (client, options, identity) => {
     const nif = options['nif']
     if (!nif) throw new Error('--nif is required')

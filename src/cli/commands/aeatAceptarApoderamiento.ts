@@ -10,6 +10,7 @@ export const aeatAceptarApoderamiento: Command = {
     'Accept, as the apoderado, ONE power received in the Registro de apoderamientos, by its reference (--id); without --confirmar si it only shows the power it would accept (--nif)',
   options: ['nif', 'id'],
   effect: 'write',
+  nifFromCertificate: true,
   run: async (client, options) => {
     const nif = options['nif']
     if (!nif) throw new Error('--nif is required')

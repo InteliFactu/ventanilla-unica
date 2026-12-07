@@ -10,6 +10,7 @@ export const aeatComparecer: Command = {
     "Appear (comparecer) at a notification in the Agencia Tributaria's own sede. Without --confirmar si it only lists the pending notifications and plans; confirmed, it opens --id, which counts as notified today and STARTS every legal deadline the act carries, then saves the act and the acuse de recibo with --out",
   options: ['nif', 'id'],
   effect: 'write',
+  nifFromCertificate: true,
   run: async (client, options): Promise<unknown> => {
     const nif = options['nif']
     const ncc = options['id']

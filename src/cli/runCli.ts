@@ -1,6 +1,7 @@
 import { loadCertificateIdentity } from '../certificate/loadCertificateIdentity'
 import { createHttpClient } from '../http/createHttpClient'
 import { commandOptionNames } from './mappers/commandOptionNames'
+import { withHolderNif } from './mappers/withHolderNif'
 import { offlineHttpClient } from './offlineHttpClient'
 import { parseCliOptions } from './parseCliOptions'
 import type { Command } from './types/Command'
@@ -39,7 +40,7 @@ export const runCli = async (
         })
   const result = await command.run(
     createHttpClient(identity),
-    options,
+    withHolderNif(command, options, identity),
     identity,
   )
   write(JSON.stringify(result, null, 2) + '\n')

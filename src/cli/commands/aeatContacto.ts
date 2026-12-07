@@ -8,6 +8,7 @@ export const aeatContacto: Command = {
   description:
     'The mobile and email the Agencia Tributaria sends avisos to, and the fiscal and notification addresses of Mis datos censales (--nif)',
   options: ['nif'],
+  nifFromCertificate: true,
   run: async (client, options) => {
     const nif = options['nif']
     if (!nif) throw new Error('--nif is required')

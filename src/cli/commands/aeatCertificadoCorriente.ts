@@ -10,6 +10,7 @@ export const aeatCertificadoCorriente: Command = {
     "Emit the holder's 'certificado de estar al corriente de obligaciones tributarias' at the Agencia Tributaria (--finalidad contratacion|subvenciones|generico, default contratacion; the PDF with --out; the JSON says whether it came out POSITIVO)",
   options: ['nif', 'finalidad'],
   effect: 'emit',
+  nifFromCertificate: true,
   run: async (client, options): Promise<unknown> => {
     const nif = options['nif']
     if (!nif) throw new Error('--nif is required')

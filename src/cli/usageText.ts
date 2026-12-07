@@ -19,11 +19,16 @@ export const usageText = (commands: readonly Command[]): string =>
         commandEffectTag(command) +
         (commandOptionNames(command).length > 0
           ? ` (${commandOptionNames(command)
-              .map((option) => `--${option}`)
+              .map((option) =>
+                command.nifFromCertificate && option === 'nif'
+                  ? '[--nif]'
+                  : `--${option}`,
+              )
               .join(', ')})`
           : ''),
     ),
     '',
     'The certificate and key are PEM files, also read from VENTANILLA_UNICA_CERT and VENTANILLA_UNICA_KEY.',
+    "[--nif] is optional: it defaults to the NIF the certificate acts for (the entity on a representative's certificate).",
     'Reads are the default. A [WRITE] command only prepares and prints its plan unless --confirmar si is given.',
   ].join('\n')

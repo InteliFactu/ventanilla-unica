@@ -11,6 +11,7 @@ export const aeatCartaPago: Command = {
     'Generate a modelo 010 carta de pago for part or all of one AEAT debt (--clave, --importe n,nn). Without --confirmar si it reads the debt and plans; confirmed, it mints a justificante and saves the PDF with --out. Generating pays nothing: the debt is paid only when a bank returns an NRC for it',
   options: ['nif', 'clave', 'importe'],
   effect: 'write',
+  nifFromCertificate: true,
   run: async (client, options): Promise<unknown> => {
     const nif = options['nif']
     const clave = options['clave']

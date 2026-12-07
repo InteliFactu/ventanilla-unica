@@ -20,6 +20,7 @@ export const aeatBaja: Command = {
     'validar',
   ],
   effect: 'write',
+  nifFromCertificate: true,
   run: async (client, options): Promise<unknown> => {
     const nif = options['nif']
     if (!nif) throw new Error('--nif is required')

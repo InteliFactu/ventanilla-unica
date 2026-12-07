@@ -21,4 +21,18 @@ describe('usageText', () => {
     expect(lines).toContain('  aeat certificado-corriente  desc')
     expect(lines).toContain(`  ine x${' '.repeat(23)}desc`)
   })
+
+  it('marks a --nif that defaults to the certificate holder as optional', () => {
+    const text = usageText([
+      {
+        ...command('aeat', 'deudas'),
+        options: ['nif'],
+        nifFromCertificate: true,
+      },
+      { ...command('dehu', 'list'), options: ['nif'] },
+    ])
+
+    expect(text).toContain('desc ([--nif])')
+    expect(text).toContain('desc (--nif)')
+  })
 })

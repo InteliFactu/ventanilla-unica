@@ -14,6 +14,8 @@ export type Command = {
   readonly login?: 'password' | undefined
   /** False for offline commands (validators, calendars) that must run without a certificate. */
   readonly needsCertificate?: false | undefined
+  /** `--nif` defaults to the NIF the certificate acts for (the entity on a representative's certificate). */
+  readonly nifFromCertificate?: true | undefined
   /** What the command does beyond reading; `read` when absent. */
   readonly effect?: CommandEffect | undefined
   run(

@@ -8,6 +8,7 @@ export const dgtDatos: Command = {
   description:
     'What the DGT holds about the holder: identity, the postal address it notifies to, and the email and phone it has',
   options: ['nif'],
+  nifFromCertificate: true,
   run: async (client, options) => {
     const nif = options['nif']?.trim().toUpperCase()
     if (!nif) throw new Error('--nif is required')
