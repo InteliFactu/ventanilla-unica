@@ -11,7 +11,8 @@ import { roleceUrls } from './roleceUrls'
  * certificate IdP only, so the pasarela usually skips the chooser and answers
  * the AuthenticateCitizen hop directly (the chooser is still answered when it
  * appears). The relay lands on `ReturnAction`, whose meta refresh points to
- * the private home, which carries the logout link once the session is open.
+ * the private home, which carries the logout link once the session is open:
+ * `/rolece/logout` since 2026-12, `/rolece/public/logout.action` before.
  */
 export const openRoleceSession = async (client: HttpClient): Promise<void> => {
   const login = await client.request(roleceUrls.login)
@@ -29,7 +30,7 @@ export const openRoleceSession = async (client: HttpClient): Promise<void> => {
     : pasarela
   await walkSamlChain(client, relay)
   const home = await client.request(roleceUrls.home)
-  if (!home.text.includes('logout.action'))
+  if (!/\/rolece\/(?:public\/logout\.action|logout)\b/u.test(home.text))
     throw new Error(
       `ROLECE: the Cl@ve login did not open a session (landed on ${home.url})`,
     )

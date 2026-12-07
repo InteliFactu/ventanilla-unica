@@ -75,6 +75,7 @@ describe('runCli', () => {
   it('refuses to run without a certificate', async () => {
     const previous = { ...process.env }
     delete process.env['VENTANILLA_UNICA_CERT']
+    delete process.env['VENTANILLA_UNICA_P12']
     delete process.env['VENTANILLA_UNICA_KEY']
     try {
       await expect(runCli(['demo', 'echo'], [echo], () => {})).rejects.toThrow(

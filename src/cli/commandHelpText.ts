@@ -19,7 +19,7 @@ export const commandHelpText = (command: Command): string =>
     ...(command.needsCertificate === false || command.login === 'password'
       ? []
       : [
-          'Every command also takes --cert cert.pem --key key.pem (or VENTANILLA_UNICA_CERT and VENTANILLA_UNICA_KEY).',
+          'Every command also takes --cert cert.pem --key key.pem or --p12 cert.p12 (or VENTANILLA_UNICA_CERT and VENTANILLA_UNICA_KEY, or VENTANILLA_UNICA_P12 with VENTANILLA_UNICA_P12_PASSPHRASE).',
         ]),
     'Every command takes [--out dir] where it saves files.',
   ].join('\n')

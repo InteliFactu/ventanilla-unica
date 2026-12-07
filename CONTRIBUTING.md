@@ -63,8 +63,8 @@ Every option a command takes must be visible in its help. Declare it in
 `options`, list the ones it cannot run without in `required` (global ones such
 as `out` included), and set `nifFromCertificate` when `--nif` names the holder.
 The help, the missing-option error and the README syntax all come from those
-fields. Give the command a row in the README table that writes the required
-options bare and the optional ones in brackets.
+fields. Give the command a row in the tables of `README.md` and `README.es.md`
+that writes the required options bare and the optional ones in brackets.
 `src/cli/commandRegistry.test.ts` fails when a command refuses to run without an
 option it does not declare as required, or when its README row disagrees with
 `required`.
