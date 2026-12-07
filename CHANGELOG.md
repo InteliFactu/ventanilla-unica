@@ -171,6 +171,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- `--nif` is optional on the 18 commands that required it (the AEAT reads and
+  acts, `tgss deuda`, `tgss corriente`, `tea expedientes`, `dgt datos`): it
+  defaults to the NIF the certificate acts for, the entity's on a
+  representative's certificate. The help marks it `[--nif]`, and the README
+  gains a "Pending notifications" section listing the read command of every
+  sede.
 - `signAutoScript` is asynchronous (it may call a TSA) and takes an optional
   `post` to reach it.
 - XAdES now matches what AutoFirma 1.9 writes for the same input (compared

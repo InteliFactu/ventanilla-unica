@@ -9,6 +9,7 @@ export const aeatApoderamientos: Command = {
   description:
     'The Registro de apoderamientos of the holder: the powers it granted (--tipo otorgados, default) or the ones granted to it (--tipo recibidos); lists only, never revokes (--nif)',
   options: ['nif', 'tipo'],
+  nifFromCertificate: true,
   run: async (client, options) => {
     const nif = options['nif']
     if (!nif) throw new Error('--nif is required')

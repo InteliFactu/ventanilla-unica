@@ -8,6 +8,7 @@ export const aeatPagos: Command = {
   description:
     'Payments made at the Agencia Tributaria (MisPagos), with their receipt PDFs when --out is given',
   options: ['nif'],
+  nifFromCertificate: true,
   run: async (client, options, identity): Promise<unknown> => {
     const nif = options['nif']
     if (!nif) throw new Error('--nif is required')

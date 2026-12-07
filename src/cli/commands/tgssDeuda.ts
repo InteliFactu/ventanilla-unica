@@ -9,6 +9,7 @@ export const tgssDeuda: Command = {
   description:
     "Emit and read the 'informe de deuda exigible' at the Seguridad Social (--tipo detallado|total; each emission counts against the daily cap)",
   options: ['nif', 'tipo'],
+  nifFromCertificate: true,
   run: async (client, options): Promise<unknown> => {
     const nif = options['nif']
     if (!nif) throw new Error('--nif is required')

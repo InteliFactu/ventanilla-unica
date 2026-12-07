@@ -8,6 +8,7 @@ export const aeatExpedientes: Command = {
   description:
     'Read the holder’s AEAT Mis Expedientes list and its dated acts; --nombre acts for a represented holder',
   options: ['nif', 'nombre'],
+  nifFromCertificate: true,
   run: async (client, options, identity) => {
     const nif = options['nif']
     if (!nif) throw new Error('--nif is required')

@@ -8,6 +8,7 @@ export const teaExpedientes: Command = {
   description:
     'Whether the Tribunales Económico-Administrativos hold a case for the certificate holder ("Mis expedientes"); refuses, reading nothing, when the list has rows (their layout is not captured yet)',
   options: ['nif'],
+  nifFromCertificate: true,
   run: async (client, options) => {
     const nif = options['nif']
     if (!nif) throw new Error('--nif is required')
