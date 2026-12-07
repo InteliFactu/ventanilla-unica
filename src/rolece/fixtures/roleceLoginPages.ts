@@ -17,6 +17,6 @@ export const roleceLoginPages = (): HttpResponse[] => [
   ),
   htmlResponse(
     'https://registrodelicitadores.gob.es/rolece/public/iniciologin.action',
-    '<a href="https://registrodelicitadores.gob.es:443/rolece/public/logout.action">Finalizar Sesión</a>',
+    '<a href="https://registrodelicitadores.gob.es:443/rolece/logout">Finalizar Sesión</a>',
   ),
 ]

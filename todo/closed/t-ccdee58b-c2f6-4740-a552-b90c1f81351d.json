@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-ccdee58b-c2f6-4740-a552-b90c1f81351d",
   "title": "Restore the ROLECE Cl@ve certificate login",
-  "state": "pending",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -10,5 +10,10 @@
   "created": "2026-12-07",
   "notes": [
     "2026-12-07: `ventanilla-unica rolece estado` with the Vibra Lab certificate (B22903801), with and without --nif, fails: 'ROLECE: the Cl@ve login did not open a session (landed on https://registrodelicitadores.gob.es/rolece/public/iniciologin.action)'. Other Cl@ve-based reads (aeat declaraciones, dehu list) worked the same day. Next: capture the relay hops of one login and compare with the current walkSamlChain flow."
+  ],
+  "closed": "2026-12-07",
+  "result": "Restore the ROLECE Cl@ve certificate login",
+  "evidence": [
+    "2026-12-07: login trace showed SAML Success and a logged-in home whose logout link is now /rolece/logout; openRoleceSession checks both markers; live 'ventanilla-unica rolece estado' with the Vibra Lab certificate and no --nif returned B22903801 NO INSCRITO EN EL REGISTRO."
   ]
 }

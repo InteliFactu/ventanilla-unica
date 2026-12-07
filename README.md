@@ -652,7 +652,11 @@ openssl pkcs12 -legacy -in certificate.p12 -nocerts -nodes -out key.pem
 chmod 600 key.pem
 ```
 
-Then either pass the paths or export them:
+Or skip the conversion and pass the bundle itself: `--p12 certificate.p12` (or
+`VENTANILLA_UNICA_P12`), with its passphrase in
+`VENTANILLA_UNICA_P12_PASSPHRASE`. It is opened in memory with the system's
+`openssl`, so no PEM file is written. With PEM files, either pass the paths or
+export them:
 
 ```sh
 ventanilla-unica aeat deudas --cert cert.pem --key key.pem

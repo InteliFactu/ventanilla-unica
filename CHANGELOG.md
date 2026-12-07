@@ -15,6 +15,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `--p12 certificate.p12` (or `VENTANILLA_UNICA_P12`, passphrase in
+  `VENTANILLA_UNICA_P12_PASSPHRASE`) reads an FNMT PKCS#12 bundle directly,
+  opened in memory with the system's `openssl` (`-legacy` when OpenSSL 3 or
+  later needs it), so the PEM conversion is no longer required.
 - `aeat escrito` files a writing at the AEAT registry under a procedure's
   trámite (GZ285 for rectificación de autoliquidaciones) when there is no
   notification CSV, in the holder's own name or, with `--nif`, en representación
@@ -200,6 +204,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- ROLECE: the login check looked for `logout.action`, which the private home
+  replaced with `/rolece/logout` in December 2026, so every `rolece` command
+  reported "the Cl@ve login did not open a session" after a successful login.
+- `README.es.md` lists the 34 commands it lacked, and the registry test checks
+  both READMEs.
 - `aeat cita` without `--confirmar si` stops after the offer list instead of
   preselecting the slot, which the AEAT held as "Cita pendiente de confirmar"
   and hid from later searches; a confirmed run checks `--out` and the contact

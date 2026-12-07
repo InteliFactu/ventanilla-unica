@@ -44,6 +44,7 @@ export const runCli = async (
       : await loadCertificateIdentity({
           cert: options['cert'],
           key: options['key'],
+          p12: options['p12'],
         })
   const result = await command.run(
     createHttpClient(identity),

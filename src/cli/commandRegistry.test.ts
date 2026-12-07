@@ -24,12 +24,9 @@ const demandedOptions = (message: string): string[] => {
 }
 
 /** The options a README usage row writes outside brackets, by command. */
-const readmeRequired = (): Map<string, string[]> => {
+const readmeRequired = (file: string): Map<string, string[]> => {
   // eslint-disable-next-line security/detect-non-literal-fs-filename
-  const readme = readFileSync(
-    new URL('../../README.md', import.meta.url),
-    'utf8',
-  )
+  const readme = readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8')
   const rows = new Map<string, string[]>()
   for (const match of readme.matchAll(
     /`ventanilla-unica ([^ `]+) ([^ `]+)((?: [^`]*)?)`/gu,
@@ -103,19 +100,22 @@ describe('commandRegistry', () => {
     expect(failures).toEqual([])
   }, 60_000)
 
-  it('documents every command in the README with the same required options', () => {
-    const rows = readmeRequired()
-    const failures: string[] = []
-    for (const command of commandRegistry) {
-      const documented = rows.get(label(command))
-      const required = [...(command.required ?? [])].sort().join(' ')
-      if (documented === undefined)
-        failures.push(`${label(command)}: no README row`)
-      else if (documented.join(' ') !== required)
-        failures.push(
-          `${label(command)}: README requires "${documented.join(' ')}", the command "${required}"`,
-        )
-    }
-    expect(failures).toEqual([])
-  })
+  it.each(['README.md', 'README.es.md'])(
+    'documents every command in %s with the same required options',
+    (file) => {
+      const rows = readmeRequired(file)
+      const failures: string[] = []
+      for (const command of commandRegistry) {
+        const documented = rows.get(label(command))
+        const required = [...(command.required ?? [])].sort().join(' ')
+        if (documented === undefined)
+          failures.push(`${label(command)}: no README row`)
+        else if (documented.join(' ') !== required)
+          failures.push(
+            `${label(command)}: README requires "${documented.join(' ')}", the command "${required}"`,
+          )
+      }
+      expect(failures).toEqual([])
+    },
+  )
 })
