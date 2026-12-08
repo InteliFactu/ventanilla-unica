@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-6fb5edec-7f25-4e11-b60b-29f324c12f18",
+  "title": "Drop the dead --nif default from aeat cita and aeat modelo190",
+  "state": "pending",
+  "category": "refactors",
+  "type": "chore",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-08",
+  "discovered_from": "t-573aa634-a9b9-4955-8452-7b1f74287faf",
+  "notes": [
+    "aeat cita has login: 'password' and aeat modelo190 has needsCertificate: false (aeatModelo190.ts:19), so runCli.ts:36-40 loads no identity and nifFromCertificate: true never fills --nif. The help still promises a certificate default (commandHelpText.ts:14-18). Smallest next step: remove the flag from both and let commandRegistry.test.ts reject the combination."
+  ]
+}

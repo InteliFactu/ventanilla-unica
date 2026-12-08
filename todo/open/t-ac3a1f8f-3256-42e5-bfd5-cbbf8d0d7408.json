@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-ac3a1f8f-3256-42e5-bfd5-cbbf8d0d7408",
+  "title": "Refuse a --nif other than the session holder in tgss deuda and tgss corriente",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-08",
+  "discovered_from": "t-573aa634-a9b9-4955-8452-7b1f74287faf",
+  "notes": [
+    "readTgssDebt (src/tgss/debt/readTgssDebt.ts:19-39) logs in with the certificate and emits the session holder's report; nif is used only in the result and in the PDF file name (lines 29, 36, 38). emitUpToDateCertificate (src/tgss/certificates/emitUpToDateCertificate.ts:18-46) uses nif only at lines 37 and 43. So 'tgss deuda --nif X' with holder Y's certificate returns Y's debt report labelled and saved as X's. Same defect family as aeat comparecer (docs/specs/aeat-notificaciones-en-nombre-de.md, section 'Other commands audited'). Smallest next step: compare --nif with certificateNifs(identity) as aeatPagos.ts:15-21 does and refuse a mismatch."
+  ],
+  "done_when": [
+    "a --nif that the certificate does not act for is refused before login, with a test; own-holder runs are unchanged"
+  ]
+}
