@@ -21,6 +21,7 @@
     "FIRMA_* requests, so the HTTP bodies are still not on disk. Next step: rerun",
     "`ceus-expediente.mjs` (read-only) with Playwright request logging to record",
     "the CEUS bodies, then port; the deferral bodies need the next real deferral",
-    "the owner authorises."
+    "the owner authorises.",
+    "2026-12-08: the descriptions at src/cli/commands/tgssAplazamiento.ts:10 and tgssAdjuntar.ts:10 still end with '--confirmar si to submit' although confirmation always throws (requestDeferral.ts:21-24, attachToExpediente.ts:23-26); README.md:144-145 says 'Plan only for now'. Until the submit exists, reword both descriptions to plan only, as tgssDomicilio.ts:10 does."
   ]
 }

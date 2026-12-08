@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-ec4f880a-927a-4575-85b0-230d5ca4d392",
+  "title": "Declare the emit effect on the report and certificate emitters",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-08",
+  "discovered_from": "t-782cd0cf-3e66-4401-a729-b02321012598",
+  "notes": [
+    "CommandEffect.ts:4 defines emit as asking the portal to generate a document that may count against a daily cap, and README.md 'What it will not do' says those commands say so in --help. Only aeatBorradorAutoliquidacion, aeatCertificadoCorriente and cirbeInforme declare effect: 'emit'. tgssDeuda, tgssCorriente, tgssVidaLaboral, tgssSituacion, tgssNss, tgssDatos, tgssAlta, tgssEmpresario, tgssBases, aeatCertificadoCensal and sepeCertificado declare no effect, so their help prints 'Reads only.' (commandEffectNotes.ts:3). TGSS refuses around the third request per holder and day. Smallest next step: add the effect to each after confirming it emits, and assert it in commandRegistry.test.ts."
+  ],
+  "done_when": [
+    "the help of every emitting command prints the emit note"
+  ]
+}

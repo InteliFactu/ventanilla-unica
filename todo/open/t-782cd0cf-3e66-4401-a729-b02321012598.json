@@ -10,7 +10,8 @@
   "created": "2026-12-03",
   "due": "2026-12-30",
   "notes": [
-    "No command files an alta in the RETA. Needed for Alba Prieto's alta with effect 04/01/2027 with the cuota reducida of LETA art. 38 ter requested in the same alta, CNAE, domicile and direct-debit account (gestoria task on her autoempleo). Plan offline by default, write only behind --confirmar si."
+    "No command files an alta in the RETA. Needed for a natural person's alta with a future effect date with the cuota reducida of LETA art. 38 ter requested in the same alta, CNAE, domicile and direct-debit account. Plan offline by default, write only behind --confirmar si.",
+    "The pending alta takes effect on 04/01/2027; the holder is named in the private gestoria records, not here."
   ],
   "done_when": [
     "the command plans the alta offline and, if Import@ss offers it, reaches the final confirmation screen without submitting"

@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-439a97d3-1e8c-410d-bd18-159e0e8a2583",
+  "title": "Add command and fill-step tests for aeat actividades",
+  "state": "pending",
+  "category": "testing",
+  "type": "test",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-08",
+  "discovered_from": "t-ed0f101a-d888-43fa-bc6c-016296cf374d",
+  "notes": [
+    "src/cli/commands/aeatActividades.test.ts does not exist, while aeatBaja.test.ts and aeatDomicilio.test.ts do, so the option mapping and the --validar/--confirmar strictness are covered only by the generic commandRegistry.test.ts. fillActivities, addActivity and addOutsidePremises have no test: src/aeat/activities/registerActivities.test.ts mocks fillActivities. The baja flow has fillDeregistration.test.ts and the m036Portal fake client to copy. The 036 alta spec (docs/specs/aeat-036-alta-empresario.md) builds on these steps."
+  ],
+  "done_when": [
+    "a command test proves nothing is filed without --confirmar si, and a fake-client test records the events fillActivities sends"
+  ]
+}

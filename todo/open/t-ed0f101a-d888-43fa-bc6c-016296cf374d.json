@@ -10,7 +10,8 @@
   "created": "2026-12-03",
   "due": "2026-12-30",
   "notes": [
-    "aeat actividades only fills the 036 activity page (casilla 127, outside premises) for a holder already in the census as an entrepreneur. A first alta of a natural person also needs the start-of-activity declaration and the IVA (régimen general, quarterly 303) and IRPF (estimación directa simplificada, quarterly 130) pages. Needed for Alba Prieto's alta with effect 04/01/2027 (gestoria task on her autoempleo). Write acts behind --confirmar si; --validar si validates without filing."
+    "aeat actividades only fills the 036 activity page (casilla 127, outside premises) for a holder already in the census as an entrepreneur. A first alta of a natural person also needs the start-of-activity declaration and the IVA (régimen general, quarterly 303) and IRPF (estimación directa simplificada, quarterly 130) pages. Needed for a natural person's alta with a future effect date. Write acts behind --confirmar si; --validar si validates without filing.",
+    "The pending alta takes effect on 04/01/2027; the holder is named in the private gestoria records, not here."
   ],
   "done_when": [
     "a --validar si run for the holder fills every page of the alta 036 and the AEAT validates it without errors, filing nothing"

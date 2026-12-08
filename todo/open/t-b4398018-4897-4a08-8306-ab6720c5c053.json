@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-b4398018-4897-4a08-8306-ab6720c5c053",
+  "title": "Check calendar dates and the NIF control character in the modelo 036 offline checks",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-08",
+  "discovered_from": "t-ed0f101a-d888-43fa-bc6c-016296cf374d",
+  "notes": [
+    "activitiesProblems.ts:12 and deregistrationProblems.ts:15 test --fecha with a shape regex only, so 31/02/2026 passes the offline plan and reaches the AEAT. activitiesProblems.ts:9 accepts any nine [0-9A-Z] characters as --nif. Smallest next step: add a calendar check and reuse validateNif (src/tools/nif/validators/validateNif.ts)."
+  ],
+  "done_when": [
+    "an impossible date and a NIF with a wrong control character are reported in the plan notes without a request"
+  ]
+}
