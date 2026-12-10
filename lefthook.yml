@@ -41,4 +41,8 @@ pre-push:
     secrets:
       run: gitleaks detect --no-banner --redact
     gate:
+      # a backlog-only push needs tadu doctor alone (CLAUDE.md), so it skips the gate
+      exclude:
+        - 'todo/**'
+        - 'TODO_HISTORY_INDEX.jsonl'
       run: pnpm check:ci
