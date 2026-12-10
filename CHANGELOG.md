@@ -15,6 +15,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `dehu comunicaciones` lists the holder's DEHU communications (comunicaciones),
+  which `dehu list` never showed: an AEAT embargo lift arrives as one. With
+  `--out` it downloads each one's document. Reads only.
 - `--p12 certificate.p12` (or `VENTANILLA_UNICA_P12`, passphrase in
   `VENTANILLA_UNICA_P12_PASSPHRASE`) reads an FNMT PKCS#12 bundle directly,
   opened in memory with the system's `openssl` (`-legacy` when OpenSSL 3 or

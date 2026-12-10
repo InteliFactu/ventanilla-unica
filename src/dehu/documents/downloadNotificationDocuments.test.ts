@@ -96,7 +96,7 @@ describe('downloadNotificationDocuments', () => {
     expect(result.requested).toBe(1)
     expect(result.downloaded.map((d) => d.reference)).toEqual(['R2'])
     expect(result.notes).toContain(
-      "1 requested identifier(s) not among the year's realized notifications",
+      "1 requested identifier(s) not among the year's items",
     )
   })
 
