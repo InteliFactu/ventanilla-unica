@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import type { HttpClient } from '../../../http/types/HttpClient'
 import type { HttpResponse } from '../../../http/types/HttpResponse'
+import { communicationsCollection } from '../../api/communicationsCollection'
 import { fetchNotificationFile } from './fetchNotificationFile'
 
 const answer = (status: number, text: string): HttpResponse => ({
@@ -39,6 +40,27 @@ describe('fetchNotificationFile', () => {
     expect(request.mock.calls[0]?.[1]).toMatchObject({
       headers: { Authorization: 'Bearer TOKEN' },
     })
+  })
+
+  it('reads a communication document from the communications resource', async () => {
+    const request = vi
+      .fn<HttpClient['request']>()
+      .mockResolvedValue(
+        answer(200, JSON.stringify({ content: 'JVBERi0=', name: 'c.pdf' })),
+      )
+    const client: HttpClient = { request, cookie: () => undefined }
+
+    await fetchNotificationFile({
+      client,
+      authData: 'TOKEN',
+      reference: 'REF',
+      kind: 'document',
+      collection: communicationsCollection,
+    })
+
+    expect(request.mock.calls[0]?.[0]).toBe(
+      'https://dehu.redsara.es/api/v1/communications/REF/document',
+    )
   })
 
   it('returns only the status when the portal does not answer 200', async () => {

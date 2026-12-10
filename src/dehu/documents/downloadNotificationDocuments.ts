@@ -28,12 +28,15 @@ export const downloadNotificationDocuments = async (
     client,
     authData,
     query.year,
+    query.collection,
   )
   const wanted = query.ids === undefined ? undefined : new Set(query.ids)
   const selected = realized.notifications.filter(
     (notification) => wanted === undefined || wanted.has(notification.id),
   )
-  const notes = ['reads realized notifications only; none is opened']
+  const notes = [
+    'reads realized notifications or communications only; none is opened',
+  ]
   const downloaded: DownloadedDocument[] = []
   for (const [index, notification] of selected.entries()) {
     const reference = notification.reference
@@ -44,12 +47,17 @@ export const downloadNotificationDocuments = async (
     if (index > 0) await sleep(pacingMs)
     const item = { id: notification.id, reference }
     downloaded.push(
-      await downloadOneNotification({ client, authData }, item, outDir, sleep),
+      await downloadOneNotification(
+        { client, authData, collection: query.collection },
+        item,
+        outDir,
+        sleep,
+      ),
     )
   }
   if (wanted !== undefined && selected.length < wanted.size)
     notes.push(
-      `${String(wanted.size - selected.length)} requested identifier(s) not among the year's realized notifications`,
+      `${String(wanted.size - selected.length)} requested identifier(s) not among the year's items`,
     )
   return { year: query.year, requested: selected.length, downloaded, notes }
 }

@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import type { HttpClient } from '../../../http/types/HttpClient'
 import type { HttpResponse } from '../../../http/types/HttpResponse'
+import { communicationsCollection } from '../../api/communicationsCollection'
 import { fetchRealizedNotifications } from './fetchRealizedNotifications'
 
 const jsonPage = (body: unknown): HttpResponse => {
@@ -56,5 +57,27 @@ describe('fetchRealizedNotifications', () => {
 
     expect(result.notifications).toHaveLength(101)
     expect(result.pages).toBe(13)
+  })
+
+  it('sweeps communications by their availability date when asked', async () => {
+    const request = vi
+      .fn<HttpClient['request']>()
+      .mockResolvedValue(jsonPage({ items: [] }))
+    const client: HttpClient = { request, cookie: () => undefined }
+
+    await fetchRealizedNotifications(
+      client,
+      'TOKEN',
+      2026,
+      communicationsCollection,
+    )
+
+    const [url, options] = request.mock.calls[11] ?? []
+    expect(url).toContain('https://dehu.redsara.es/api/v1/communications?')
+    expect(url).toContain('availabilityDate%5Bleft_date%5D=01%2F12%2F2026')
+    expect(url).toContain('availabilityDate%5Bright_date%5D=31%2F12%2F2026')
+    expect(options).toMatchObject({
+      referer: 'https://dehu.redsara.es/es/communications',
+    })
   })
 })
