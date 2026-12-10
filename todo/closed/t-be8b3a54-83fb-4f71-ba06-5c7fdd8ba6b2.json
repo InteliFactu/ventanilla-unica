@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-be8b3a54-83fb-4f71-ba06-5c7fdd8ba6b2",
   "title": "Read DEHU communications (comunicaciones), not only notifications",
-  "state": "pending",
+  "state": "done",
   "category": "dehu",
   "type": "feature",
   "priority": "high",
@@ -10,5 +10,10 @@
   "created": "2026-12-10",
   "notes": [
     "2026-12-10: AEAT sent Inma an embargo lift as a DEHU comunicación (2616418005337), invisible to dehu list and dehu documentos, which only read /api/v1/notifications and /api/v1/realized_notifications. Probed read-only with her certificate: GET https://dehu.redsara.es/api/v1/communications?availabilityDate[left_date]=01/12/2026&availabilityDate[right_date]=31/12/2026&page=1&limit=50 returns {count,total,items:[{identifier,sentReference,state (LEIDA),concept,emitterEntity,nifTitular,availabilityDate,finalDate,postalDelivery,hasAnnexes}]}; without the date range it answers 400 communications-appear-date-range-missing-error. GET /api/v1/communications/{sentReference}/document returns JSON {name, content base64 PDF}; GET /api/v1/communications/{sentReference} returns metadata. Smallest next step: a dehu comunicaciones command (list by month window like realizedMonthWindow, plus --out download), reads only."
+  ],
+  "closed": "2026-12-10",
+  "result": "Read DEHU communications (comunicaciones), not only notifications",
+  "evidence": [
+    "dehu comunicaciones added (commit 19c4dfb); live 2026-12-10 with Inma's certificate: listed 2 communications for 2026 and downloaded 2616418005337_document.pdf (359203 bytes, 'LEVANTAMIENTO DE EMBARGO'). Full suite 2584 tests pass; type-check, lint, knip and dupes clean."
   ]
 }
