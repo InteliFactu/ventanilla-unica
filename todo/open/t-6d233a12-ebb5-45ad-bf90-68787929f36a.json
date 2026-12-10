@@ -1,0 +1,14 @@
+{
+  "tadu": 2,
+  "id": "t-6d233a12-ebb5-45ad-bf90-68787929f36a",
+  "title": "Fetch the act when dehu comparecer opens an AEAT notification (document download fails)",
+  "state": "pending",
+  "category": "dehu",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-10",
+  "notes": [
+    "2026-12-10: dehu comparecer --id 2699421925200 --confirmar si --out d accepted the notification (status 200) and saved the voucher, but files[kind=document] came back status failed; dehu documentos --id 2699421925200 failed the same way. The AEAT sede still listed it as '*** Pendiente de notificar ***' and aeat deudas kept failing with 'AEAT: unexpected page instead of the debt list' until aeat comparecer --id 2699421925200 --confirmar si opened it there, which saved the acto and acuse. Next: reproduce on the next AEAT notice; when the DEHÚ document fails for an AEAT issuer, say so and point to aeat comparecer, and make aeat deudas name a pending AEAT notification as the cause of the unexpected page."
+  ]
+}

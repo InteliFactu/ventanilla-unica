@@ -1,0 +1,14 @@
+{
+  "tadu": 2,
+  "id": "t-20a1a786-ebc5-4830-abad-80485f5bc995",
+  "title": "Answer an empty list from dgt sanciones when Mi DGT shows no sanctions",
+  "state": "pending",
+  "category": "dgt",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-10",
+  "notes": [
+    "2026-12-10: dgt sanciones with Christian's certificate (76048463K) failed with 'DGT: https://sede.dgt.gob.es/es/mi_dgt/mis-sanciones/ carried no sanctions table; the page changed or the session is not Mi DGT', while Inma's certificate read her one sanction fine. Likely a holder with zero sanctions gets no table. Next: capture the page for a holder without sanctions and return [] with a note instead of an error."
+  ]
+}
