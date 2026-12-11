@@ -9,6 +9,7 @@ import { sumDebtTotals } from './mappers/sumDebtTotals'
 import { parseDebtDetail } from './parsers/parseDebtDetail'
 import { parseDebtRows } from './parsers/parseDebtRows'
 import { parseNoDebtsHint } from './parsers/parseNoDebtsHint'
+import { parsePendingNotificationsGate } from './parsers/parsePendingNotificationsGate'
 import type { AeatDebtReport } from './types/AeatDebtReport'
 import type { Debt } from './types/Debt'
 
@@ -28,6 +29,12 @@ export const sweepAeatDebts = async (
   const rows = parseDebtRows(listHtml)
   const entity = parseEntityName(listHtml)
   const hint = rows.length === 0 ? parseNoDebtsHint(listHtml) : undefined
+  const gate =
+    rows.length === 0 ? parsePendingNotificationsGate(listHtml) : undefined
+  if (gate !== undefined)
+    throw new Error(
+      `AEAT: debt list locked: ${gate} It opens once they are notified (dehu list shows them; opening one is comparecer)`,
+    )
   // The identification form and error pages can show the holder's name.
   if (rows.length === 0 && hint === undefined)
     throw new Error('AEAT: unexpected page instead of the debt list')

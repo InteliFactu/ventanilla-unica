@@ -128,6 +128,21 @@ describe('sweepAeatDebts', () => {
     ).rejects.toThrow('unexpected page instead of the debt list')
   })
 
+  it('says the list is locked by pending notifications instead of an unexpected page', async () => {
+    const request = vi.fn<HttpClient['request']>().mockResolvedValue(
+      page(`
+        <li>12345678Z JANE DOE tiene notificaciones pendientes.</li>
+        <li>Antes de continuar acceda al enlace: <a href='x'>Consultar notificaciones pendientes</a></li>
+        <form><input name="fnif"><input name="ACEPTAR"></form>
+      `),
+    )
+    await expect(
+      sweepAeatDebts({ request, cookie: () => undefined }, '12345678Z'),
+    ).rejects.toThrow(
+      'AEAT: debt list locked: 12345678Z JANE DOE tiene notificaciones pendientes.',
+    )
+  })
+
   it('skips the SRAF agreements when told to, saying why', async () => {
     const client = buildClient({
       'https://www1.agenciatributaria.gob.es/wlpl/BUGC-JDIT/MdcAcceso': () =>
