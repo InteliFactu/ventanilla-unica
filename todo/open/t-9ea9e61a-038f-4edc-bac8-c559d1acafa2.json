@@ -1,0 +1,14 @@
+{
+  "tadu": 2,
+  "id": "t-9ea9e61a-038f-4edc-bac8-c559d1acafa2",
+  "title": "aeat deudas fails for Inmaculada's own certificate with 'unexpected page instead of the debt list'",
+  "state": "pending",
+  "category": "aeat",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-11",
+  "notes": [
+    "2026-12-11: three runs (PEM via --cert/--key with and without --nif 08885194H, and VENTANILLA_UNICA_P12 env) all exit 1 with 'ventanilla-unica: AEAT: unexpected page instead of the debt list'. Same command with Christian's certificate (76048463K) succeeded the same session; Inmaculada's read worked on 2026-12-10 (estado-deudas-2026-12-10/aeat-08885194H.json). Cert decodes fine (CN GARCIA NOGALES INMACULADA - 08885194H). Smallest next step: save the unexpected page HTML on this error path (--debug or to --out) to see whether the AEAT shows an interstitial (aviso, datos de contacto, or a pending notification) for this holder."
+  ]
+}
