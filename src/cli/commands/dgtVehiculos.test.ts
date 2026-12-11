@@ -10,7 +10,7 @@ describe('dgt vehiculos', () => {
   it('reads the vehicles and stays read-only', async () => {
     const client = scriptedClient()
     await dgtVehiculos.run(client, {})
-    expect(readVehicles).toHaveBeenCalledWith(client)
+    expect(readVehicles).toHaveBeenCalledWith(client, false)
     expect(dgtVehiculos.effect).toBeUndefined()
   })
 })
