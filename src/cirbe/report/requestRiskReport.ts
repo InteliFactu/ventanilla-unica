@@ -21,7 +21,7 @@ import { submitReportRequest } from './fetchers/submitReportRequest'
  * informe") for the latest period the portal offers. Success is the
  * `PeticionInformeRiesgo#Informacion` screen; a `Final_Operacion` without
  * errors means the flow died silently. The report resolves asynchronously
- * (observed 14 minutes to 2 hours); `cirbe estado --out` downloads it.
+ * (observed 14 minutes to 2 hours by day, about 06:15 the next morning for a night request); `cirbe estado --out` downloads it.
  */
 export const requestRiskReport = async (
   client: HttpClient,
@@ -50,7 +50,7 @@ export const requestRiskReport = async (
     errors: readErrorFlags(accepted.text),
     requests: await listRiskRequests(client),
     notes: [
-      'the report resolves asynchronously (observed 14 minutes to 2 hours); download it with `cirbe estado --out <dir>` within 20 days of resolution',
+      'the report resolves asynchronously (observed 14 minutes to 2 hours by day, about 06:15 the next morning for a night request); download it with `cirbe estado --out <dir>` within 20 days of resolution',
     ],
   }
 }
