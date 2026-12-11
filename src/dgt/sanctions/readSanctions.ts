@@ -17,7 +17,8 @@ export const readSanctions = async (
   outDir?: string,
 ): Promise<readonly DgtSanction[]> => {
   const page = await loginWithCertificate(client, dgtUrls.sanctionsPage)
-  if (page.text.includes('Actualmente no tienes publicada ninguna sanción'))
+  // The sede writes the notice with an entity: `sanci&oacute;n`.
+  if (page.text.includes('Actualmente no tienes publicada ninguna sanci'))
     return []
   if (!page.text.includes('id="datatable_sanciones"'))
     throw new Error(

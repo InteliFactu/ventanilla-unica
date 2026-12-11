@@ -40,7 +40,7 @@ describe('readSanctions', () => {
   it('answers no fines when the sede says none is published', async () => {
     const client = scriptedClient(
       ...loginLandingOn(
-        '<h1>Mis sanciones</h1><p>Actualmente no tienes publicada ninguna sanción.</p>',
+        '<h1>Mis sanciones</h1><p>Actualmente no tienes publicada ninguna sanci&oacute;n.</p>',
       ),
     )
     expect(await readSanctions(client)).toEqual([])
