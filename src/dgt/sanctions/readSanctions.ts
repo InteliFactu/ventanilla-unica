@@ -17,6 +17,8 @@ export const readSanctions = async (
   outDir?: string,
 ): Promise<readonly DgtSanction[]> => {
   const page = await loginWithCertificate(client, dgtUrls.sanctionsPage)
+  if (page.text.includes('Actualmente no tienes publicada ninguna sanción'))
+    return []
   if (!page.text.includes('id="datatable_sanciones"'))
     throw new Error(
       `DGT: ${page.url} carried no sanctions table; the page changed or the session is not Mi DGT`,

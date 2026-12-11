@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { htmlResponse } from '../../http/fixtures/htmlResponse'
 import { scriptedClient } from '../../http/fixtures/scriptedClient'
+import type { HttpClient } from '../../http/types/HttpClient'
 import { loginWithCertificate } from '../session/loginWithCertificate'
 import { readVehicles } from './readVehicles'
 
@@ -29,6 +30,35 @@ describe('readVehicles', () => {
         combustible: 'DIESEL',
       },
     ])
+  })
+
+  it('adds each vehicle detail page when asked', async () => {
+    vi.mocked(loginWithCertificate).mockResolvedValue(
+      htmlResponse(
+        'https://sede.dgt.gob.es/es/mi_dgt/mis-vehiculos/',
+        page(
+          '<tr><td data-th="Matrícula"><a href="/es/mi_dgt/mis-vehiculos/detalle-vehiculo/?matricula=0000AAA&amp;ts=1&amp;token=t"> 0000AAA</a></td><td data-th="Matriculación"> 01/01/2010</td><td data-th="Marca"> MARCA</td><td data-th="Modelo"> MODELO</td><td data-th="Combustible"> DIESEL</td></tr>',
+        ),
+      ),
+    )
+    const request = vi
+      .fn<HttpClient['request']>()
+      .mockResolvedValue(
+        htmlResponse(
+          'https://sede.dgt.gob.es/es/mi_dgt/mis-vehiculos/detalle-vehiculo/',
+          '<h4 class="col subtitle">Km última ITV</h4></div><p class="x"> 123456</p>',
+        ),
+      )
+    const client: HttpClient = { request, cookie: () => undefined }
+    const [vehicle] = await readVehicles(client, true)
+    expect(vehicle?.detalle).toEqual({
+      campos: { 'Km última ITV': '123456' },
+      avisos: [],
+    })
+    expect(request).toHaveBeenCalledWith(
+      'https://sede.dgt.gob.es/es/mi_dgt/mis-vehiculos/detalle-vehiculo/?matricula=0000AAA&ts=1&token=t',
+      { referer: 'https://sede.dgt.gob.es/es/mi_dgt/mis-vehiculos/' },
+    )
   })
 
   it('fails on a page that is not Mis vehiculos', async () => {

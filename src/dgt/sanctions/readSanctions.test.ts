@@ -37,6 +37,15 @@ describe('readSanctions', () => {
     ])
   })
 
+  it('answers no fines when the sede says none is published', async () => {
+    const client = scriptedClient(
+      ...loginLandingOn(
+        '<h1>Mis sanciones</h1><p>Actualmente no tienes publicada ninguna sanción.</p>',
+      ),
+    )
+    expect(await readSanctions(client)).toEqual([])
+  })
+
   it('refuses a page without the sanctions table rather than report none', async () => {
     const client = scriptedClient(...loginLandingOn('<h1>Mi DGT</h1>'))
     await expect(readSanctions(client)).rejects.toThrow('no sanctions table')
