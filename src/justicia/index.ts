@@ -1,3 +1,6 @@
+export { planJusticiaAntecedentes } from './antecedentes/planJusticiaAntecedentes'
+export type { AntecedentesPenalesForm } from './antecedentes/types/AntecedentesPenalesForm'
+export type { AntecedentesPenalesPlan } from './antecedentes/types/AntecedentesPenalesPlan'
 export { listJusticiaDocuments } from './documents/listJusticiaDocuments'
 export type { JusticiaDocument } from './documents/types/JusticiaDocument'
 export type { JusticiaDocumentsQuery } from './documents/types/JusticiaDocumentsQuery'

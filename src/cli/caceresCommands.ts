@@ -1,4 +1,5 @@
 import { caceresAportar } from './commands/caceresAportar'
+import { caceresCertificadoPadron } from './commands/caceresCertificadoPadron'
 import { caceresDatosContacto } from './commands/caceresDatosContacto'
 import { caceresDatosPersonales } from './commands/caceresDatosPersonales'
 import { caceresExpedientes } from './commands/caceresExpedientes'
@@ -16,6 +17,7 @@ export const caceresCommands: readonly Command[] = [
   caceresNotificaciones,
   caceresRegistros,
   caceresDatosPersonales,
+  caceresCertificadoPadron,
   caceresPadron,
   caceresProcedimiento,
   caceresDatosContacto,

@@ -16,6 +16,7 @@ import { facePreparar } from './commands/facePreparar'
 import { firmarPdf } from './commands/firmarPdf'
 import { firmarXml } from './commands/firmarXml'
 import { inssContacto } from './commands/inssContacto'
+import { justiciaAntecedentesPenales } from './commands/justiciaAntecedentesPenales'
 import { justiciaDocumentos } from './commands/justiciaDocumentos'
 import { justiciaExpedientes } from './commands/justiciaExpedientes'
 import { nicCorreo } from './commands/nicCorreo'
@@ -77,6 +78,7 @@ export const commandRegistry: readonly Command[] = [
   dgtDomicilio,
   justiciaExpedientes,
   justiciaDocumentos,
+  justiciaAntecedentesPenales,
   nicCorreo,
   registradoresNota,
   ...regCommands,
