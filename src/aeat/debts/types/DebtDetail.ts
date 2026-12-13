@@ -6,6 +6,10 @@ export type DebtDetail = {
   /** Voluntary-payment deadline reported by AEAT, in YYYY-MM-DD format. */
   readonly fechaLimiteVoluntaria?: string
   readonly importeDeuda?: MoneyAmount | undefined
+  /** Recargo de apremio as assessed on the whole debt; the sede does not split the pending part. */
+  readonly recargoApremio?: MoneyAmount | undefined
+  /** Importe de la deuda plus the recargo, before payments. */
+  readonly totalImporte?: MoneyAmount | undefined
   readonly cancelado?: MoneyAmount | undefined
   readonly principalHoy?: MoneyAmount | undefined
   readonly interesesHoy?: MoneyAmount | undefined

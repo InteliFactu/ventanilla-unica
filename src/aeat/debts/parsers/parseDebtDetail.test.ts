@@ -8,6 +8,8 @@ const detalleDdaPresentFixture = `
 <table>
 <tr><td>Fecha de liquidación:</td><td>03-05-2025</td></tr>
 <tr><td>Importe de la deuda:</td><td>1.611,49</td></tr>
+<tr><td>Recargo de apremio ordinario:</td><td>133,74</td></tr>
+<tr><td>Total importe:</td><td>1.745,23</td></tr>
 <tr><td>Total importes cancelados:</td><td>1.105,97</td></tr>
 <tr><td>Importe deuda a ingresar:</td><td>639,26</td></tr>
 <tr><td>Intereses:</td><td>12,40</td></tr>
@@ -28,6 +30,8 @@ describe('parseDebtDetail', () => {
     expect(parseDebtDetail(detalleDdaPresentFixture)).toEqual({
       fechaLiquidacion: '03-05-2025',
       importeDeuda: { text: '1.611,49', amount: 1611.49 },
+      recargoApremio: { text: '133,74', amount: 133.74 },
+      totalImporte: { text: '1.745,23', amount: 1745.23 },
       cancelado: { text: '1.105,97', amount: 1105.97 },
       principalHoy: { text: '639,26', amount: 639.26 },
       interesesHoy: { text: '12,40', amount: 12.4 },

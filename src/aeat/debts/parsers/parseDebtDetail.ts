@@ -25,6 +25,12 @@ export const parseDebtDetail = (html: string): DebtDetail | undefined => {
     importeDeuda: grabAmount(
       /Importe de la deuda[\s:]*(-?\d{1,3}(?:\.\d{3})*,\d{2})/i,
     ),
+    recargoApremio: grabAmount(
+      /Recargo de apremio ordinario[\s:]*(-?\d{1,3}(?:\.\d{3})*,\d{2})/i,
+    ),
+    totalImporte: grabAmount(
+      /Total importe[\s:]*(-?\d{1,3}(?:\.\d{3})*,\d{2})/i,
+    ),
     cancelado: grabAmount(
       /Total importes cancelados[\s:]*(-?\d{1,3}(?:\.\d{3})*,\d{2})/i,
     ),
