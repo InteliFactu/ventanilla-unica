@@ -3,7 +3,7 @@
  * A desktop-level event (the `onPresenvali` echo after signing) has no target.
  */
 export type DraftEvent = {
-  readonly cmd: 'onUpload' | 'onClick' | 'onCheck' | 'onPresenvali'
+  readonly cmd: 'onUpload' | 'onChange' | 'onClick' | 'onCheck' | 'onPresenvali'
   readonly uuid?: string | undefined
   readonly data: Readonly<Record<string, unknown>>
 }

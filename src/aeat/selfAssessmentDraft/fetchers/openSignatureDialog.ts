@@ -5,8 +5,8 @@ import type { SignatureDialog } from '../types/SignatureDialog'
 import { pressDraftButton } from './pressDraftButton'
 
 /**
- * Walk a validated form up to the "Diálogo Firma", which files nothing:
- * "Presentar declaración" (`btnPagarModal`) opens the payment window, its
+ * Walk the payment window (see `openPaymentWindow`) up to the "Diálogo Firma",
+ * which files nothing: its
  * "Firmar y Enviar" (`cmd__firmarEnviar`) opens a warning window when the
  * declaration has avisos, whose "Continuar" (`wsi`) opens the dialog. The
  * filing act is the dialog's own "Firmar y Enviar" (`btnAceptarEnvio`),
@@ -14,12 +14,8 @@ import { pressDraftButton } from './pressDraftButton'
  */
 export const openSignatureDialog = async (
   session: DraftSession,
-  html: string,
+  paymentAnswer: string,
 ): Promise<SignatureDialog> => {
-  const paymentAnswer = await pressDraftButton(
-    session,
-    findWidgetUuid([html], 'btnPagarModal'),
-  )
   const sendUuid = parseZkButtonUuid(paymentAnswer, 'cmd__firmarEnviar')
   if (sendUuid === undefined)
     throw new Error('AEAT: the payment window has no Firmar y Enviar button')

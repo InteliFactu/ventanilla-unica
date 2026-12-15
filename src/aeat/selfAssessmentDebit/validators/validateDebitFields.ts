@@ -10,12 +10,13 @@ export const validateDebitFields = (options: CliOptions): DebitFields => {
   const period = read111Period(options)
   const idimp = options['importe'] ?? ''
   const idiban = normalizeIban(options['iban'] ?? '')
-  if (options['modelo'] !== '111' || read111Cents(idimp) <= 0)
-    throw new Error('Expected modelo 111 with a positive amount')
+  const modelo = options['modelo']
+  if ((modelo !== '111' && modelo !== '303') || read111Cents(idimp) <= 0)
+    throw new Error('Expected modelo 111 or 303 with a positive amount')
   if (!isSpanishIban(idiban) || !hasValidCccDigits(idiban))
     throw new Error('Invalid Spanish bank account')
   return {
-    idmod: '111',
+    idmod: modelo,
     idejf: period.slice(0, 4),
     idper: period.slice(4),
     idnif: options['nif'] ?? '',

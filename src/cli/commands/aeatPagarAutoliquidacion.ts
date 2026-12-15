@@ -7,7 +7,7 @@ export const aeatPagarAutoliquidacion: Command = {
   effect: 'write',
   nifFromCertificate: true,
   description:
-    'Validate an own-account modelo 111 debit and check MisPagos. Only explicit confirmation irreversibly charges the account and returns the NRC.',
+    'Validate an own-account modelo 111 or 303 debit and check MisPagos. Only explicit confirmation irreversibly charges the account and returns the NRC.',
   options: ['modelo', 'ejercicio', 'periodo', 'importe', 'iban', 'nif'],
   required: ['modelo', 'ejercicio', 'periodo', 'importe', 'iban'],
   run: paySelfAssessment,

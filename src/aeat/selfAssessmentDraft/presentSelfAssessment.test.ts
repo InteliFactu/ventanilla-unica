@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import type { HttpClient } from '../../http/types/HttpClient'
 import type { HttpRequestOptions } from '../../http/types/HttpRequestOptions'
 import type { HttpResponse } from '../../http/types/HttpResponse'
+import { misPagosHistoryHtml } from '../accountPayment/fixtures/misPagosHistoryHtml'
 import { presentSelfAssessment } from './presentSelfAssessment'
 
 const answer = (text: string): HttpResponse => ({
@@ -28,6 +29,18 @@ const payment = [
   String.raw`['zul.inp.Combobox','fdp',{id:'formasDePago',_value:'A compensar'},{},[]]`,
   button('fe', "id:'boton',sclass:'cmd__firmarEnviar'"),
 ].join(' ')
+const positive = [
+  String.raw`['zul.inp.Textbox','res',{id:'ImporteResultado',_value:'81,20'},{},[]]`,
+  String.raw`['zul.inp.Combobox','fdp',{id:'formasDePago',_value:'A ingresar'},{},[]]`,
+  String.raw`['zul.inp.Textbox','nrcw',{id:'T1_NRC'},{},[]]`,
+  button('fe', "id:'boton',sclass:'cmd__firmarEnviar'"),
+].join(' ')
+const nrc = '3030000000000XYZ123456'
+const paid = misPagosHistoryHtml()
+  .replace('Liquidación', 'Autoliquidación')
+  .replace('>010<', '>303/2025/1T<')
+  .replace('3,00', '81,20')
+  .replace('010000000002BXYZ123456', nrc)
 const warning = `{id:'winAdvertenciaWarning'} ${button('wsi', "id:'wsi'")}`
 const party = (value: string): string =>
   String.raw`['zul.wgt.Label','p',{sclass:'colorAzulCorp notraducir',value:'${value}'},{},[]]`
@@ -43,10 +56,14 @@ const dialog = (declarant: string): string =>
 const receipt = String.raw`zAu.send(new zk.Event(zk.Desktop._dt,'onPresenvali',[{"r":"1"}]))`
 const presented = String.raw`['zul.wgt.Label','j',{value:'Justificante 3030000000000'},{},[]] '/wlpl/x.pdf'`
 
-const fakeClient = (declarant: string) => {
+const fakeClient = (
+  declarant: string,
+  paymentWindow = payment,
+  history = paid,
+) => {
   const clicks: Record<string, string> = {
     val: correcto,
-    pag: payment,
+    pag: paymentWindow,
     fe: warning,
     wsi: dialog(declarant),
     env: receipt,
@@ -62,7 +79,9 @@ const fakeClient = (declarant: string) => {
         answer(
           url.includes('/CONT/index.zul?')
             ? page
-            : byCommand(options?.form ?? {}),
+            : url.includes('OVPP-PAGO/MisPagos')
+              ? history
+              : byCommand(options?.form ?? {}),
         ),
       ),
   )
@@ -114,5 +133,60 @@ describe('presentSelfAssessment', () => {
       'signature dialog is for A87654321',
     )
     expect(sent(request)).not.toContain('env')
+  })
+
+  it('keeps the zero-result path free of NRC handling', async () => {
+    const { client, request } = fakeClient('B12345678')
+    await presentSelfAssessment(client, file, false)
+    expect(
+      request.mock.calls.some(([, o]) => o?.form?.['cmd_0'] === 'onChange'),
+    ).toBe(false)
+    await expect(
+      presentSelfAssessment(client, file, false, { nrc }),
+    ).rejects.toThrow('only applies')
+  })
+
+  it('stops a positive result without NRC and refuses to confirm it', async () => {
+    const { client, request } = fakeClient('B12345678', positive)
+    const dry = await presentSelfAssessment(client, file, false)
+    expect(dry.executed).toBe(false)
+    expect(dry.plan).toEqual(['resultado 81,20, forma de pago A ingresar'])
+    expect(dry.notes.join(' ')).toContain('NRC is needed')
+    await expect(presentSelfAssessment(client, file, true)).rejects.toThrow(
+      '--nrc',
+    )
+    expect(sent(request)).not.toContain('fe')
+    expect(sent(request)).not.toContain('env')
+  })
+
+  it('enters the verified NRC before pressing Firmar y Enviar', async () => {
+    const { client, request } = fakeClient('B12345678', positive)
+    const result = await presentSelfAssessment(client, file, false, { nrc })
+    expect(result.executed).toBe(false)
+    const calls = request.mock.calls.map(([, o]) => o?.form)
+    const change = calls.findIndex((f) => f?.['cmd_0'] === 'onChange')
+    expect(calls[change]).toMatchObject({
+      uuid_0: 'nrcw',
+      data_0: JSON.stringify({ value: nrc, start: nrc.length }),
+    })
+    expect(change).toBeGreaterThan(-1)
+    expect(change).toBeLessThan(calls.findIndex((f) => f?.['uuid_0'] === 'fe'))
+  })
+
+  it('refuses an NRC that is not in MisPagos, or has a bad format', async () => {
+    const { client, request } = fakeClient(
+      'B12345678',
+      positive,
+      misPagosHistoryHtml(),
+    )
+    await expect(
+      presentSelfAssessment(client, file, true, { nrc }),
+    ).rejects.toThrow('NRC does not match')
+    await expect(
+      presentSelfAssessment(client, file, true, {
+        nrc: '1110000000000XYZ123456',
+      }),
+    ).rejects.toThrow('Invalid modelo 303 NRC')
+    expect(sent(request)).not.toContain('fe')
   })
 })

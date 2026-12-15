@@ -81,4 +81,18 @@ describe('self-assessment debit', () => {
     ).resolves.toMatchObject({ executed: false, plan: { duplicate: true } })
     expect(client.request).toHaveBeenCalledTimes(4)
   })
+  it('accepts a modelo 303 debit', async () => {
+    const client = fake(summary.replaceAll('111', '303'))
+    await expect(
+      paySelfAssessment(client, { ...options, modelo: '303' }),
+    ).resolves.toMatchObject({
+      executed: false,
+      plan: { modelo: '303', duplicate: false },
+    })
+  })
+  it('refuses other models', async () => {
+    await expect(
+      paySelfAssessment(fake(), { ...options, modelo: '115' }),
+    ).rejects.toThrow('modelo 111 or 303')
+  })
 })

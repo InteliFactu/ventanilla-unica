@@ -34,7 +34,9 @@ All notable changes to this project are documented here. The format follows
 - `aeat presentar-autoliquidacion` files a 303 file (ordinary or rectificativa)
   through its holder's presentation form, as holder or apoderado. Without
   `--confirmar si` it validates and stops at the signature dialog, reporting
-  result, forma de pago and who signs for whom.
+  result, forma de pago and who signs for whom. A positive result needs `--nrc`
+  of a prior payment, verified in MisPagos; `aeat pagar-autoliquidacion` now
+  accepts `--modelo 303` to obtain it.
 - `inss contacto` reads the mobile and e-mail of Tu Seguridad Social "Tus
   datos", through the same PGIS/IPCE login as Importass, now shared as
   `loginToSeguridadSocialPortal`.
