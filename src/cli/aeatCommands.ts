@@ -21,6 +21,7 @@ import { aeatInformativas } from './commands/aeatInformativas'
 import { aeatModelo111 } from './commands/aeatModelo111'
 import { aeatModelo190 } from './commands/aeatModelo190'
 import { aeatPagar } from './commands/aeatPagar'
+import { aeatPagarAutoliquidacion } from './commands/aeatPagarAutoliquidacion'
 import { aeatPagos } from './commands/aeatPagos'
 import { aeatPresentarAutoliquidacion } from './commands/aeatPresentarAutoliquidacion'
 import { aeatPresentarDeclaracion } from './commands/aeatPresentarDeclaracion'
@@ -52,6 +53,7 @@ export const aeatCommands: readonly Command[] = [
   aeatInformativa,
   aeatInformativas,
   aeatModelo111,
+  aeatPagarAutoliquidacion,
   aeatModelo190,
   aeatPagar,
   aeatPagos,
