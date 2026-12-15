@@ -3,6 +3,7 @@ import { aeatActividades } from './commands/aeatActividades'
 import { aeatApoderamientos } from './commands/aeatApoderamientos'
 import { aeatAportar } from './commands/aeatAportar'
 import { aeatBaja } from './commands/aeatBaja'
+import { aeatBajaInformativa } from './commands/aeatBajaInformativa'
 import { aeatBorradorAutoliquidacion } from './commands/aeatBorradorAutoliquidacion'
 import { aeatCartaPago } from './commands/aeatCartaPago'
 import { aeatCertificadoCensal } from './commands/aeatCertificadoCensal'
@@ -38,6 +39,7 @@ export const aeatCommands: readonly Command[] = [
   aeatApoderamientos,
   aeatAportar,
   aeatBaja,
+  aeatBajaInformativa,
   aeatBorradorAutoliquidacion,
   aeatCartaPago,
   aeatCertificadoCensal,
