@@ -18,7 +18,9 @@ export const sendAndKeepAnswers = async (
       ? undefined
       : await writePresentationAnswers(outDir, header, answers)
   return {
-    ...parseTaxAddressReceipt([...answers].reverse().join('\n')),
+    ...parseTaxAddressReceipt(
+      [...answers].reverse().join('\n').replaceAll('\\/', '/'),
+    ),
     answersPath,
   }
 }
