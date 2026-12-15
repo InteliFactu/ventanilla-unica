@@ -6,7 +6,8 @@ import { parseZkWidgetValue } from './parseZkWidgetValue'
  * The payment window ("Formalizar Ingreso/Devolución": `ImporteResultado`,
  * `formasDePago`) and the "Diálogo Firma" window, whose two `notraducir`
  * labels are the signer and the declarant, and whose `dlgfir_decla` label is
- * the text being signed.
+ * the text being signed. The 303 styles the two labels `colorAzulCorp
+ * notraducir` and the 111 (OV17-M111) ` notraducir`.
  */
 export const parsePresentationCheck = (
   paymentAnswer: string,
@@ -14,7 +15,7 @@ export const parsePresentationCheck = (
 ): PresentationCheck => {
   const parties = [
     ...dialogAnswer.matchAll(
-      /sclass:'colorAzulCorp notraducir'[^}]*?value:'((?:[^'\\]|\\.)*)'/g,
+      /sclass:'[^']*\bnotraducir'[^}]*?value:'((?:[^'\\]|\\.)*)'/g,
     ),
   ].map((match) => unescapeZkLabel(match[1] ?? ''))
   const signed = /sclass:'dlgfir_decla'[^}]*?value:'((?:[^'\\]|\\.)*)'/.exec(

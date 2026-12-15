@@ -53,7 +53,7 @@ const history = misPagosHistoryHtml()
   .replace('>010<', '>111/2025/4T<')
   .replace('3,00', '40,00')
   .replace('010000000002BXYZ123456', nrc)
-const dialog = `${widget('ventanaDialogoFirma')} {sclass:'colorAzulCorp notraducir',value:'${nif} TEST'} {sclass:'dlgfir_decla',value:'${file.toString()}'} ${widget('chAceptar')} ${widget('btnAceptarEnvio')}`
+const dialog = `${widget('ventanaDialogoFirma')} {sclass:' notraducir',value:'${nif} TEST'} {sclass:'text-primary negrita',value:'en Nombre de'} {sclass:' notraducir',value:'${nif} TEST'} {sclass:'dlgfir_decla',value:'${file.toString()}'} ${widget('chAceptar')} ${widget('btnAceptarEnvio')}`
 const portal = (panel = payment, signature = dialog) => {
   const request = vi.fn<HttpClient['request']>()
   for (const text of [
