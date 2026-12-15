@@ -83,6 +83,13 @@ All notable changes to this project are documented here. The format follows
   sede.registradores.org (write, `--confirmar si`): the plan finds the company
   and says whether its accounts deposit is available; confirmed, it creates the
   order for card payment and prints the hosted checkout URL. It never pays.
+- `registradores alta-abonado` plans the usuario abonado sign-up of the
+  certificate's company at sede.registradores.org (write, `--confirmar si`): it
+  reads the form, the sede data and the terms (saved under `--out`) and prints
+  the exact fields and the prepaid-wallet conditions; confirmed (with
+  `--captcha` and `VENTANILLA_UNICA_ABONADO_PASSWORD`) it posts the sign-up form
+  only. `registradores cargar-cartera` plans the wallet load and, confirmed,
+  opens the hosted card gateway session; neither enters card details or pays.
 - `oargt liquidaciones` says whether the holder has OARGT liquidations, own or
   as representative, and stops at the contact-data gate.
 - `caceres datos-personales` and `junta datos-personales` read the contact ways

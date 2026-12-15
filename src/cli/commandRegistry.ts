@@ -25,6 +25,8 @@ import { oargtLiquidaciones } from './commands/oargtLiquidaciones'
 import { oargtRecibos } from './commands/oargtRecibos'
 import { placspEstado } from './commands/placspEstado'
 import { placspPregunta } from './commands/placspPregunta'
+import { registradoresAltaAbonado } from './commands/registradoresAltaAbonado'
+import { registradoresCargarCartera } from './commands/registradoresCargarCartera'
 import { registradoresNota } from './commands/registradoresNota'
 import { roleceEstado } from './commands/roleceEstado'
 import { roleceSolicitud } from './commands/roleceSolicitud'
@@ -81,6 +83,8 @@ export const commandRegistry: readonly Command[] = [
   justiciaAntecedentesPenales,
   nicCorreo,
   registradoresNota,
+  registradoresAltaAbonado,
+  registradoresCargarCartera,
   ...regCommands,
   ...rayuelaCommands,
   facePreparar,

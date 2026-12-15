@@ -1,5 +1,6 @@
 import type { HttpClient } from '../../http/types/HttpClient'
 import { walkSamlChain } from '../../sepe/session/walkSamlChain'
+import { loginWithCertificate } from './loginWithCertificate'
 import { readCsrfToken } from './parsers/readCsrfToken'
 import { registradoresHeaders } from './registradoresHeaders'
 import { registradoresUrls } from './registradoresUrls'
@@ -17,11 +18,7 @@ export const openRegistradoresSession = async (
   client: HttpClient,
 ): Promise<string> => {
   const headers = registradoresHeaders
-  await walkSamlChain(
-    client,
-    await client.request(registradoresUrls.certificateLogin, { headers }),
-    headers,
-  )
+  await loginWithCertificate(client)
   const search = await walkSamlChain(
     client,
     await client.request(registradoresUrls.notaEntry, { headers }),
