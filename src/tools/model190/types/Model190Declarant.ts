@@ -7,5 +7,6 @@ export type Model190Declarant = {
   readonly telefono: string
   /** Surnames and name of that person. */
   readonly contacto: string
+  readonly anterior?: string
   readonly correo: string
 }

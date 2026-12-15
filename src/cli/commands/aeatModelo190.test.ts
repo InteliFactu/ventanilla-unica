@@ -45,6 +45,28 @@ describe('aeatModelo190', () => {
     expect(request).not.toHaveBeenCalled()
   })
 
+  it('counts only the omitted G payment and links the previous filing', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'modelo190-'))
+    const datos = join(dir, 'datos.csv')
+    const out = join(dir, '190.txt')
+    await writeFile(
+      datos,
+      'nif,nombre,provincia,clave,subclave,percepcion,retencion\n00000001R,PEREZ ANA,06,G,01,100,15',
+    )
+    const options = { ...declarantOptions, datos, out }
+    await expect(
+      aeatModelo190.run(client, { ...options, complementaria: '123' }),
+    ).rejects.toThrow(/previous/)
+    await aeatModelo190.run(client, {
+      ...options,
+      complementaria: '1902025000001',
+    })
+    const file = await readFile(out, 'latin1')
+    expect(file.slice(107, 144)).toBe('1902025000002C 1902025000001000000001')
+    expect(file.slice(145, 175)).toBe('000000000010000000000000001500')
+    expect(file.slice(577, 580)).toBe('G01')
+  })
+
   it('refuses an empty CSV and a missing option', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'modelo190-'))
     const datos = join(dir, 'datos.csv')

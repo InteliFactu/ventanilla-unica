@@ -6,7 +6,7 @@ export const aeatModelo190: Command = {
   portal: 'aeat',
   action: 'modelo190',
   description:
-    'Build the BOE file of a modelo 190 (claves A and L) from a perceptor CSV, offline: --datos f.csv (nif,nombre,provincia,clave,subclave,percepcion,retencion,gastos,nacimiento,situacion,contrato) --out f.txt --ejercicio --nif --nombre --telefono --contacto [--correo]. Nothing is sent; `aeat informativa` validates and files it',
+    'Build the BOE file of a modelo 190 (claves A, G 01 and L) from a perceptor CSV, offline: --datos f.csv (nif,nombre,provincia,clave,subclave,percepcion,retencion,gastos,nacimiento,situacion,contrato) --out f.txt --ejercicio --nif --nombre --telefono --contacto [--correo] [--complementaria previous-reference]. Nothing is sent; `aeat informativa` validates and files it',
   options: [
     'datos',
     'ejercicio',
@@ -15,6 +15,7 @@ export const aeatModelo190: Command = {
     'telefono',
     'contacto',
     'correo',
+    'complementaria',
   ],
   needsCertificate: false,
   nifFromCertificate: true,

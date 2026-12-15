@@ -1,6 +1,6 @@
 /**
- * One perceptor row (type 2 record), amounts in cents. Only claves A and L
- * are supported; for L the birth year, family situation and contract are
+ * One perceptor row (type 2 record), amounts in cents. Only claves A, G and L
+ * are supported; for G and L the birth year, family situation and contract are
  * written as zeros, because the design asks for them only under A, B and C.
  */
 export type Model190Perceptor = {
@@ -8,8 +8,8 @@ export type Model190Perceptor = {
   readonly nombre: string
   /** Two-digit province code of the perceptor's address (10 = Cáceres). */
   readonly provincia: string
-  readonly clave: 'A' | 'L'
-  /** Two digits under L; `00` under A, which has no subclave. */
+  readonly clave: 'A' | 'G' | 'L'
+  /** Two digits under G and L; `00` under A, which has no subclave. */
   readonly subclave: string
   readonly percepcion: number
   readonly retencion: number

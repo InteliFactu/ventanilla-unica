@@ -13,10 +13,14 @@ export const validateModel190Options = (options: CliOptions): Model190Query => {
       value ?? '',
     ]),
   )
+  const anterior = options['complementaria']
+  if (anterior !== undefined && !/^190\d{10}$/.test(anterior))
+    throw new Error('Expected a 13-digit previous modelo 190 reference')
   return {
     datos: requireColumn(row, 'datos'),
     out: requireColumn(row, 'out'),
     declarant: {
+      ...(anterior ? { anterior } : {}),
       ejercicio: readDigitsColumn(row, 'ejercicio', 4),
       nif: readNifColumn(row, 'nif'),
       nombre: plainUpperText(requireColumn(row, 'nombre')),

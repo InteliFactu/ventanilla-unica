@@ -59,7 +59,8 @@ describe('parsePerceptorRow', () => {
   })
 
   it.each([
-    [{ clave: 'B' }, /only A and L/],
+    [{ clave: 'G', subclave: '00' }, /only subclave 01/],
+    [{ clave: 'B' }, /only A, G and L/],
     [{ clave: 'L', subclave: '' }, /two-digit subclave/],
     [{ nacimiento: '' }, /nacimiento is missing/],
     [{ nacimiento: '90' }, /must be 4 digits/],

@@ -547,11 +547,11 @@ model/year pairs. The model 190 generator emits ISO-8859-1 bytes. The library
 also exposes the 347 layouts and the `buildModel303Page` and `buildModel303File`
 writers. AEAT runs its fiscal checks when the file is presented.
 
-| Command                                                                                                                                          | What it does                                                                                            |
-| ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| `ventanilla-unica validar nif --nif X`                                                                                                           | Validates a DNI, NIE, special NIF or legal-entity NIF and names its type                                |
-| `ventanilla-unica aeat modelo190 --datos f.csv --out f.txt --ejercicio 2025 [--nif X] --nombre ... --telefono ... --contacto ... [--correo ...]` | Builds the BOE file of a modelo 190 (claves A and L) from a perceptor CSV, ready for `aeat informativa` |
-| `ventanilla-unica calendario fiscal --ejercicio 2026 [--modelo 303] [--periodo 3T]`                                                              | Filing deadlines and direct-debit cut-offs as the AEAT publishes them; unverified years answer an error |
+| Command                                                                                                                                                                          | What it does                                                                                                  |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `ventanilla-unica validar nif --nif X`                                                                                                                                           | Validates a DNI, NIE, special NIF or legal-entity NIF and names its type                                      |
+| `ventanilla-unica aeat modelo190 --datos f.csv --out f.txt --ejercicio 2025 [--nif X] --nombre ... --telefono ... --contacto ... [--correo ...] [--complementaria justificante]` | Builds the BOE file of a modelo 190 (claves A, G 01 and L) from a perceptor CSV, ready for `aeat informativa` |
+| `ventanilla-unica calendario fiscal --ejercicio 2026 [--modelo 303] [--periodo 3T]`                                                                                              | Filing deadlines and direct-debit cut-offs as the AEAT publishes them; unverified years answer an error       |
 
 The modelo 190 CSV has one row per perceptor and key. `provincia` is the
 province of the perceptor's home (an employee living in Badajoz is `06` even if
