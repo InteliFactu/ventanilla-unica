@@ -1,4 +1,5 @@
 export * from './boeFixedWidth/index'
 export { readFiscalCalendar } from './calendar/readFiscalCalendar'
+export { buildModel111File } from './model111/buildModel111File'
 export * from './model303/index'
 export { validateNif } from './nif/validators/validateNif'
