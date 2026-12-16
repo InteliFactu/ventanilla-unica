@@ -55,6 +55,19 @@ describe('036 parsers', () => {
     ])
   })
 
+  it('reads the message of the error table from its Html content', () => {
+    expect(
+      parseM036Errors(
+        "{value:'10607'},{},[]], ['zul.wgt.Div','d',{},{},[ ['zul.wgt.Html','h',{content:'Es obligatorio rellenar la casilla de Firma en calidad de:'}",
+      ),
+    ).toEqual([
+      {
+        code: '10607',
+        message: 'Es obligatorio rellenar la casilla de Firma en calidad de:',
+      },
+    ])
+  })
+
   it('parses the onPresenvali payload or refuses', () => {
     expect(
       parsePresenvaliPayload("['onPresenvali',[{'kls':'k','codErr':'0'}]]"),

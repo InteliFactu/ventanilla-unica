@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { taxAddressRequest } from '../fixtures/taxAddressRequest'
 import { blockingM036Errors } from './blockingM036Errors'
 import { isLegalEntityNif } from './isLegalEntityNif'
+import { isM036Presented } from './isM036Presented'
 import { taxAddressProblems } from './taxAddressProblems'
 
 describe('036 validators', () => {
@@ -30,6 +31,28 @@ describe('036 validators', () => {
     })
     expect(problems).toHaveLength(9)
     expect(problems[0]).toMatch(/not a legal entity/)
+  })
+
+  it('accepts only a calidad the 036 combobox offers', () => {
+    expect(
+      taxAddressProblems({
+        ...taxAddressRequest,
+        calidad: 'ADMINISTRADOR SOLIDARIO',
+      }),
+    ).toEqual([
+      '--calidad must be one of Representante, Apoderado, Interesado, Sucesor.',
+    ])
+  })
+
+  it('recognises the presentation confirmation', () => {
+    expect(
+      isM036Presented(
+        "value:'Su presentaci\\xF3n ha sido realizada con \\xE9xito'",
+      ),
+    ).toBe(true)
+    expect(
+      isM036Presented("label:'Se ha producido un error inesperado.'"),
+    ).toBe(false)
   })
 
   it('joins every error code but 00000', () => {

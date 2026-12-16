@@ -1,3 +1,4 @@
+import { m036Calidades } from '../m036Calidades'
 import type { TaxAddressRequest } from '../types/TaxAddressRequest'
 import { isLegalEntityNif } from './isLegalEntityNif'
 
@@ -23,7 +24,10 @@ export const taxAddressProblems = (
     ],
     [request.lugar.trim() !== '', '--lugar is required.'],
     [request.firmado.trim() !== '', '--firmado is required.'],
-    [request.calidad.trim() !== '', '--calidad is required.'],
+    [
+      m036Calidades.includes(request.calidad),
+      `--calidad must be one of ${m036Calidades.join(', ')}.`,
+    ],
   ]
   return checks.filter(([ok]) => !ok).map(([, message]) => message)
 }

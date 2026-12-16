@@ -8,6 +8,7 @@ import { tickWidget } from './tickWidget'
 import type { M036Session } from './types/M036Session'
 import type { TaxAddressReceipt } from './types/TaxAddressReceipt'
 import { blockingM036Errors } from './validators/blockingM036Errors'
+import { isM036Presented } from './validators/isM036Presented'
 
 /**
  * THE ACT: "Firmar y Enviar" and "Aceptar envío", which registers the 036 and
@@ -34,5 +35,10 @@ export const submitM036 = async (
     cmd: 'onPresenvali',
     data: { '': [parsePresenvaliPayload(accepted)] },
   })
-  return parseTaxAddressReceipt(presented)
+  const receipt = parseTaxAddressReceipt(presented)
+  if (!isM036Presented(presented))
+    throw new Error(
+      `AEAT: the 036 presentation did not confirm (${receipt.labels.slice(0, 2).join(' / ')}); it may or may not be filed: check the census before any retry`,
+    )
+  return receipt
 }

@@ -43,7 +43,10 @@ describe('changeTaxAddress', () => {
     )
     expect(result.executed).toBe(true)
     expect(result.receipt).toEqual({
-      labels: ['Presentación realizada'],
+      labels: [
+        'Presentación realizada',
+        'Su presentación ha sido realizada con éxito',
+      ],
       urls: ['/wlpl/BU36-M036/justificante?id=1'],
     })
     const echo = portal.mock.calls.at(-1)?.[1]?.form
@@ -103,6 +106,20 @@ describe('changeTaxAddress', () => {
         { ...taxAddressRequest, confirm: true },
       ),
     ).rejects.toThrow('refused the signature')
+  })
+
+  it('throws instead of reporting a filing the AEAT did not confirm', async () => {
+    const broken = m036Portal({
+      '': "[{label:'Se ha producido un error inesperado.'},{label:'Aceptar'}]",
+    })
+    await expect(
+      changeTaxAddress(
+        { request: broken, cookie: () => undefined },
+        { ...taxAddressRequest, confirm: true },
+      ),
+    ).rejects.toThrow(
+      'did not confirm (Se ha producido un error inesperado. / Aceptar)',
+    )
   })
 
   it('refuses an ambiguous street and a form for another NIF', async () => {
