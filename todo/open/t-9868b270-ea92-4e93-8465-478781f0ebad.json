@@ -1,0 +1,26 @@
+{
+  "tadu": 2,
+  "id": "t-9868b270-ea92-4e93-8465-478781f0ebad",
+  "title": "OARGT `LISTALIQ` rows are not read",
+  "state": "blocked",
+  "category": "integrations",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "waiting",
+  "blocker": "Only empty LISTALIQ widgets have been captured. The non-empty rows and their field mapping are not available.",
+  "unblock": "Provide a redacted capture of either LISTALIQ widget populated with at least one row.",
+  "notes": [
+    "`oargt liquidaciones` (2026-10-16)",
+    "",
+    "reads both widgets of \"Mis liquidaciones\" (`LISTALIQ_TODAS`,",
+    "`LISTALIQ_REPRESENTANTE`) when empty, and refuses when either lists rows. Live",
+    "the same day: [redacted], [redacted], [redacted] and [redacted] have none;",
+    "[redacted], [redacted] and [redacted] have none since their contact data were",
+    "confirmed with `oargt datos-contacto` (owner-authorised; [redacted] saved",
+    "[redacted]). [redacted] (dissolved) stays at the gate by owner",
+    "decision. Next: when a holder has a liquidation, save the page and parse its",
+    "rows.",
+    "Authorized live read in November found no own or representative LISTALIQ rows for seven holders. The holder previously excluded at the confirmation gate was not changed.",
+    "2026-11-27: Replayed four previously archived responses through the built OARGT liquidation reader. Every response contained explicit empty notices scoped to both official widgets. The reader now refuses missing or duplicate widgets, hidden notices and conflicting table rows instead of treating page-wide messages as proof. A populated widget response and its field contract are still needed."
+  ]
+}

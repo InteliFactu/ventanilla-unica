@@ -1,0 +1,24 @@
+{
+  "tadu": 2,
+  "id": "t-0a2debc4-9f3c-44c3-9cd8-b57ea48f202f",
+  "title": "`aeat deudas` agreements carry no instalment calendar (2026-11-17)",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "waiting",
+  "started": "2026-11-27",
+  "assignees": [
+    "agent:codex"
+  ],
+  "blocker": "The current calendar reader has synthetic and structural checks. A September archival extract verifies the two named original schedules, but the November current calendar for those agreements has not been verified.",
+  "unblock": "Provide redacted detail and calendar responses for that agreement, or authorize one read-only verification. The original signed schedule is a separate source.",
+  "notes": [
+    "Live run for [redacted] returned four granted agreements with `acuerdo`, `importe`, `notificado` and `primerPlazo`, but `plazos` is empty and `instalments` holds the debts table (Deuda / Solicitud / Importe deuda), not the per-plazo dates and amounts. InteliFactu needs the calendar to show each deferred debt's next instalment as a deadline (its TODO `administraciones: cargar los plazos de cada aplazamiento`). Evidence: the charges are monthly on day 5 so agreement A looks like 6 plazos and agreement B like 4. Next: capture the AcuAccDeta HTML of agreement B (or the plazos page it links to) and parse number of plazos, dates and amounts. The private 2026-09-03 archival extract contains dated schedules for both exact agreements from the report. Each has the declared number of complete instalments: six and four. Use it as a historical comparison baseline. The 2026-11-17 current SRAF calendar response is still absent."
+  ],
+  "closed": "2026-11-27",
+  "result": "`aeat deudas` agreements carry no instalment calendar (2026-11-17)",
+  "evidence": [
+    "Authorized read-only aeat deudas verified the two exact agreements on 2026-11-27. The report returned six and four dated instalments, two paid on each, complete ordinal/date fields, and no calendar validation warnings. Both current schedules have their next instalment on 2026-12-09."
+  ]
+}

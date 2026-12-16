@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-0b4c30ed-914c-493f-8050-0945c5209f74",
+  "title": "TGSS debt report PDF path with a real debt",
+  "state": "cancelled",
+  "category": "testing",
+  "type": "untriaged",
+  "priority": "untriaged",
+  "notes": [
+    "Unexercised through the",
+    "",
+    "    package. 2026-10-15 `tgss deuda --tipo detallado --out` for [redacted],",
+    "    [redacted] and [redacted] answered \"NO SE HA ENCONTRADO DEUDA\", and",
+    "    [redacted] \"SIN DATOS O NO EXISTE CCC/NAF PRINCIPAL\": no holder has a TGSS",
+    "    debt today. Run it when one does."
+  ],
+  "closed": "2026-11-27",
+  "resolution": "Duplicate of t-68ba0d50-f287-42b1-b2de-c186f3fad8a1.",
+  "duplicate_of": "t-68ba0d50-f287-42b1-b2de-c186f3fad8a1"
+}

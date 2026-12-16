@@ -1,0 +1,14 @@
+{
+  "tadu": 2,
+  "id": "t-fedecdfe-7982-44c2-83b7-90516f6d1cc7",
+  "title": "Verify caceres certificado-padron live: the issuing POST to GetDocumentServlet is derived from the page script",
+  "state": "pending",
+  "category": "general",
+  "type": "task",
+  "priority": "normal",
+  "kind": "decision",
+  "created": "2026-12-13",
+  "notes": [
+    "Plan runs verified 2026-12-13 for one holder (individual, historico, colectivo). The confirmed request was never sent. Smallest next step: owner approves one run of 'caceres certificado-padron --tipo individual --confirmar si --out d'; adjust fetchStaPadronCertificate if GetDocumentServlet answers anything but a PDF. A second holder is blocked by the sede contact-data gate (needs caceres datos-contacto --confirmar si)."
+  ]
+}

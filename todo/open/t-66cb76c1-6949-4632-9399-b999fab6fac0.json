@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-66cb76c1-6949-4632-9399-b999fab6fac0",
+  "title": "Sede flows not re-verified after the XAdES shape change",
+  "state": "blocked",
+  "category": "integrations",
+  "type": "test",
+  "priority": "normal",
+  "kind": "waiting",
+  "blocker": "The signature shape has local checks and later Relec acceptance is recorded. ROLECE and the STA registry still lack a fresh recorded acceptance using the new shape.",
+  "unblock": "Use the next independently authorized ROLECE or STA filing and preserve its receipt.",
+  "notes": [
+    "ROLECE, the",
+    "",
+    "STA registry and Relec sign with `signXml` enveloped, which since 8ebcdef",
+    "emits AutoFirma's layout (XPath transform, DataObjectFormat fields). Unit",
+    "tests and xmlsec1 pass; no live act was repeated. Next: the next real ROLECE",
+    "or STA filing confirms it, or revert that flow's shape.",
+    "The ROLECE client now only downloads an electronic receipt from the recorded ROLECE justification action and keeps a ZIP only after a direct HTTP 200 from that endpoint and basic ZIP structure checks. The approved filing and original receipt are still needed to prove the current XAdES shape against the live registry."
+  ]
+}

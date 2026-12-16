@@ -1,0 +1,23 @@
+{
+  "tadu": 2,
+  "id": "t-7e610969-ded7-4d48-b96e-fde110b0a43b",
+  "title": "`aeat aportar` act and receipt unverified",
+  "state": "blocked",
+  "category": "testing",
+  "type": "untriaged",
+  "priority": "untriaged",
+  "kind": "decision",
+  "blocker": "The filing flow has local coverage and the portal reached the signature preview. A confirmed filing response has not been preserved.",
+  "unblock": "Provide an existing redacted receipt or authorize one needed response to a specific notification CSV.",
+  "notes": [
+    "Verified live on 2026-10-06",
+    "",
+    "with a real sancionador CSV: the form opens as GZ706 for a representative,",
+    "five PDFs upload and attach, and the \"Firma y envío\" screen lists them and",
+    "signs as the holder. The firma básica POST and the step-3 receipt were never",
+    "sent, so `parseFilingReceipt` is lenient and the receipt page is always saved",
+    "with `--out`. Smallest next step: after the first real filing, rewrite the",
+    "receipt fixture from the saved page and tighten the parser. Files over 2 MiB",
+    "go in one request where the dialog would chunk; also unverified."
+  ]
+}

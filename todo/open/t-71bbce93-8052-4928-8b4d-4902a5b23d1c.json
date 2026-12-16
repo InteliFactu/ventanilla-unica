@@ -1,0 +1,14 @@
+{
+  "tadu": 2,
+  "id": "t-71bbce93-8052-4928-8b4d-4902a5b23d1c",
+  "title": "justicia antecedentes-penales stops at step 1: the request is paid (tasa 3.86 EUR), step 2 and the payment flow are not implemented",
+  "state": "pending",
+  "category": "general",
+  "type": "task",
+  "priority": "low",
+  "kind": "decision",
+  "created": "2026-12-13",
+  "notes": [
+    "Read 2026-12-13 through Cl@ve with the certificate: guardarBorradorFormularioAP step 1 carries tasa 3.86 and pagoOnline (AEAT gateway card payment) or pagoPrevio (NRC). The tool refuses --confirmar si because it does not pay. Smallest next step: owner decides whether to pay the tasa by hand in the sede or to extend the tool."
+  ]
+}

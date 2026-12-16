@@ -1,0 +1,14 @@
+{
+  "tadu": 2,
+  "id": "t-73427dd3-eda0-4731-886b-7f003ef80e10",
+  "title": "aeat: request a fraccionamiento for an own 303 debt, filed with reconocimiento de deuda",
+  "state": "pending",
+  "category": "general",
+  "type": "feature",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-16",
+  "notes": [
+    "Needed to file a 303 rectificativa without payment and pay it in instalments: presentar-autoliquidacion with no NRC and forma de pago reconocimiento de deuda, then the deferral request (account, number of instalments, first date, reason, exempt from guarantee). Write act behind --confirmar si. The flow was completed by hand once. First step: dry-run presentar-autoliquidacion and read the forma de pago it offers."
+  ]
+}

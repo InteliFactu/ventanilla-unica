@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-727142a8-0803-4abb-9653-5bc5a4fef3fd",
+  "title": "Share one Spanish IBAN validator",
+  "state": "pending",
+  "category": "refactors",
+  "type": "chore",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-08",
+  "discovered_from": "t-782cd0cf-3e66-4401-a729-b02321012598",
+  "notes": [
+    "isSpanishIban (src/aeat/accountPayment/validators/isSpanishIban.ts:2-9) and validateThirdPartyIban (src/gobex/filing/validators/validateThirdPartyIban.ts:2-11) hold the same mod-97 loop. The RETA alta (docs/specs/tgss-reta-alta.md) needs it a third time for the direct-debit account. Smallest next step: move isSpanishIban to a shared module and have validateThirdPartyIban call it after normalising."
+  ]
+}

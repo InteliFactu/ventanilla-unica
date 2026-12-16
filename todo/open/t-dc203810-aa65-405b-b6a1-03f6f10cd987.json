@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-dc203810-aa65-405b-b6a1-03f6f10cd987",
+  "title": "Roll out test-quality 0.8.0 here once the checkout is clean",
+  "state": "blocked",
+  "category": "dependencies",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-15",
+  "blocker": "another session's in-progress modelo 111 work in the main checkout",
+  "notes": [
+    "Blocked on 2026-12-15 during the codeality rollout of @syntopica/test-quality 0.8.0 (released 2026-12-15, codeality 48f7a3f7): the main checkout has another session's in-progress work: modified README.md, README.es.md, src/aeat/selfAssessmentDraft/fetchers/sendAndKeepAnswers.ts, src/cli/aeatCommands.ts, src/index.ts, untracked src/aeat/model111/, src/aeat/selfAssessments/, src/cli/commands/aeatPresentar111.ts and docs/, and a local commit not yet on origin/main. The new rule did not fire here.",
+    "Smallest next step: let that work land on origin/main, then run the rollout steps below.",
+    "Rollout steps: add '|| 0.8.0' to the test-quality minimumReleaseAgeExclude entry until 2026-12-18, pnpm add -D @syntopica/test-quality@0.8.0, run codeality-test check (node-project-dom-setup must stay silent), commit, push through the gate. Reference: verticagtm 3813208b, cc4fc7c2.",
+    "Rechecked 2026-12-15 13:40: still blocked by an active session. src/zz_e1.ts was written at 13:21 and points at another session's scratchpad; by 13:40 that session had six modified tracked files (CHANGELOG.md, both READMEs, src/cli/commandRegistry.ts, src/registradores/session/*) and new untracked registradores and informativeWithdrawal modules. Left untouched. Next step unchanged: once that work lands, bump to test-quality 0.8.x and run codeality-test check."
+  ],
+  "done_when": [
+    "@syntopica/test-quality 0.8.0 on origin/main with codeality-test check free of node-project-dom-setup"
+  ]
+}

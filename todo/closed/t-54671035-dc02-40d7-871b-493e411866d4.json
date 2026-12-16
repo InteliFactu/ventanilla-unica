@@ -1,0 +1,17 @@
+{
+  "tadu": 2,
+  "id": "t-54671035-dc02-40d7-871b-493e411866d4",
+  "title": "AutoFirma output compared and the format gaps",
+  "state": "done",
+  "category": "signing",
+  "type": "untriaged",
+  "priority": "untriaged",
+  "notes": [
+    "    closed."
+  ],
+  "closed": "2026-10-15",
+  "result": "XAdES matched element by element with the AutoFirma CLI (8ebcdef); ECDSA for CAdES, PAdES and XAdES (4d358c9); PAdES placement, page, rect, text, field, `adbe.pkcs7.detached`, 27000-byte reserve (5137d01); RFC 3161 timestamps for CAdES, PAdES (545dc30) and XAdES (3572778); CAdES cosign and countersign (f1a1418). Security-review fixes: PDF page-tree loops (ab42fb5) and TSA URLs on internal hosts or redirects (7f31fd4).",
+  "evidence": [
+    "`pnpm check:ci` passes (1666 tests); `openssl cms -verify`, `pdfsig`, `xmlsec1` and `openssl ts -verify` against freetsa.org OK; structure diffed against AutoFirma CLI `sign`, `cosign`, `countersign`."
+  ]
+}

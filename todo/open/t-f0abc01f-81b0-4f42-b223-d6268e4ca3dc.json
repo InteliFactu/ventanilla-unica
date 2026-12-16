@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-f0abc01f-81b0-4f42-b223-d6268e4ca3dc",
+  "title": "Require a positive validated marker before reporting a modelo 036 as validated",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-08",
+  "discovered_from": "t-ed0f101a-d888-43fa-bc6c-016296cf374d",
+  "notes": [
+    "blockingM036Errors (src/aeat/taxAddress/validators/blockingM036Errors.ts:4-9) returns no error whenever the answer holds no five-digit code, and pressM036Validation (src/aeat/taxAddress/pressM036Validation.ts:14-18) only throws on an error. An empty or unrelated answer to Validar therefore makes registerActivities print 'validated at the AEAT without errors' (src/aeat/activities/registerActivities.ts:32-38). submitM036.ts:26-27 applies the same absence-of-errors test after Firmar y Enviar. The done_when of the 036 alta relies on this message. Smallest next step: read the positive marker of a validated declaration on the live form (docs/specs/aeat-036-alta-empresario.md, live checklist) and require it."
+  ],
+  "done_when": [
+    "an empty or unrecognized answer to Validar or to Firmar y Enviar throws instead of counting as validated, with a test"
+  ]
+}

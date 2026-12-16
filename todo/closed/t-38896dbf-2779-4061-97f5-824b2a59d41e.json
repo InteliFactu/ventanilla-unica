@@ -1,0 +1,14 @@
+{
+  "tadu": 2,
+  "id": "t-38896dbf-2779-4061-97f5-824b2a59d41e",
+  "title": "`caceres aportar` and `junta aportar` verified live",
+  "state": "done",
+  "category": "general",
+  "type": "untriaged",
+  "priority": "untriaged",
+  "closed": "2026-10-09",
+  "result": "`caceres aportar` (1cfd045, Relec form over HTTP) registered [redacted] (CSV [redacted], four PDFs as DECL/ALTER/CERTI/OTROE to expediente [redacted], EMPRESA EJEMPLO SL as interesado, holder as representative); the sede accepted the local XAdES form signature and the PAdES documents, and the registry number appears only in the justificante. `junta aportar` (47f579b) registered [redacted] for expediente [redacted]. Evidence: justificantes under `the private archive`.",
+  "evidence": [
+    "legacy item migrated to format 2 without a recorded evidence"
+  ]
+}

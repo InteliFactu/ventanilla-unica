@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-8284c89b-0273-4252-b178-672dbfdbe4a1",
+  "title": "Align the aeat actividades wording about casilla 127",
+  "state": "pending",
+  "category": "documentation",
+  "type": "docs",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-08",
+  "discovered_from": "t-ed0f101a-d888-43fa-bc6c-016296cf374d",
+  "notes": [
+    "README.md:121, README.es.md:121 and the command description call casilla 127 an alta of activities; planActivities.ts:8 calls it 'modificación de actividades económicas'. activityProblems.ts:20 gives '965.4' as an example while its regex rejects the dot (parseActivities strips it first). deregistrationProblems.ts:22 limits sucesores to 12 with no source cited. Smallest next step: use one wording, fix the example, and cite or verify the limit on the live form."
+  ]
+}

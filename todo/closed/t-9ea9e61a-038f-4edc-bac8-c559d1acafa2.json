@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-9ea9e61a-038f-4edc-bac8-c559d1acafa2",
+  "title": "aeat deudas fails for one holder's own certificate with 'unexpected page instead of the debt list'",
+  "state": "done",
+  "category": "aeat",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-11",
+  "notes": [
+    "2026-12-11: three runs (PEM via --cert/--key with and without --nif, and VENTANILLA_UNICA_P12 env) all exited 1 with 'ventanilla-unica: AEAT: unexpected page instead of the debt list'. The same command with another holder's certificate succeeded the same session, and this holder's read had worked the day before."
+  ],
+  "closed": "2026-12-11",
+  "result": "aeat deudas failed for one holder's own certificate with 'unexpected page instead of the debt list'",
+  "evidence": [
+    "Root cause: the AEAT locks ConsultaDdas behind 'tiene notificaciones pendientes' while a notification is pending. sweepAeatDebts now throws 'AEAT: debt list locked: <NIF NAME> tiene notificaciones pendientes.' via parsePendingNotificationsGate (unit tests added). After the owner-authorised comparecer on 2026-12-11 the same command read the debts."
+  ]
+}

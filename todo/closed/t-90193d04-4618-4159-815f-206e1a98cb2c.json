@@ -1,0 +1,44 @@
+{
+  "tadu": 2,
+  "id": "t-90193d04-4618-4159-815f-206e1a98cb2c",
+  "title": "Review time-sensitive public notifications",
+  "state": "done",
+  "category": "routed-from-p-todo-md-2026-11-15",
+  "type": "chore",
+  "priority": "high",
+  "kind": "decision",
+  "created": "2026-11-11",
+  "started": "2026-11-27",
+  "assignees": [
+    "agent:codex"
+  ],
+  "blocker": "All eight DEHU pending lists and the Junta pending views for the targeted holder returned zero. The seven accessible AEAT lists had no unread entries after the specifically authorized historical communication was opened. The remaining valid holder certificate was refused with HTTP 403 at session setup and on both official notification listing routes. The permitted Garantia Juvenil enrollment resolution was opened; the separate acknowledgment remains unread.",
+  "unblock": "Use an AEAT-accepted identity or a specifically authorized representative for the remaining refused holder.",
+  "notes": [
+    "    around 2026-11-20).** AEAT \"Aviso de notificación de la Agencia",
+    "    Tributaria\", 2026-11-10: 2 on [redacted], 4 on",
+    "    [redacted]. DEHU noreply.dehu@correo.gob.es, 2026-11-09/10, 8",
+    "    postal notifications on [redacted] (\"Organismo emisor: Agencia",
+    "    Estatal de Administración Tributaria\"). Junta de Extremadura",
+    "    soporte.sede@juntaex.es, 2026-11-04, 2 on [redacted]",
+    "    (\"Solicitud de alta y modificación de datos personales\"); SEPE Garantía",
+    "    Juvenil \"Tiene notificaciones pendientes\", 2026-11-07. Next: read them",
+    "    through `~/p/ventanilla-unica`.",
+    "- Routed 2026-11-15 from `~/p/TODO.md`.",
+    "The holder authorized a current DEHU pending-only listing for the personal certificate. Notification access is outside this authorization.",
+    "Live DEHU pending-only listing on 2026-11-27 verified one page and zero pending entries. No notice was opened.",
+    "The holder authorized AEAT pending-list queries for all configured certificate holders. Notice access remains a separate decision.",
+    "The 2026-11-27 AEAT sweep verified seven of eight configured identities. Six authenticated responses explicitly reported no results and one showed a historical unread communication. No detail links were followed.",
+    "The holder authorized a pending-only DEHU listing for the remaining seven configured certificate identities. No notice access was authorized.",
+    "Verified DEHU pending pages for all eight configured holders, checking the authenticated holder and the unfiltered items array. All were empty including the holder refused by AEAT. Junta Carpeta Ciudadana and the associated STA sede returned zero pending for the authorized holder. No details were opened.",
+    "The Garantia Juvenil inbox listing showed two unread entries dated 2026-11-04 and 2026-11-07. No notice details or attachments were opened.",
+    "The holder specifically authorized opening the Garantia Juvenil enrollment resolution. The official PDF was read and the selected row was marked as read. The separate acknowledgment was left unread.",
+    "Verified the other seven AEAT pending lists again without opening entries. The official summary and search routes independently reproduced HTTP 403 for the remaining matching holder certificate.",
+    "The specifically authorized historical AEAT communication was opened through its own document-view action. Verified the PDF and independently refreshed the pending list to confirm that the selected row was no longer unread. The PDF and case details remain private."
+  ],
+  "closed": "2026-11-28",
+  "result": "Review time-sensitive public notifications",
+  "evidence": [
+    "All scoped pending listings were checked. DEHU and Junta returned zero. The AEAT historical communication was opened with specific authorization and its read status verified. For the remaining holder, the AEAT service listed the entity as a selectable successor relationship. The search using that holder in En nombre de and Leida=No returned HTTP 200 and the explicit no-results notice for the previous twelve months. No detail was opened during that search. The authorized Garantia Juvenil resolution was reviewed; its separate acknowledgment remained unread."
+  ]
+}

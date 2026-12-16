@@ -1,0 +1,16 @@
+{
+  "tadu": 2,
+  "id": "t-93628337-0d51-4a01-a702-338ebbc87988",
+  "title": "Verify modelo 111 debit, NRC dialog and filing receipt against authorized responses",
+  "state": "blocked",
+  "category": "testing",
+  "type": "untriaged",
+  "priority": "normal",
+  "kind": "waiting",
+  "created": "2026-12-15",
+  "blocker": "The remaining steps require a real payment and a signed filing.",
+  "unblock": "Use redacted evidence from the next owner-authorized transaction.",
+  "notes": [
+    "Live validation reached the AutoliquidacionesCuenta final summary and the OV17-M111 NRC panel. The debit result, signature dialog and receipt are synthetic fixtures only. Compare redacted responses from the next owner-authorized payment and filing with the fixtures. Do not initiate a payment or filing for this test."
+  ]
+}

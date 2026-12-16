@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-c49710d4-0a7c-470a-b558-4a27f7a63c2c",
+  "title": "Let aeat expedientes read a holder represented through an AEAT apoderamiento",
+  "state": "done",
+  "category": "general",
+  "type": "feature",
+  "priority": "normal",
+  "created": "2026-11-18",
+  "notes": [
+    "Observed 2026-11-18: with [redacted] certificate and a confirmed GENERALLEY58 power from [redacted] (ref. [redacted]), `aeat expedientes --nif [redacted]` fails \"AEAT: Mis Expedientes is not showing holder [redacted]\": fetchExpedienteList posts ResumenVlt with empty nifr and never switches the represented holder, while `aeat aportar --como representante` on the same holder works. Smallest next step: reuse the represented-holder switch (bulkFiling/switchRepresentedHolder or the nifr field) before fetching the list, with a fixture test."
+  ],
+  "closed": "2026-11-18",
+  "result": "Let aeat expedientes read a holder represented through an AEAT apoderamiento",
+  "evidence": [
+    "aeat expedientes|declaraciones|informativas take --nombre and switch through OVCT-CXEW/DialogoRepresentacion (actAsAeatHolder). Live 2026-11-18: --nif [redacted] --nombre '[redacted]' lists 17 rows incl. DASR IRPF rows; --nif [redacted] --nombre 'EJEMPLO HOSTELERIA ESPJ' lists 16 rows, 14 acts. vitest 2137 passed."
+  ]
+}

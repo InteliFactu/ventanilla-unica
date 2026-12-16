@@ -1,0 +1,14 @@
+{
+  "tadu": 2,
+  "id": "t-0ff25b62-7173-4882-ad97-c81081351faa",
+  "title": "Describe each option in the per-command help",
+  "state": "pending",
+  "category": "documentation",
+  "type": "feature",
+  "priority": "low",
+  "kind": "later",
+  "created": "2026-12-07",
+  "notes": [
+    "2026-12-07: `ventanilla-unica <portal> <action> --help` shows the usage line with required options bare and optional ones in brackets, but no per-option text; value formats live only in the command description and the README. Smallest step: an optional `optionHelp` map on Command (name -> one line, value format included) rendered under the usage line, with commandRegistry.test.ts requiring an entry for every option."
+  ]
+}
