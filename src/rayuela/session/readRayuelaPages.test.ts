@@ -1,10 +1,12 @@
 import { afterEach, expect, it, vi } from 'vitest'
 
+import type { HttpClient } from '../../http/types/HttpClient'
 import { listRayuelaAbsences } from '../absences/listRayuelaAbsences'
 import { listRayuelaChildren } from '../children/listRayuelaChildren'
 import { listRayuelaMessages } from '../messages/listRayuelaMessages'
 import { listRayuelaTeachers } from '../teachers/listRayuelaTeachers'
 import { readRayuelaTimetable } from '../timetable/readRayuelaTimetable'
+import { readRayuelaTrackingPage } from '../tracking/readRayuelaTrackingPage'
 import { fetchRayuelaPage } from './fetchers/fetchRayuelaPage'
 import { rayuelaChildSelectionPages } from './fixtures/rayuelaChildSelectionPages'
 import { scriptedRayuelaSession } from './fixtures/scriptedRayuelaSession'
@@ -80,6 +82,29 @@ it.each([
     )
   },
 )
+
+it.each([
+  {
+    name: 'RegFalAsi',
+    read: listRayuelaAbsences,
+    filter: '&X_CONVCENTRO=-2&ESTADO=T',
+  },
+  {
+    name: 'RegConConAluTut',
+    read: async (client: HttpClient) =>
+      readRayuelaTrackingPage(client, 'conductas'),
+    filter: '&X_CONVCENTRO=-2',
+  },
+])('asks $name for every term', async ({ name, read, filter }) => {
+  vi.stubEnv('VENTANILLA_UNICA_RAYUELA_USUARIO', 'synthetic-user')
+  vi.stubEnv('VENTANILLA_UNICA_RAYUELA_CLAVE', 'synthetic-password')
+  const client = scriptedRayuelaSession(
+    `var c_${name}= 456; <div accion="('${name}','789','x')">`,
+    'falta de asistencia:<H3>No existen datos</H3>',
+  )
+  await read(client)
+  expect(client.request.mock.calls[5]?.[0]).toContain(filter)
+})
 
 it.each([
   {

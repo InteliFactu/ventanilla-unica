@@ -1,5 +1,5 @@
-import { htmlToText } from '../../../html/htmlToText'
 import type { RayuelaTrackingSpan } from '../types/RayuelaTrackingSpan'
+import { readRayuelaMark } from './readRayuelaMark'
 
 /** Extract a table cell's displayed text and the height of its covered rows. */
 export const readRayuelaTrackingSpan = (
@@ -15,5 +15,5 @@ export const readRayuelaTrackingSpan = (
     Number(colspan ?? '1') !== 1
   )
     throw new Error('Rayuela tracking table contains an unsupported cell span')
-  return { value: htmlToText(cell[2] ?? ''), remaining }
+  return { value: readRayuelaMark(attributes, cell[2] ?? ''), remaining }
 }

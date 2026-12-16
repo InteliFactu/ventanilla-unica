@@ -216,6 +216,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- `rayuela faltas` and `rayuela conductas` read every term. The portal opens
+  both on the term in progress, so on its first day they came back empty;
+  `faltas` now also lists justified absences.
+- `rayuela comportamiento` and `rayuela notas-clase` return `Negativo` or
+  `Positivo` for the marks the portal shows only as an icon, which came back
+  empty.
 - ROLECE: the login check looked for `logout.action`, which the private home
   replaced with `/rolece/logout` in December 2026, so every `rolece` command
   reported "the Cl@ve login did not open a session" after a successful login.

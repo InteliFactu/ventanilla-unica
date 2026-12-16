@@ -19,6 +19,20 @@ it('retains the subject and group on every row covered by a span', () => {
   })
 })
 
+it('names the positive or negative icon of a mark without text', () => {
+  const page = `<TABLE class="TableData">
+    <TR><TH>Fecha</TH><TH>Nota</TH></TR>
+    <TR><TD>13/11/2026</TD><TD class="cuerpo1 celdaNegativo"><font>&nbsp;</font></TD></TR>
+    <TR><TD>14/11/2026</TD><TD class="cuerpo2 celdaPositivo"><font>&nbsp;</font></TD></TR>
+    <TR><TD>15/11/2026</TD><TD class="cuerpo1">8</TD></TR>
+  </TABLE>`
+  expect(parseRayuelaTrackingTable(page).rows).toEqual([
+    ['13/11/2026', 'Negativo'],
+    ['14/11/2026', 'Positivo'],
+    ['15/11/2026', '8'],
+  ])
+})
+
 it('requires the explicit empty marker when the data table is absent', () => {
   expect(parseRayuelaTrackingTable('<h3>No existen datos</h3>')).toEqual({
     columns: [],
