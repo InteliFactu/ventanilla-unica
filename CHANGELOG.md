@@ -53,6 +53,9 @@ All notable changes to this project are documented here. The format follows
   carried on outside a fixed premises, with the tipo, sección, epígrafe and
   description of the AEAT activity finder; `--validar si` runs the AEAT
   validation without filing.
+- `aeat clave-contacto --soporte` reads the mobile and e-mail registered in
+  Cl@ve from the AEAT modification form, after the DNI support number check; the
+  form is never sent.
 - `tgss actividades` downloads the Importass informe de actividades de trabajo
   autónomo (activities, company and role per activity, RD 504/2022).
 - `dgt domicilio` plans the DGT change of notification address (CDI): it reads

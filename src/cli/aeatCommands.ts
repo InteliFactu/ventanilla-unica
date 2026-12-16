@@ -9,6 +9,7 @@ import { aeatCartaPago } from './commands/aeatCartaPago'
 import { aeatCertificadoCensal } from './commands/aeatCertificadoCensal'
 import { aeatCertificadoCorriente } from './commands/aeatCertificadoCorriente'
 import { aeatCita } from './commands/aeatCita'
+import { aeatClaveContacto } from './commands/aeatClaveContacto'
 import { aeatComparecer } from './commands/aeatComparecer'
 import { aeatContacto } from './commands/aeatContacto'
 import { aeatCotejo } from './commands/aeatCotejo'
@@ -45,6 +46,7 @@ export const aeatCommands: readonly Command[] = [
   aeatCertificadoCensal,
   aeatCertificadoCorriente,
   aeatCita,
+  aeatClaveContacto,
   aeatComparecer,
   aeatContacto,
   aeatCotejo,
