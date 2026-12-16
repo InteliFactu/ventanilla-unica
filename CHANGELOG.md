@@ -15,6 +15,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `dehu agregar-email` adds an address to the e-mails DEHU sends its notices to
+  and `dehu verificar-email` confirms it with the code DEHU mails. Both plan
+  without `--confirmar si`; the addition reads the contact back and names any
+  earlier channel that is gone. Neither has run against DEHU yet.
 - `dehu comunicaciones` lists the holder's DEHU communications (comunicaciones),
   which `dehu list` never showed: an AEAT embargo lift arrives as one. With
   `--out` it downloads each one's document. Reads only.
