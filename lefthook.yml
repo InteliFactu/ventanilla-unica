@@ -9,6 +9,14 @@ pre-commit:
           exit 127
         fi
         tadu doctor .
+    # The repository is public and task notes keep leaking holder identifiers.
+    backlog-private-data:
+      glob: 'todo/**/*.json'
+      run: |
+        if grep -lE '[0-9]{8}[A-Z]|[XYZ][0-9]{7}[A-Z]|ES[0-9]{22}' {staged_files}; then
+          printf '%s\n' 'NIF, NIE or IBAN in a public task: describe the case generically.' >&2
+          exit 1
+        fi
     lint:fast:
       glob: '*.{js,jsx,ts,tsx,vue,astro,mjs,cjs}'
       run: pnpm exec oxlint --deny-warnings {staged_files}
