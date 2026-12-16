@@ -1,0 +1,24 @@
+{
+  "tadu": 2,
+  "id": "t-56e5dfe5-40f7-4bdc-a359-0f89ec35fa98",
+  "title": "Rewrite the published repository history",
+  "state": "done",
+  "category": "security",
+  "type": "chore",
+  "priority": "high",
+  "kind": "decision",
+  "created": "2026-11-27",
+  "blocker": "The expanded 35-value offline rewrite passed. Applying it would move main and three release tags whose published npm versions still record the original source commits in provenance statements. Owner authorization for the shared history rewrite and release-reference handling is pending.",
+  "unblock": "Authorize the coordinated shared history rewrite and decide how to handle the existing npm provenance links. Re-run the private rehearsal for the full inventory against the exact current public refs before any approved force push. Coordinate retained references or cached views separately if needed.",
+  "notes": [
+    "The published history was rewritten on 2026-12-16 with the owner's authorization. Earlier clones and commit references are obsolete: clone again instead of pulling."
+  ],
+  "done_when": [
+    "Review all affected refs privately, agree on the repository-history and release impact, and verify the approved cleanup without republishing personal data."
+  ],
+  "closed": "2026-12-16",
+  "result": "The history was rewritten and published on 2026-12-16; main and the release tags moved. The npm packages are unchanged, and their provenance still names the earlier commits.",
+  "evidence": [
+    "Fresh clone checked after the push: 235 commits, five tags, no match for the private inventory. 967 test files and pnpm check:ci passed on the rewritten tree."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "tadu": 2,
+  "id": "t-b6adcbfe-6938-490c-94de-120cb5e25564",
+  "title": "Run the identifier check in CI over the whole tree",
+  "state": "pending",
+  "category": "security",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-16",
+  "notes": [
+    "backlog-private-data runs only in the local pre-commit hook and only over todo/. Next: run the same patterns in CI over src, docs and the READMEs, with an allowlist of the synthetic identifiers the fixtures use."
+  ]
+}
