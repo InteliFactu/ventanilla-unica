@@ -1,0 +1,14 @@
+{
+  "tadu": 2,
+  "id": "t-f438f97c-98b8-4dc7-9444-5a23449654fc",
+  "title": "Add an aeat command that files modelo 232 of 2023 to 2025 through its web form",
+  "state": "pending",
+  "category": "general",
+  "type": "feature",
+  "priority": "normal",
+  "created": "2026-12-17",
+  "created_by": "agent:claude",
+  "notes": [
+    "Form OVME-SOCI/232/V1/index.zul, ZK, posts to /wlpl/OVME-SOCI/zkau. Proven by script up to validation on 2026-12-17: T1_EJERCICIO, T1_NIF and T1_APELLIDOS in ventanaIdentificacion, btAceptar, btNueva, dates as UTC d2j strings with z$dateKeys, T1_CNAE, _id_nuevo, then one request per field in this order: T2_COD_PROV_INFO, T2_NIF_INFO, T2_FJ, name, T2_TIPOVINCULACION_INFO, T2_TIPOOPERACION_INFO, I/P, T2_METVAL_INFO, amount. Validar answers 00000. The signature dialog was not opened. Reuse model111 and selfAssessmentDraft. Returns of 2026 onwards have a file design, so check aeat informativa for those first."
+  ]
+}
