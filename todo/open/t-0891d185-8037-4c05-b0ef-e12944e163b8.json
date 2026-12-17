@@ -1,13 +1,13 @@
 {
   "tadu": 2,
   "id": "t-0891d185-8037-4c05-b0ef-e12944e163b8",
-  "title": "Rayuela: `responder` accents are fixed in code but not proven live",
+  "title": "Rayuela: `responder` accents, second fix not proven live",
   "state": "blocked",
   "category": "future-ideas",
   "type": "untriaged",
   "priority": "untriaged",
   "kind": "waiting",
-  "blocker": "UTF-8 handling has synthetic coverage. The corrected reply and its decoded text have not been read back in the sent box.",
+  "blocker": "The charset=UTF-8 fix was disproven live on 2026-12-17. The payload is now ASCII-only JSON, covered by unit tests; no reply has been sent with it yet.",
   "unblock": "On the next separately authorized reply, read it back from the sent box and compare its accented text.",
   "notes": [
     "The first live reply on 2026-11-16 (sent-box id 320526470) arrived as mojibake",
@@ -17,6 +17,8 @@
     "`rayuela mensajes` also prints subjects and previews with raw HTML entities.",
     "Next step: on the next real reply, read it back with",
     "`rayuela mensajes --bandeja ENV` and check the accents, then decode entities",
-    "in the list mapper."
+    "in the list mapper.",
+    "2026-12-17 13:29: the reply to Jorge Alcalá (sent-box id 325851388) arrived garbled again ('Tutor&Atilde;&shy;a') although charset=UTF-8 was sent; so did the earlier one to Míriam (321559145). Third occurrence. New fix: stringifyAsciiJson writes every non-ASCII character of paramsComponente as a \\uXXXX escape, body and subject included.",
+    "The duplicate guard compares the sent text with the sent box, so a garbled reply is not recognised as already sent: never re-run a confirmed reply without reading the sent box."
   ]
 }

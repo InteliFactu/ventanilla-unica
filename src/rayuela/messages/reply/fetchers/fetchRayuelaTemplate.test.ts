@@ -11,12 +11,14 @@ vi.mock('../../../session/fetchers/fetchRayuelaResponse', () => ({
   ),
 }))
 
-it('declares the UTF-8 form charset, so accents are not read as Latin-1', async () => {
+it('sends the portal headers and an ASCII payload, so accents survive a Latin-1 read', async () => {
   const client: HttpClient = { request: vi.fn(), cookie: () => undefined }
   await fetchRayuelaTemplate(client, 'ENVMEN', 'PROCESA', { T_ASUNTO: 'día' })
   const options = vi.mocked(fetchRayuelaResponse).mock.calls[0]?.[2]
   expect(options?.headers?.['Content-Type']).toBe(
     'application/x-www-form-urlencoded; charset=UTF-8',
   )
-  expect(options?.form?.['paramsComponente']).toBe('{"T_ASUNTO":"día"}')
+  expect(options?.form?.['paramsComponente']).toBe(
+    String.raw`{"T_ASUNTO":"d\u00eda"}`,
+  )
 })
