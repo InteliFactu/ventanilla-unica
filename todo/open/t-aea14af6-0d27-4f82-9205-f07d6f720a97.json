@@ -9,7 +9,8 @@
   "kind": "decision",
   "created": "2026-12-13",
   "notes": [
-    "Live 2026-12-13 with a company's representative certificate: the F5 login reaches the sede as a non-abonado guest (user-data-v2 isAbonated=false, hasRepresented=true), and /site/telem/ answers /error/401/guest after the SAML hop, also after POST represented/select-represented for the company. Presentacion telematica needs an abonado user; /site/alta/alta-abonado states a minimum prepaid balance of 150 EUR at sign-up. Decision for the owner: create the abonado account (and whether to fund it), then walk the e-document-site (Vue, /site/telem, REST under presentacion/) read-only and build the command."
+    "Live 2026-12-13 with a company's representative certificate: the F5 login reaches the sede as a non-abonado guest (user-data-v2 isAbonated=false, hasRepresented=true), and /site/telem/ answers /error/401/guest after the SAML hop, also after POST represented/select-represented for the company. Presentacion telematica needs an abonado user; /site/alta/alta-abonado states a minimum prepaid balance of 150 EUR at sign-up. Decision for the owner: create the abonado account (and whether to fund it), then walk the e-document-site (Vue, /site/telem, REST under presentacion/) read-only and build the command.",
+    "2026-12-17: the route is proven up to the send step. /site/telem/presentacion/cuentas takes the D2 ZIP plus the signed approval certificate, extraction fills registry and company, and each file is signed through a CAdEStri request (SHA256withRSA) whose serverUrl carries a session token as Basic credentials. AutoFirma's AOCAdESTriPhaseSigner answers it; a native command needs that three-phase client. Sending asks for the terms of the service and one more signature."
   ],
   "done_when": [
     "registradores presentar prints a plan without --confirmar si and submits one signed PDF with it, never paying"
