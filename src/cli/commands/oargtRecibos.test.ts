@@ -30,6 +30,15 @@ describe('oargtRecibos', () => {
     expect(request).toHaveBeenCalledTimes(3)
   })
 
+  it('refuses an --include value other than paid instead of silently skipping the paid tab', async () => {
+    const request = vi.fn<HttpClient['request']>()
+    const client: HttpClient = { request, cookie: () => undefined }
+    await expect(
+      oargtRecibos.run(client, { include: 'pagados' }),
+    ).rejects.toThrow('--include takes only the value paid')
+    expect(request).not.toHaveBeenCalled()
+  })
+
   it('fetches the pagados tab too when asked', async () => {
     const request = vi
       .fn<HttpClient['request']>()
