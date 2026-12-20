@@ -9,6 +9,7 @@
   "kind": "task",
   "created": "2026-12-16",
   "notes": [
-    "Needed to file a 303 rectificativa without payment and pay it in instalments: presentar-autoliquidacion with no NRC and forma de pago reconocimiento de deuda, then the deferral request (account, number of instalments, first date, reason, exempt from guarantee). Write act behind --confirmar si. The flow was completed by hand once. First step: dry-run presentar-autoliquidacion and read the forma de pago it offers."
+    "Needed to file a 303 rectificativa without payment and pay it in instalments: presentar-autoliquidacion with no NRC and forma de pago reconocimiento de deuda, then the deferral request (account, number of instalments, first date, reason, exempt from guarantee). Write act behind --confirmar si. The flow was completed by hand once. First step: dry-run presentar-autoliquidacion and read the forma de pago it offers.",
+    "- 2026-12-20: the deferral request half exists (aeat solicitar-aplazamiento, e1e1754): form SolAccionW inialtanr then cclatanr, firma básica, up to 5 debts, monthly, first instalment a 5th or 20th. Left: in presentar-autoliquidacion, choose reconocimiento de deuda con solicitud de aplazamiento in the payment window instead of the NRC; the window could not be read today because A303-FWME/E2026/CONT answered \"Página no habilitada en internet ... Desactivada temporalmente\"."
   ]
 }
