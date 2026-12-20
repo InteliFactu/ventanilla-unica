@@ -30,6 +30,7 @@ import { aeatPresentar232 } from './commands/aeatPresentar232'
 import { aeatPresentarAutoliquidacion } from './commands/aeatPresentarAutoliquidacion'
 import { aeatPresentarDeclaracion } from './commands/aeatPresentarDeclaracion'
 import { aeatResolucionAplazamiento } from './commands/aeatResolucionAplazamiento'
+import { aeatSolicitarAplazamiento } from './commands/aeatSolicitarAplazamiento'
 import { aeatValidarAutoliquidacion } from './commands/aeatValidarAutoliquidacion'
 import { aeatValidarDeclaracion } from './commands/aeatValidarDeclaracion'
 import type { Command } from './types/Command'
@@ -68,6 +69,7 @@ export const aeatCommands: readonly Command[] = [
   aeatPresentarAutoliquidacion,
   aeatPresentarDeclaracion,
   aeatResolucionAplazamiento,
+  aeatSolicitarAplazamiento,
   aeatValidarAutoliquidacion,
   aeatValidarDeclaracion,
 ]
