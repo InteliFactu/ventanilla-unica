@@ -31,6 +31,9 @@ export const performRequest = async (
     // This portal emits an obsolete folded Content-Security-Policy header.
     // Keep strict parsing everywhere else, including the Cl@ve relay.
     insecureHTTPParser: target.hostname === 'garantiajuvenil.sepe.es',
+    // The Cl@ve relay of the Seguridad Social often hung up on reused sockets
+    // (live 2026-12-21), so each request opens its own.
+    ...(target.hostname.endsWith('.seg-social.es') ? { agent: false } : {}),
     ...(identity === undefined
       ? {}
       : {

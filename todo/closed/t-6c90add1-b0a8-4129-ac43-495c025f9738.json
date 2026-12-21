@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-6c90add1-b0a8-4129-ac43-495c025f9738",
+  "title": "Check tgss deuda: it failed with 'socket hang up' and 'no Prosa ticket or XML payload'",
+  "state": "done",
+  "category": "integrations",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-17",
+  "notes": [
+    "2026-12-17 evening: five runs of 'tgss deuda --tipo total' with two natural-person certificates: three 'socket hang up', two 'TGSS: no Prosa ticket or XML payload in the response'. 'aeat deudas' worked with the same certificates minutes before. It had worked earlier that day, so it may only be the portal.",
+    "Smallest next step: run it again on a working day; if it still fails, save the response that has no ticket.",
+    "Scope of the fix: 'socket hang up' failed every run on 2026-12-21 with reused sockets and did not recur in 9 runs without them. The portal itself still failed some runs around midnight (HTTP 400 on idp PGIS/Login, which gives 'no Prosa ticket', and ECONNREFUSED); those are server-side and a second run works."
+  ],
+  "closed": "2026-12-22",
+  "result": "Check tgss deuda: it failed with 'socket hang up' and 'no Prosa ticket or XML payload'",
+  "evidence": [
+    "Kept-alive sockets were dropped during the Cl@ve relay. performRequest now opens one socket per request for seg-social.es hosts; tgss deuda and tgss ccc read correctly live on 2026-12-21; test performRequest.segSocialAgent.test.ts."
+  ]
+}
