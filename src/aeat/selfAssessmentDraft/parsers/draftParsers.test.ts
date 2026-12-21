@@ -72,6 +72,18 @@ describe('simulator draft parsers', () => {
     ])
   })
 
+  it('reads a description the form renders as Html content', () => {
+    const answer = String.raw`zclass:'lineasTablaErrores',cssflex:false},{},[['zul.wgt.Image','i',{tooltiptext:'Aviso'},{},[]],['zul.wgt.Label','a',{cssflex:false,value:'-'},{},[]],['zul.wgt.Label','b',{sclass:'negrita',cssflex:false,value:'32006'},{},[]],['zul.wgt.Div','c',{cssflex:false},{},[['zul.wgt.Html','d',{cssflex:false,content:'Revise la casilla 110.'},{},[]]]]]`
+    expect(parseDraftNotices(answer)).toEqual([
+      {
+        kind: 'aviso',
+        line: '-',
+        code: '32006',
+        description: 'Revise la casilla 110.',
+      },
+    ])
+  })
+
   it('finds the rendered PDF in the Vista previa answer', () => {
     expect(
       parseDraftPdfPath(

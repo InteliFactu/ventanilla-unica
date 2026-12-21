@@ -1,100 +1,12 @@
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
-import type { HttpClient } from '../../http/types/HttpClient'
-import type { HttpRequestOptions } from '../../http/types/HttpRequestOptions'
-import type { HttpResponse } from '../../http/types/HttpResponse'
 import { misPagosHistoryHtml } from '../accountPayment/fixtures/misPagosHistoryHtml'
+import { positivePaymentWindow as positive } from './fixtures/positivePaymentWindow'
+import { presentationFakeClient as fakeClient } from './fixtures/presentationFakeClient'
+import { presentationTestFile as file } from './fixtures/presentationTestFile'
+import { presentationTestNrc as nrc } from './fixtures/presentationTestNrc'
+import { sentUuids as sent } from './fixtures/sentUuids'
 import { presentSelfAssessment } from './presentSelfAssessment'
-
-const answer = (text: string): HttpResponse => ({
-  status: 200,
-  url: 'https://www1.agenciatributaria.gob.es/x',
-  headers: {},
-  body: Buffer.alloc(0),
-  text,
-})
-
-const button = (uuid: string, attrs: string): string =>
-  String.raw`['zul.wgt.Button','${uuid}',{${attrs}},{},[]]`
-const page = [
-  String.raw`dt:'z_d1'`,
-  button('imp', "sclass:'cmd__importacion'"),
-  button('val', "sclass:'cmd__validar'"),
-  button('pre', "sclass:'cmd__aeatPresentarBorrador'"),
-  button('pag', "id:'btnPagarModal',sclass:'btnPresentar'"),
-].join(' ')
-const correcto = String.raw`zclass:'lineasTablaErrores'},{},[['zul.wgt.Image','i',{tooltiptext:'Aviso'},{},[]],['zul.wgt.Label','a',{value:'1'},{},[]],['zul.wgt.Label','b',{value:'31190'},{},[]],['zul.wgt.Label','c',{value:'text'},{},[]]]`
-const payment = [
-  String.raw`['zul.inp.Textbox','res',{id:'ImporteResultado',_value:'-1.109,76'},{},[]]`,
-  String.raw`['zul.inp.Combobox','fdp',{id:'formasDePago',_value:'A compensar'},{},[]]`,
-  button('fe', "id:'boton',sclass:'cmd__firmarEnviar'"),
-].join(' ')
-const positive = [
-  String.raw`['zul.inp.Textbox','res',{id:'ImporteResultado',_value:'81,20'},{},[]]`,
-  String.raw`['zul.inp.Combobox','fdp',{id:'formasDePago',_value:'A ingresar'},{},[]]`,
-  String.raw`['zul.inp.Textbox','nrcw',{id:'T1_NRC'},{},[]]`,
-  button('fe', "id:'boton',sclass:'cmd__firmarEnviar'"),
-].join(' ')
-const nrc = '3030000000000XYZ123456'
-const paid = misPagosHistoryHtml()
-  .replace('Liquidación', 'Autoliquidación')
-  .replace('>010<', '>303/2025/1T<')
-  .replace('3,00', '81,20')
-  .replace('010000000002BXYZ123456', nrc)
-const warning = `{id:'winAdvertenciaWarning'} ${button('wsi', "id:'wsi'")}`
-const party = (value: string): string =>
-  String.raw`['zul.wgt.Label','p',{sclass:'colorAzulCorp notraducir',value:'${value}'},{},[]]`
-const dialog = (declarant: string): string =>
-  [
-    String.raw`{id:'ventanaDialogoFirma'}`,
-    party('00000000T PERSONA DE PRUEBA'),
-    party(`${declarant} EMPRESA DE PRUEBA`),
-    String.raw`['zul.wgt.Label','d',{sclass:'dlgfir_decla',value:'<T303020251T0000> ${declarant}'},{},[]]`,
-    String.raw`['zul.wgt.Checkbox','chk',{id:'chAceptar'},{},[]]`,
-    button('env', "id:'btnAceptarEnvio',sclass:'firmarEnviar'"),
-  ].join(' ')
-const receipt = String.raw`zAu.send(new zk.Event(zk.Desktop._dt,'onPresenvali',[{"r":"1"}]))`
-const presented = String.raw`['zul.wgt.Label','j',{value:'Justificante 3030000000000'},{},[]] '/wlpl/x.pdf'`
-
-const fakeClient = (
-  declarant: string,
-  paymentWindow = payment,
-  history = paid,
-) => {
-  const clicks: Record<string, string> = {
-    val: correcto,
-    pag: paymentWindow,
-    fe: warning,
-    wsi: dialog(declarant),
-    env: receipt,
-  }
-  const byCommand = (form: Record<string, string>): string => {
-    if (form['cmd_0'] === 'onClick') return clicks[form['uuid_0'] ?? ''] ?? ''
-    if (form['cmd_0'] === 'onPresenvali') return presented
-    return correcto
-  }
-  const request = vi.fn<HttpClient['request']>(
-    async (url: string, options?: HttpRequestOptions) =>
-      Promise.resolve(
-        answer(
-          url.includes('/CONT/index.zul?')
-            ? page
-            : url.includes('OVPP-PAGO/MisPagos')
-              ? history
-              : byCommand(options?.form ?? {}),
-        ),
-      ),
-  )
-  return {
-    client: { request, cookie: () => undefined } satisfies HttpClient,
-    request,
-  }
-}
-
-const holderPage = `<T30301000> CB12345678${'EMPRESA DE PRUEBA'.padEnd(80)}`
-const file = Buffer.from(`<T303020251T0000><AUX>${holderPage}`, 'latin1')
-const sent = (request: ReturnType<typeof fakeClient>['request']): unknown[] =>
-  request.mock.calls.map(([, o]) => o?.form?.['uuid_0'] ?? o?.form?.['cmd_0'])
 
 describe('presentSelfAssessment', () => {
   it('stops at the signature dialog and files nothing without confirmation', async () => {
