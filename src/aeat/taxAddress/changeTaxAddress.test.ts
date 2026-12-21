@@ -81,6 +81,37 @@ describe('changeTaxAddress', () => {
     ).toBe('z_ab-cd')
   })
 
+  it('fills only the social block for --domicilio social', async () => {
+    const portal = m036Portal()
+    const result = await changeTaxAddress(
+      { request: portal, cookie: () => undefined },
+      {
+        ...taxAddressRequest,
+        domicilio: 'social',
+        referenciaCatastral: '',
+        confirm: true,
+      },
+    )
+    expect(result.executed).toBe(true)
+    expect(result.plan[1]).toContain('casilla 123')
+    expect(events(portal).slice(0, 14)).toEqual([
+      'onCheck:c123',
+      'onChange:lug',
+      'onChange:cal',
+      'onChange:fir',
+      'onClick:bSoc',
+      'onChange:cp',
+      'onClick:bcp',
+      'onChange:nvf',
+      'onSelect:lvb',
+      'onClick:bsel',
+      'onChange:stn',
+      'onChange:snc',
+      'onChange:sco',
+      'onCheck:tr',
+    ])
+  })
+
   it('skips the complemento when none is given', async () => {
     const portal = m036Portal()
     await changeTaxAddress(

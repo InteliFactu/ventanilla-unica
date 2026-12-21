@@ -32,11 +32,15 @@ describe('036 parsers', () => {
   it('finds the last address search button before the PJ block', () => {
     const html =
       "Button','a',{label:'Buscar direcci'} Button','b',{label:'Buscar direcci'} id:'IDEN_PJ_DOMI_FIS_TIPO_VIA_B11'"
-    expect(findAddressSearchButton(html)).toBe('b')
-    expect(() => findAddressSearchButton('<p/>')).toThrow('no legal-entity')
-    expect(() =>
-      findAddressSearchButton("id:'IDEN_PJ_DOMI_FIS_TIPO_VIA_B11'"),
-    ).toThrow('button not found')
+    expect(findAddressSearchButton(html, 'IDEN_PJ_DOMI_FIS_TIPO_VIA_B11')).toBe(
+      'b',
+    )
+    expect(() => findAddressSearchButton('<p/>', 'X')).toThrow(
+      'no legal-entity',
+    )
+    expect(() => findAddressSearchButton("id:'X'", 'X')).toThrow(
+      'button not found',
+    )
   })
 
   it('lists street items', () => {

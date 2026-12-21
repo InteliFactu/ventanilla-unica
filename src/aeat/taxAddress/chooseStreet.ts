@@ -3,6 +3,7 @@ import { dispatchM036Event } from './dispatchM036Event'
 import { findAddressSearchButton } from './parsers/findAddressSearchButton'
 import { findWidgetUuid } from './parsers/findWidgetUuid'
 import { parseStreetItems } from './parsers/parseStreetItems'
+import { taxAddressWidgets } from './taxAddressWidgets'
 import { typeIntoWidget } from './typeIntoWidget'
 import type { M036Session } from './types/M036Session'
 import type { TaxAddressRequest } from './types/TaxAddressRequest'
@@ -12,7 +13,13 @@ export const chooseStreet = async (
   session: M036Session,
   request: TaxAddressRequest,
 ): Promise<void> => {
-  await clickUuid(session, findAddressSearchButton(session.html))
+  await clickUuid(
+    session,
+    findAddressSearchButton(
+      session.html,
+      taxAddressWidgets[request.domicilio].streetType,
+    ),
+  )
   await typeIntoWidget(session, 'codigoPostal', request.codigoPostal)
   await clickUuid(
     session,

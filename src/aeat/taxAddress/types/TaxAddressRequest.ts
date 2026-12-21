@@ -1,6 +1,9 @@
-/** A modelo 036 change of fiscal address (casilla 122) for a legal entity. */
+import type { TaxAddressKind } from './TaxAddressKind'
+
+/** A modelo 036 change of the fiscal or social address (casilla 122 or 123) of a legal entity. */
 export type TaxAddressRequest = {
   readonly nif: string
+  readonly domicilio: TaxAddressKind
   readonly codigoPostal: string
   /** Street name as the 036 street finder filters it; must match exactly one street. */
   readonly via: string
@@ -8,7 +11,7 @@ export type TaxAddressRequest = {
   readonly tipoNumero: string
   readonly numero: string
   readonly complemento?: string | undefined
-  /** The 20-character referencia catastral of the premises. */
+  /** The 20-character referencia catastral of the premises; the social address has no such field. */
   readonly referenciaCatastral: string
   /** Where the declaration is signed (lugar). */
   readonly lugar: string

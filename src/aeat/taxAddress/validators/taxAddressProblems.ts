@@ -19,7 +19,8 @@ export const taxAddressProblems = (
     [request.tipoNumero.trim() !== '', '--tipo-numero must not be empty.'],
     [request.numero.trim() !== '', '--numero is required.'],
     [
-      /^[0-9A-Z]{20}$/.test(request.referenciaCatastral.toUpperCase()),
+      request.domicilio === 'social' ||
+        /^[0-9A-Z]{20}$/.test(request.referenciaCatastral.toUpperCase()),
       '--referencia-catastral must be 20 letters or digits.',
     ],
     [request.lugar.trim() !== '', '--lugar is required.'],

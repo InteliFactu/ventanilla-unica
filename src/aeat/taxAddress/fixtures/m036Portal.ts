@@ -11,14 +11,16 @@ import { zkWidget as widget } from './zkWidget'
 export const m036Portal = (
   overrides: Readonly<Record<string, string>> = {},
 ): ReturnType<typeof vi.fn<HttpClient['request']>> => {
+  const finder = [
+    widget('cp', 'codigoPostal'),
+    widget('bcp', 'botonBuscarCodPostal'),
+    widget('nvf', 'nombreViaFiltro'),
+    widget('lvb', 'listadoViasBuscador'),
+    widget('bsel', 'botonSeleccionar'),
+  ].join('')
   const answers: Readonly<Record<string, string>> = {
-    bBus: [
-      widget('cp', 'codigoPostal'),
-      widget('bcp', 'botonBuscarCodPostal'),
-      widget('nvf', 'nombreViaFiltro'),
-      widget('lvb', 'listadoViasBuscador'),
-      widget('bsel', 'botonSeleccionar'),
-    ].join(''),
+    bBus: finder,
+    bSoc: finder,
     nvf: "['zul.sel.Listitem','li1',{label:'CALLE MAYOR'}]",
     bVal: "[{value:'00000'},{value:'Sin errores'}]",
     bFirm: `[{value:'00000'},{value:'OK'}]${widget('chA', 'chAceptar')}${widget('bAE', 'btnAceptarEnvio')}`,

@@ -1,13 +1,16 @@
 /**
- * The "Buscar dirección" button of the fiscal-address block: the last one
- * declared in the 6000 characters before the PJ street-type widget.
+ * The "Buscar dirección" button of one legal-entity address block: the last
+ * one declared in the 6000 characters before its `streetType` widget.
  */
-export const findAddressSearchButton = (html: string): string => {
+export const findAddressSearchButton = (
+  html: string,
+  streetType: string,
+): string => {
   const window = 6000
-  const anchor = html.indexOf("id:'IDEN_PJ_DOMI_FIS_TIPO_VIA_B11'")
+  const anchor = html.indexOf(`id:'${streetType}'`)
   if (anchor < 0)
     throw new Error(
-      'AEAT: the 036 form has no legal-entity fiscal address block',
+      `AEAT: the 036 form has no legal-entity address block ${streetType}`,
     )
   const before = html.slice(Math.max(0, anchor - window), anchor)
   const buttons = [

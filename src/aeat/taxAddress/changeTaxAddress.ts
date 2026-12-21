@@ -12,13 +12,13 @@ import { taxAddressProblems } from './validators/taxAddressProblems'
 
 /**
  * `aeat domicilio`: validate the options and plan a modelo 036 change of
- * fiscal address offline; only with `confirm` open, fill, validate and file it.
+ * fiscal or social address offline; only with `confirm` open, fill, validate and file it.
  */
 export const changeTaxAddress = async (
   client: HttpClient,
   request: TaxAddressRequest,
 ): Promise<WriteResult<TaxAddressReceipt>> => {
-  const action = `file AEAT modelo 036: change the fiscal address of ${request.nif}`
+  const action = `file AEAT modelo 036: change the ${request.domicilio} address of ${request.nif}`
   const plan = planTaxAddress(request)
   const notes = taxAddressProblems(request)
   if (!request.confirm || notes.length > 0)
