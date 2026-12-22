@@ -17,6 +17,7 @@ export const signatureScreenFields = (
     'fUnidadTrabajoNCC',
     'fCarpetaGN',
     'fNifTitular',
+    'fNombreYApellidosNIF',
   ].map((name): [string, string] => [`${name}Avanzar`, form[name] ?? ''])
   return {
     ...form2,

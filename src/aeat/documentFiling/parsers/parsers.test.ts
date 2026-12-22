@@ -85,6 +85,18 @@ describe('documentFiling parsers', () => {
     )
   })
 
+  it('reads the CSV of the registry entry, not that of a supplied file', () => {
+    expect(
+      parseFilingReceipt(
+        `<li><strong>Número de asiento registral:</strong>&nbsp;<span><b>RGE000000002026</b></span></li><li>Fecha:&nbsp;22-12-2026</li><li>Vía de Entrada:&nbsp;Internet con certificado y CSV</li><li><strong>CSV:</strong>&nbsp;<b>AAAABBBBCCCCDDDD</b></li><li>CSV:&nbsp;ABCDEFGH12345678</li><a href="CotejoSv?CSV=ZZZZYYYYXXXXWWWW">a.pdf</a>`,
+      ),
+    ).toEqual({
+      csv: 'AAAABBBBCCCCDDDD',
+      registro: 'RGE000000002026',
+      fecha: '22-12-2026',
+    })
+  })
+
   it('reads the receipt leniently', () => {
     expect(
       parseFilingReceipt(

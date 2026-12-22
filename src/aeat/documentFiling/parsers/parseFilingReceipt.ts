@@ -2,19 +2,20 @@ import { htmlToText } from '../../../html/htmlToText'
 import type { DocumentFilingReceipt } from '../types/DocumentFilingReceipt'
 
 /**
- * Step 3, "Recibo de presentación". The receipt's layout was not captured
- * before the first real filing, so every value is read leniently and the page
- * itself is kept by the caller.
+ * Step 3, "Recibo de presentación". The registry entry prints its own `CSV:`
+ * first; the `CSV=` links that follow include those of the supplied files, so
+ * the label wins. Every value is read leniently and the caller keeps the page.
  */
 export const parseFilingReceipt = (html: string): DocumentFilingReceipt => {
   const text = htmlToText(html)
   const csv =
+    /\bCSV:\W*([A-Z0-9]{16})\b/.exec(text)?.[1] ??
     /CSV=([A-Z0-9]{16})/.exec(html)?.[1] ??
     /(?:C[oó]digo Seguro de Verificaci[oó]n|CSV)\W+([A-Z0-9]{16})\b/.exec(
       text,
     )?.[1]
   const registro =
-    /(?:N[uú]mero de (?:registro|entrada)|Registro)\W+([A-Z0-9-]{8,})/i.exec(
+    /(?:N[uú]mero de (?:registro|entrada|asiento registral)|Registro)\W+([A-Z0-9-]{8,})/i.exec(
       text,
     )?.[1]
   const fecha =

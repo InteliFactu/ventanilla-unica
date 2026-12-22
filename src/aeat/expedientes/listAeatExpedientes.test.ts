@@ -76,6 +76,28 @@ describe('listAeatExpedientes', () => {
     expect(request).toHaveBeenCalledTimes(2)
   })
 
+  it('matches an apremio detail whose NIF and name reference is padded', async () => {
+    const link =
+      'https://www1.agenciatributaria.gob.es/wlpl/TEWV-CORE/DetalleVlt?evt=2025EVTTEST0002'
+    const request = vi.fn(async (url: string) =>
+      Promise.resolve(
+        page(
+          url.endsWith('/ResumenVlt')
+            ? `<title>Mis expedientes B00000000</title><span>1 expediente</span><table title='Listado de expedientes asociados'><tr><td>2025</td><td>Procedimiento de apremio</td><td>Sin deudas en Apremio</td><td>20/10/2025</td><td><a href="${link}">B00000000   EJEM S</a></td></tr></table>`
+            : url === link
+              ? '<title>Detalle B00000000   EJEM S</title><h2>Historia del Expediente</h2><ul><li>29-01-2025 Incorporar</li></ul><h2>Información Adicional</h2>'
+              : '',
+          url,
+        ),
+      ),
+    )
+    const client: HttpClient = { request, cookie: () => undefined }
+
+    const report = await listAeatExpedientes(client, 'B00000000')
+
+    expect(report.expedientes[0]?.reference).toBe('B00000000 EJEM S')
+  })
+
   it('rejects a list for another holder', async () => {
     const request = vi.fn(async (url: string) =>
       Promise.resolve(page('<title>Mis expedientes C00000000</title>', url)),

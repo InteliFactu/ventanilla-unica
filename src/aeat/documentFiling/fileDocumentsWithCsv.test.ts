@@ -58,6 +58,10 @@ describe('fileDocumentsWithCsv', () => {
       'FG',
       expect.stringContaining('CotejoDocIdSv?CSV=ZZZZYYYYXXXXWWWW'),
     ])
+    // The registry refuses a NIF that arrives without its name.
+    expect(String(client.calls[5]?.options.body)).toContain(
+      'fNombreYApellidosNIFAvanzar=PEREZ',
+    )
     const signature = String(client.calls[6]?.options.body)
     expect(signature).toContain('FIRNIF=99999999R')
     expect(signature).toContain('FIR=FirmaBasica')

@@ -1,3 +1,4 @@
+import { htmlToText } from '../../html/htmlToText'
 import type { HttpClient } from '../../http/types/HttpClient'
 import { openAeatSession } from '../session/openAeatSession'
 import { fetchExpedienteDetail } from './fetchers/fetchExpedienteDetail'
@@ -27,7 +28,7 @@ export const listAeatExpedientes = async (
       continue
     }
     const detail = await fetchExpedienteDetail(client, row.detailUrl)
-    if (!detail.includes(`Detalle ${row.reference}`))
+    if (!htmlToText(detail).includes(`Detalle ${row.reference}`))
       throw new Error(`AEAT: wrong detail page for ${row.reference}`)
     const acts = parseExpedienteActs(detail)
     const startDate =

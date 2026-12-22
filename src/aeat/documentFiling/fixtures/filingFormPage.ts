@@ -12,6 +12,7 @@ export const filingFormPage = (attachedKeys = ''): string => `
 <input type='hidden' id='fCarpetaGN' name='fCarpetaGN' value='RSAC0000' />
 <input type='hidden' id='fCSV' name='fCSV' value='ABCDEFGH12345678' />
 <input type='hidden' id='fNif' name='fNif' value='00000000T' />
+<input type='hidden' id='fNombreYApellidosNIF' name='fNombreYApellidosNIF' value='PEREZ PEREZ JUAN' />
 <input type='hidden' id='fFichero' name='fFichero' value='' />
 <li><strong class='azul'>Trámite:</strong>&nbsp;<span>XX706 - Contestar requerimientos, efectuar alegaciones y/o aportar documentos o justificantes</span></li>
 <li><strong class='azul'>Procedimiento:</strong>&nbsp;<span>XX70 - Procedimiento sancionador de prueba</span></li>
