@@ -50,13 +50,22 @@ commit-msg:
     commitlint:
       run: pnpm exec commitlint --edit {1}
 
+# lefthook lists only pushed files that still exist and skips a command when that
+# list is empty, so a push that deletes code ran nothing. `files` with `{files}`
+# makes each command run; the gate reads the real changes from git.
 pre-push:
   commands:
     secrets:
-      run: gitleaks git --no-banner --redact --log-opts="HEAD --branches --not --remotes=origin"
+      files: echo lefthook.yml
+      run: |
+        : {files}
+        gitleaks git --no-banner --redact --log-opts="HEAD --branches --not --remotes=origin"
+    backlog:
+      files: echo lefthook.yml
+      run: ': {files} && tadu doctor .'
     gate:
-      # a backlog-only push needs tadu doctor alone (CLAUDE.md), so it skips the gate
-      exclude:
-        - 'todo/**'
-        - 'TODO_HISTORY_INDEX.jsonl'
-      run: pnpm check:ci
+      # A push that touches only the backlog needs no more than `tadu doctor`.
+      skip:
+        - run: git diff --name-only --no-renames '@{upstream}...HEAD' | awk '!/^(todo\/.*\.json|TODO_HISTORY_INDEX\.jsonl)$/ {code = 1} END {exit code || !NR}'
+      files: echo lefthook.yml
+      run: ': {files} && pnpm check:ci'
