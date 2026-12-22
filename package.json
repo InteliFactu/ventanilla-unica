@@ -70,7 +70,8 @@
     "lint:fast": "oxlint --deny-warnings .",
     "build": "tsup",
     "prepack": "pnpm build && pnpm publish:check",
-    "publish:check": "publint --strict"
+    "publish:check": "publint --strict",
+    "ship": "pnpm dlx @syntopica/codeality ship"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",

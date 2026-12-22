@@ -53,7 +53,7 @@ commit-msg:
 pre-push:
   commands:
     secrets:
-      run: gitleaks detect --no-banner --redact
+      run: gitleaks git --no-banner --redact --log-opts="HEAD --branches --not --remotes=origin"
     gate:
       # a backlog-only push needs tadu doctor alone (CLAUDE.md), so it skips the gate
       exclude:
