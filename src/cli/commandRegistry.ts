@@ -27,7 +27,9 @@ import { placspEstado } from './commands/placspEstado'
 import { placspPregunta } from './commands/placspPregunta'
 import { registradoresAltaAbonado } from './commands/registradoresAltaAbonado'
 import { registradoresCargarCartera } from './commands/registradoresCargarCartera'
+import { registradoresComparecer } from './commands/registradoresComparecer'
 import { registradoresNota } from './commands/registradoresNota'
+import { registradoresNotificaciones } from './commands/registradoresNotificaciones'
 import { roleceEstado } from './commands/roleceEstado'
 import { roleceSolicitud } from './commands/roleceSolicitud'
 import { sepeCertificado } from './commands/sepeCertificado'
@@ -85,6 +87,8 @@ export const commandRegistry: readonly Command[] = [
   registradoresNota,
   registradoresAltaAbonado,
   registradoresCargarCartera,
+  registradoresNotificaciones,
+  registradoresComparecer,
   ...regCommands,
   ...rayuelaCommands,
   facePreparar,

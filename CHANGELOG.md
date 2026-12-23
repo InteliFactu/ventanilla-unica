@@ -15,6 +15,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `registradores notificaciones` lists the registries' notifications and
+  communications at sede.registradores.org, acting as a subscriber account when
+  the filing was made with one, and names the kind of each resolution without
+  opening it. With `--out` it saves the documents already readable.
+- `registradores comparecer` accepts one pending registry notification. It plans
+  without `--confirmar si`. The acceptance itself has not run live yet.
 - `dehu agregar-email` adds an address to the e-mails DEHU sends its notices to
   and `dehu verificar-email` confirms it with the code DEHU mails. Both plan
   without `--confirmar si`; the addition reads the contact back and names any

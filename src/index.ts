@@ -81,6 +81,7 @@ export type { RayuelaTimetable } from './rayuela/timetable/types/RayuelaTimetabl
 export { requestNotaInformativa } from './registradores/nota/requestNotaInformativa'
 export type { NotaQuery } from './registradores/nota/types/NotaQuery'
 export type { NotaResult } from './registradores/nota/types/NotaResult'
+export * from './registradores/notifications/index'
 export * from './rolece/index'
 export * from './sepe/index'
 export * from './ses/index'
