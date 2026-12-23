@@ -15,6 +15,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `aeat presentar200` files a zero-result modelo 200 of 2025, ordinary or
+  rectifying, from its `.200` file. It plans without `--confirmar si`.
 - `registradores notificaciones` lists the registries' notifications and
   communications at sede.registradores.org, acting as a subscriber account when
   the filing was made with one, and names the kind of each resolution without

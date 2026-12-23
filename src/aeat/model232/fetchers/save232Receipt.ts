@@ -1,7 +1,6 @@
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { fetchFilingPdf } from '../../filings/fetchers/fetchFilingPdf'
-import { parseCsvCode } from '../../filings/parsers/parseCsvCode'
+import { fetchReceiptPdf } from '../../selfAssessmentDraft/fetchers/fetchReceiptPdf'
 import { sendAndKeepAnswers } from '../../selfAssessmentDraft/fetchers/sendAndKeepAnswers'
 import type { DraftSession } from '../../selfAssessmentDraft/types/DraftSession'
 import type { Receipt232 } from '../types/Receipt232'
@@ -20,20 +19,9 @@ export const save232Receipt = async (
     periodo: data.periodo,
   }
   const receipt = await sendAndKeepAnswers(session, dialog, header, out)
-  const csv = parseCsvCode(receipt.urls.join(' '))
-  const path = receipt.urls.find(
-    (url) =>
-      url.startsWith('/wlpl/OVME-SOCI/zkau/view/') && url.endsWith('.pdf'),
-  )
-  const pdf = csv
-    ? await fetchFilingPdf(session.client, csv)
-    : path
-      ? (await session.client.request(session.baseUrl + path)).body
-      : undefined
-  if (!pdf?.subarray(0, 5).equals(Buffer.from('%PDF-')))
-    throw new Error('Missing receipt PDF')
+  const { pdf, csv } = await fetchReceiptPdf(session, receipt)
   const pdfPath = join(out, `232-${data.ejercicio}-${data.periodo}.pdf`)
   // eslint-disable-next-line security/detect-non-literal-fs-filename -- explicit CLI output directory
   await writeFile(pdfPath, pdf, { mode: 0o600, flag: 'wx' })
-  return { pdfPath, csv: csv ?? '' }
+  return { pdfPath, csv }
 }
