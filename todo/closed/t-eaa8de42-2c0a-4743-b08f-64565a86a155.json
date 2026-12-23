@@ -1,0 +1,16 @@
+{
+  "tadu": 2,
+  "id": "t-eaa8de42-2c0a-4743-b08f-64565a86a155",
+  "title": "Accept, list and download the registries' notifications at sede.registradores.org",
+  "state": "done",
+  "category": "registradores",
+  "type": "feature",
+  "priority": "normal",
+  "created": "2026-12-23",
+  "started": "2026-12-23",
+  "closed": "2026-12-23",
+  "result": "Accept, list and download the registries' notifications at sede.registradores.org",
+  "evidence": [
+    "Commit 733c126 pushed; full gate green; listing, download and plan run live; the acceptance itself has not run live"
+  ]
+}
