@@ -1,0 +1,17 @@
+{
+  "tadu": 2,
+  "id": "t-a2941f77-dd05-4b89-93ea-f7e1b950bf19",
+  "title": "Add fast-check property tests to the fixed-width tax files",
+  "state": "pending",
+  "category": "testing",
+  "type": "untriaged",
+  "priority": "normal",
+  "kind": "later",
+  "created": "2026-12-23",
+  "notes": [
+    "Do it when src/tools/boeFixedWidth is next touched. The pilot verdict was adopt: brain/topics/dev-tool-decisions.md in ~/p/wiki. fast-check is not installed here yet."
+  ],
+  "done_when": [
+    "Property tests prove, over random values, that every built record has the exact length of its schema, that values which do not fit are rejected instead of truncated, and that every built file passes its own validator."
+  ]
+}
