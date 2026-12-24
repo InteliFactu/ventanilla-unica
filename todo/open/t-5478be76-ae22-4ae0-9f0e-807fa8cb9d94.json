@@ -1,0 +1,17 @@
+{
+  "tadu": 2,
+  "id": "t-5478be76-ae22-4ae0-9f0e-807fa8cb9d94",
+  "title": "README list of pending-notification commands leaves out registradores notificaciones",
+  "state": "pending",
+  "category": "documentation",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "README.md:648-671 and README.es.md:250-270 say these commands list what is waiting at each sede, and name DEHU, AEAT, Junta and Caceres only. registradores notificaciones lists pending registry notifications and registradores comparecer accepts one (src/cli/commands/registradoresNotificaciones.ts, registradoresComparecer.ts), so a person who runs the listed commands to check everything misses a registry notification and its deadline. Smallest next step: add both commands to the two code blocks."
+  ],
+  "done_when": [
+    "Both READMEs list registradores notificaciones and registradores comparecer in the pending notifications section."
+  ]
+}

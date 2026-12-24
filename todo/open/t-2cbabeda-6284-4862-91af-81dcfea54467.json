@@ -1,7 +1,7 @@
 {
   "tadu": 2,
   "id": "t-2cbabeda-6284-4862-91af-81dcfea54467",
-  "title": "README rows for aeat pagar-autoliquidacion are split by an unescaped pipe",
+  "title": "README table rows for aeat pagar-autoliquidacion, presentar200 and presentar232 have three cells and lose their description",
   "state": "pending",
   "category": "documentation",
   "type": "bug",
@@ -9,9 +9,10 @@
   "kind": "task",
   "created": "2026-12-24",
   "notes": [
-    "README.md:576 and README.es.md:218 write --modelo 111|303 inside a table cell; GitHub splits the cell even inside backticks. Smallest next step: write 111\\|303."
+    "README.md:576 and README.es.md:218 write --modelo 111|303 inside a table cell; GitHub splits the cell even inside backticks. Smallest next step: write 111\\|303.",
+    "README.md:578-579 (aeat presentar200 and presentar232) have three cells in a two-column table (a portal name was left as a middle cell), and GitHub drops the third cell, which holds the description. A cell count over README.md, README.es.md and CONTRIBUTING.md found these rows and the two pagar-autoliquidacion rows only. Smallest next step: remove the middle cell from both rows."
   ],
   "done_when": [
-    "The table row renders with its two cells in both READMEs."
+    "The table rows render with two cells and their description in both READMEs."
   ]
 }
