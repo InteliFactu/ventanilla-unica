@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-56c6e452-118f-4c46-be79-4f46116e5870",
+  "title": "firmar xml --tsa stamps the older signature when the document is already signed",
+  "state": "pending",
+  "category": "signing",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Evidence: src/signing/xades/timestampXadesSignature.ts:24-28 takes the first SignatureValue and the first QualifyingProperties in document order. A script signed a document twice and stamped it with the test TSA: with an enveloped second signature the token covers and lands in the older one, and the new signature has no timestamp.",
+    "With --modo enveloping the token covers the new SignatureValue but is written inside the older signature, which is part of the content the new signature covers, so that content changes after signing.",
+    "If the older signature is already XAdES-T the run fails with 'the signature already has unsigned properties'. No case tells the user.",
+    "Smallest next step: pass the signatureId that signXml returns to timestampXadesSignature and select both elements inside that signature."
+  ],
+  "done_when": [
+    "the timestamp goes to the signature the run just made, found by its Id; tests cover enveloped and enveloping over a signed document"
+  ]
+}
