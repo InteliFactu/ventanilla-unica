@@ -140,12 +140,17 @@ describe('fileRelecTramite failures', () => {
     ).toBe(false)
   })
 
-  it('does not retry an uncertain final registration response', async () => {
+  it.each([
+    ['HTTP 502', (url: string) => respondWith(url, '', 502)],
+    [
+      'a timeout',
+      () => {
+        throw new Error('timeout')
+      },
+    ],
+  ])('does not retry a final registration that ended in %s', async (_, act) => {
     const client = fakeRegistryClient([
-      [
-        (url) => url.endsWith('/Relec/TramitaJustif'),
-        (url) => respondWith(url, '', 502),
-      ],
+      [(url) => url.endsWith('/Relec/TramitaJustif'), act],
       ...relecTramiteRoutes,
     ])
     await expect(fileRelecTramite(client, query, context)).rejects.toThrow(

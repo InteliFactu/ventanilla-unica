@@ -9,6 +9,9 @@ import { buildTestIdentity } from '../../signing/fixtures/buildTestIdentity'
 import { fileStaRegistryEntry } from './fileStaRegistryEntry'
 import { fakeRegistryClient } from './fixtures/fakeRegistryClient'
 import { postsOf } from './fixtures/postsOf'
+import { registryRoutes } from './fixtures/registryRoutes'
+import { registrySubmitAnswer } from './fixtures/registrySubmitAnswer'
+import { respondWith } from './fixtures/respondWith'
 
 const dir = mkdtempSync(join(tmpdir(), 'registry-'))
 const pdf = join(dir, 'a.pdf')
@@ -64,6 +67,36 @@ describe('fileStaRegistryEntry', () => {
       '<ds:Signature',
     )
   })
+
+  it.each([
+    ['an empty', '', 'proves no registration'],
+    ['an HTML', '<html>Error</html>', 'is not valid JSON'],
+    ['a lost', undefined, 'timeout'],
+  ])(
+    'says the entry may be registered after %s answer to the submission',
+    async (_, body, cause) => {
+      const client = fakeRegistryClient([
+        [
+          (url) => url.endsWith('/requests/6269000000814004007984'),
+          (url, options) => {
+            if (registrySubmitAnswer(options) === '')
+              return respondWith(url, '')
+            if (body === undefined) throw new Error('timeout')
+            return respondWith(url, body)
+          },
+        ],
+        ...registryRoutes,
+      ])
+      const filing = fileStaRegistryEntry(client, 'junta', query, {
+        identity,
+        confirmed: true,
+      })
+      await expect(filing).rejects.toThrow(
+        'may or may not be registered; check `junta registros`',
+      )
+      await expect(filing).rejects.toThrow(cause)
+    },
+  )
 
   it('refuses a sede whose general registry is not mapped', async () => {
     await expect(

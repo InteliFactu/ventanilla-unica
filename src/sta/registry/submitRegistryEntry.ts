@@ -1,4 +1,5 @@
 import type { HttpClient } from '../../http/types/HttpClient'
+import { guardAct } from '../../write/guardAct'
 import { buildRegistryBody } from './builders/buildRegistryBody'
 import { saveRegistryRequest } from './fetchers/saveRegistryRequest'
 import { signRegistryForm } from './fetchers/signRegistryForm'
@@ -13,6 +14,7 @@ import type { StaRegistryReceipt } from './types/StaRegistryReceipt'
  * The write half, in the SPA's order: a draft save, the uploads, a draft save
  * listing them, the `sign` save that prepares the registry form, the form
  * signature, and the submission (`mode: ""`). Uploads go one at a time.
+ * Only the submission registers, so only its failure leaves the outcome open.
  */
 export const submitRegistryEntry = async (
   client: HttpClient,
@@ -20,12 +22,9 @@ export const submitRegistryEntry = async (
   content: RegistryContent,
   paths: readonly string[],
 ): Promise<StaRegistryReceipt> => {
-  const { session, slot, identity } = target
-  const draft = {
-    parties: content.parties,
-    data: content.data,
-    apordoc: content.apordoc,
-  }
+  const { portal, session, slot, identity } = target
+  const { parties, data, apordoc, notificationEmail } = content
+  const draft = { parties, data, apordoc }
   await saveRegistryRequest(
     client,
     session,
@@ -45,21 +44,20 @@ export const submitRegistryEntry = async (
     session,
     buildRegistryBody(session, slot, { ...draft, documents }, 'draft'),
   )
-  const full = {
-    ...draft,
-    documents,
-    notificationEmail: content.notificationEmail,
-  }
+  const full = { ...draft, documents, notificationEmail }
   await saveRegistryRequest(
     client,
     session,
     buildRegistryBody(session, slot, full, 'sign'),
   )
   await signRegistryForm(client, session, identity)
-  const answer = await saveRegistryRequest(
-    client,
-    session,
-    buildRegistryBody(session, slot, full, ''),
+  const submission = buildRegistryBody(session, slot, full, '')
+  return guardAct(
+    `${portal}: the entry may or may not be registered; check \`${portal} registros\` before filing it again`,
+    async () =>
+      mapRegistryAnswer(
+        session.reference,
+        await saveRegistryRequest(client, session, submission),
+      ),
   )
-  return mapRegistryAnswer(session.reference, answer)
 }

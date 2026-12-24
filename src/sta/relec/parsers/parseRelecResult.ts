@@ -15,9 +15,7 @@ export const parseRelecResult = (html: string, url: string): RelecReceipt => {
   const csv = view?.[1]
   const nif = view?.[2]
   if (csv === undefined || nif === undefined)
-    throw new Error(
-      'TramitaJustif answered no justificante CSV; check `caceres registros` before filing again',
-    )
+    throw new Error('TramitaJustif answered no justificante CSV')
   const download =
     /href="(\.\.\/Utils\/DocumentCheck\?[^"]*method=download[^"]*)"/.exec(
       html,

@@ -1,7 +1,8 @@
-import { join } from 'node:path'
 import type { CertificateIdentity } from '../../certificate/types/CertificateIdentity'
 import type { HttpClient } from '../../http/types/HttpClient'
 import type { HttpResponse } from '../../http/types/HttpResponse'
+import { guardAct } from '../../write/guardAct'
+import { keepAfterAct } from '../../write/keepAfterAct'
 import { advanceCarpetaPage } from './fetchers/advanceCarpetaPage'
 import { fetchDraftPreview } from './fetchers/fetchDraftPreview'
 import { postCarpetaSignature } from './fetchers/postCarpetaSignature'
@@ -12,7 +13,7 @@ import { readCarpetaRegistration } from './parsers/readCarpetaRegistration'
 import { selectSigningConfirmation } from './selectors/selectSigningConfirmation'
 import { writeCarpetaEvidence } from './writers/writeCarpetaEvidence'
 
-/** Sign a live, prepared application in its own authenticated session, exactly once. */
+/** Sign a live, prepared application in its own authenticated session, exactly once. Only a registration number proves the filing; without one, and without the sede's own error, `registered` is `'unknown'`. */
 export const submitCarpetaApplication = async (
   client: HttpClient,
   identity: CertificateIdentity,
@@ -32,24 +33,30 @@ export const submitCarpetaApplication = async (
     identity,
     ready.fields['f_solicitud:hash'] ?? '',
   )
-  const response = await postCarpetaSignature(
-    client,
-    ready,
-    signed,
-    selectSigningConfirmation(prepared.text),
+  const button = selectSigningConfirmation(prepared.text)
+  const advice = `Junta: draft ${draft} may or may not be registered; check \`junta registros\` and \`junta carpeta-expedientes\` before filing it again`
+  const response = await guardAct(advice, async () =>
+    postCarpetaSignature(client, ready, signed, button),
   )
-  await writeCarpetaEvidence(
-    outDir,
-    `${draft}-after-signing.html`,
-    response.text,
-  )
+  const registration = readCarpetaRegistration(response.text)
+  const error = readCarpetaFilingError(response.text)
+  const evidence = await keepAfterAct(async () => ({
+    response: await writeCarpetaEvidence(
+      outDir,
+      `${draft}-after-signing.html`,
+      response.text,
+    ),
+  }))
+  const registered =
+    registration !== undefined || (error === undefined && 'unknown')
   return {
     draft,
     sha256,
     status: response.status,
-    response: join(outDir, `${draft}-after-signing.html`),
-    registration: readCarpetaRegistration(response.text),
-    registered: readCarpetaRegistration(response.text) !== undefined,
-    error: readCarpetaFilingError(response.text),
+    ...evidence,
+    registration,
+    registered,
+    error,
+    note: registered === 'unknown' ? advice : undefined,
   }
 }

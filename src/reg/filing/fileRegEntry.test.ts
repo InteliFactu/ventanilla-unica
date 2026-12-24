@@ -10,7 +10,9 @@ import { fileRegEntry } from './fileRegEntry'
 
 const { dir, query } = buildRegFilingQuery()
 const identity = buildTestIdentity('PEREZ GIL ANA - 00000000T')
-const writes = ['/documents/', 'registry/?certificate=true', 'signCertificate']
+const hangUp = 'socket hang up'
+const signPath = 'signCertificate'
+const writes = ['/documents/', 'registry/?certificate=true', signPath]
 
 describe('fileRegEntry', () => {
   it('only reads without confirmation', async () => {
@@ -46,7 +48,7 @@ describe('fileRegEntry', () => {
       city: '0001',
     })
     expect(entry.attachments.map((a) => a.uuid)).toEqual(['d1'])
-    const sign = client.calls.find((c) => c.url.includes('signCertificate/u1'))
+    const sign = client.calls.find((c) => c.url.includes(`${signPath}/u1`))
     const { xmlSummarySigned } = JSON.parse(sign?.body ?? '{}') as {
       xmlSummarySigned: string
     }
@@ -60,11 +62,56 @@ describe('fileRegEntry', () => {
 
   it('fails loudly when the API refuses the signature', async () => {
     const client = fakeRegClient([
-      (url) => url.includes('signCertificate/'),
+      (url) => url.includes(`${signPath}/`),
       (url) => respondJson(url, { uuid: 'u1', sign: false }),
     ])
     await expect(
       fileRegEntry(client, query, { identity, confirmed: true, outDir: dir }),
     ).rejects.toThrow('signature was refused')
+  })
+
+  it.each([
+    ['is lost', undefined, hangUp],
+    ['says nothing', {}, 'does not say'],
+  ])(
+    'says the entry may be filed when the signature answer %s',
+    async (_, answer, cause) => {
+      const client = fakeRegClient([
+        (url) => url.includes(`${signPath}/`),
+        (url) => {
+          if (answer === undefined) throw new Error(hangUp)
+          return respondJson(url, answer)
+        },
+      ])
+      const filing = fileRegEntry(client, query, {
+        identity,
+        confirmed: true,
+        outDir: dir,
+      })
+      await expect(filing).rejects.toThrow(
+        'entry u1 may or may not be filed; check `reg registros`',
+      )
+      await expect(filing).rejects.toThrow(cause)
+      expect(client.calls.filter((c) => c.url.includes(signPath))).toHaveLength(
+        1,
+      )
+    },
+  )
+
+  it('returns the filed entry when reading it back fails', async () => {
+    const client = fakeRegClient([
+      (url) => url.endsWith('registry/u1'),
+      () => {
+        throw new Error(hangUp)
+      },
+    ])
+    const result = await fileRegEntry(client, query, {
+      identity,
+      confirmed: true,
+      outDir: dir,
+    })
+    expect(result).toMatchObject({ executed: true, receipt: { uuid: 'u1' } })
+    expect(result.receipt?.saveError).toContain(hangUp)
+    expect(result.notes.join(' ')).toContain('Entry u1 is filed')
   })
 })

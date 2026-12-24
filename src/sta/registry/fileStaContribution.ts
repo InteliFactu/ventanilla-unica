@@ -35,7 +35,7 @@ export const fileStaContribution = async (
     }
   const filed = await submitRegistryEntry(
     client,
-    { session, slot, identity: context.identity },
+    { portal, session, slot, identity: context.identity },
     content,
     query.documents,
   )

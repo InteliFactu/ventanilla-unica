@@ -3,8 +3,8 @@ import type { StaRegistryReceipt } from '../types/StaRegistryReceipt'
 
 /**
  * Read the submission answer: `{id, date, document: {cud}}` once registered.
- * A `sign` save answers the same shape with nulls, so a missing `id` means
- * nothing was registered and is an error, never a receipt.
+ * A `sign` save answers the same shape with nulls, so a missing
+ * value proves no registration and is an error, never a receipt.
  */
 export const mapRegistryAnswer = (
   reference: string,
@@ -20,7 +20,7 @@ export const mapRegistryAnswer = (
     typeof csv !== 'string'
   )
     throw new Error(
-      `the registry did not register the request: ${JSON.stringify(answer).slice(0, 300)}`,
+      `the answer proves no registration: ${JSON.stringify(answer).slice(0, 300)}`,
     )
   return { reference, registryNumber, registeredAt, csv }
 }

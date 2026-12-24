@@ -1,9 +1,13 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { htmlResponse } from '../../http/fixtures/htmlResponse'
 import { scriptedClient } from '../../http/fixtures/scriptedClient'
+import type { HttpResponse } from '../../http/types/HttpResponse'
 import { registradoresAbonadoPages } from '../fixtures/registradoresAbonadoPages'
+import { registradoresSignupPage } from '../fixtures/registradoresSignupPage'
 import { requestAbonadoAlta } from './requestAbonadoAlta'
 import type { AbonadoQuery } from './types/AbonadoQuery'
+import type { AbonadoResult } from './types/AbonadoResult'
 
 const query: AbonadoQuery = {
   correo: 'oficina@example.com',
@@ -59,5 +63,65 @@ describe('requestAbonadoAlta', () => {
         false,
       ),
     ).rejects.toThrow('already a usuario abonado')
+  })
+})
+
+describe('requestAbonadoAlta confirmed', () => {
+  const posted =
+    'https://sede.registradores.org/site/alta/confirmacion-nuevo-usuario/noidt'
+  const userData = (isAbonated: boolean): HttpResponse =>
+    htmlResponse(
+      posted,
+      JSON.stringify({
+        idNif: '00000000T',
+        nifSociedad: 'B00000000',
+        isAbonated,
+      }),
+    )
+  const signUp = async (
+    ...answers: readonly HttpResponse[]
+  ): Promise<AbonadoResult> =>
+    requestAbonadoAlta(
+      scriptedClient(...registradoresAbonadoPages(), ...answers),
+      { ...query, captcha: 'solved' },
+      true,
+    )
+
+  beforeEach(() => {
+    vi.stubEnv('VENTANILLA_UNICA_ABONADO_PASSWORD', 'Synthetic-Pass-1')
+  })
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
+
+  it('reports the sign-up once the sede lists the company as abonado', async () => {
+    const result = await signUp(
+      htmlResponse(posted, '<p>Alta</p>'),
+      userData(true),
+    )
+    expect(result).toMatchObject({
+      executed: true,
+      receipt: { status: 200, message: 'Alta' },
+    })
+  })
+
+  it('reports the form coming back as a refusal', async () => {
+    await expect(
+      signUp(
+        htmlResponse(
+          posted,
+          `<p>Captcha incorrecto</p>${registradoresSignupPage()}`,
+        ),
+      ),
+    ).rejects.toThrow(/refused the sign-up.*Captcha incorrecto/s)
+  })
+
+  it('claims neither outcome for HTTP 500 or an unproven page', async () => {
+    await expect(
+      signUp({ ...htmlResponse(posted, 'Error'), status: 500 }),
+    ).rejects.toThrow(/may or may not be done.*the sede answered 500/)
+    await expect(
+      signUp(htmlResponse(posted, '<p>Gracias</p>'), userData(false)),
+    ).rejects.toThrow(/may or may not be done.*it said: Gracias/)
   })
 })

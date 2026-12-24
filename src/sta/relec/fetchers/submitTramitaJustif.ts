@@ -21,8 +21,6 @@ export const submitTramitaJustif = async (
     timeoutMs: 300_000,
   })
   if (response.status !== 200)
-    throw new Error(
-      `TramitaJustif answered ${String(response.status)}; check \`caceres registros\` before filing again`,
-    )
+    throw new Error(`TramitaJustif answered ${String(response.status)}`)
   return response
 }

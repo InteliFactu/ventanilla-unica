@@ -1,6 +1,7 @@
 import type { CertificateIdentity } from '../../certificate/types/CertificateIdentity'
 import { encodeLatin1Pairs } from '../../http/encodeLatin1Pairs'
 import type { HttpClient } from '../../http/types/HttpClient'
+import { guardAct } from '../../write/guardAct'
 import { signRelecFormXml } from './fetchers/signRelecFormXml'
 import { submitTramitaJustif } from './fetchers/submitTramitaJustif'
 import { submitTramitaSign } from './fetchers/submitTramitaSign'
@@ -21,6 +22,11 @@ export const submitRelecFiling = async (
   const summary = await submitTramitaSign(client, submission.formUrl, body)
   const page = parseSignPage(summary.text, summary.url)
   await signRelecFormXml(client, submission.origin, page, identity)
-  const result = await submitTramitaJustif(client, page, summary.url)
-  return parseRelecResult(result.text, result.url)
+  return guardAct(
+    'caceres: the filing may or may not be registered; check `caceres registros` before filing again',
+    async () => {
+      const result = await submitTramitaJustif(client, page, summary.url)
+      return parseRelecResult(result.text, result.url)
+    },
+  )
 }

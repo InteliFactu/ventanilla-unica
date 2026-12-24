@@ -21,6 +21,6 @@ describe('mapRegistryAnswer', () => {
   it('treats the null answer of an unregistered save as an error', () => {
     expect(() =>
       mapRegistryAnswer('ref', { id: 'ref', date: null, document: null }),
-    ).toThrow('the registry did not register the request')
+    ).toThrow('the answer proves no registration')
   })
 })

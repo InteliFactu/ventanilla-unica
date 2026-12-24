@@ -37,6 +37,14 @@ describe('postCarpetaAcceptance', () => {
     ).rejects.toThrow('did not confirm the acceptance')
   })
 
+  it('says the outcome is unknown when the answer is lost', async () => {
+    const client = fakeCarpetaClient()
+    await expect(postCarpetaAcceptance(client, detail)).rejects.toThrow(
+      /may or may not be accepted.*carpeta-notificaciones.*unexpected request/,
+    )
+    expect(client.request).toHaveBeenCalledTimes(1)
+  })
+
   it('refuses a screen without the panel button, posting nothing', async () => {
     const client = fakeCarpetaClient()
     await expect(

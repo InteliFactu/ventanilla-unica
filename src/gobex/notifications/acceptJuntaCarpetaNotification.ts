@@ -1,5 +1,7 @@
 import type { HttpClient } from '../../http/types/HttpClient'
+import { prepareOutDir } from '../../write/prepareOutDir'
 import { loginWithClave } from '../session/loginWithClave'
+import { downloadAcceptedNotification } from './downloadAcceptedNotification'
 import { downloadCarpetaNotification } from './downloadCarpetaNotification'
 import { findCarpetaNotification } from './fetchers/findCarpetaNotification'
 import { openCarpetaNotification } from './fetchers/openCarpetaNotification'
@@ -32,20 +34,23 @@ export const acceptJuntaCarpetaNotification = async (
       executed: false,
       accepted: isNotifiedNotification(located.record) && 'already',
     }
-  if (pending)
-    await postCarpetaAcceptance(
-      client,
-      await openCarpetaNotification(client, located),
-    )
-  const accepted = pending || 'already'
-  if (!request.outDir) return { ...answer, executed: pending, accepted }
-  const target = pending
-    ? await findCarpetaNotification(client, request.id)
-    : located
-  const receipt = await downloadCarpetaNotification(
+  const { id, outDir } = request
+  await prepareOutDir(outDir)
+  if (!pending)
+    return {
+      ...answer,
+      executed: false,
+      accepted: 'already',
+      receipt: outDir
+        ? await downloadCarpetaNotification(client, located, outDir)
+        : undefined,
+    }
+  await postCarpetaAcceptance(
     client,
-    target,
-    request.outDir,
+    await openCarpetaNotification(client, located),
   )
-  return { ...answer, executed: pending, accepted, receipt }
+  const saved = outDir
+    ? await downloadAcceptedNotification(client, id, outDir)
+    : {}
+  return { ...answer, executed: true, accepted: true, ...saved }
 }

@@ -71,6 +71,26 @@ describe('acceptJuntaCarpetaNotification', () => {
     expect(acceptPosts(client)).toBe(1)
   })
 
+  it('says the notification is accepted when the download after it fails', async () => {
+    const outDir = await mkdtemp(join(tmpdir(), 'carpeta-'))
+    const client = fakeCarpetaClient(
+      search,
+      carpetaListAnswer('NOT-7', 'Pendiente'),
+      carpetaAnswer(carpetaAcceptPage, 'firmarAcuseRecibo.jsf'),
+      carpetaAnswer('El documento se ha firmado correctamente.'),
+    )
+    const result = await acceptJuntaCarpetaNotification(client, {
+      id: 'NOT-7',
+      confirm: accepting(),
+      outDir,
+    })
+    expect(result).toMatchObject({ executed: true, accepted: true })
+    expect(result.receipt?.saveError).toContain('unexpected request')
+    expect(result.notes.join(' ')).toMatch(
+      /NOT-7 is accepted.*junta carpeta-descargar --id NOT-7/,
+    )
+  })
+
   it('accepts without downloading when no --out is given', async () => {
     const client = fakeCarpetaClient(
       search,

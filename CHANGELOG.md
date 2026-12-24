@@ -252,6 +252,19 @@ All notable changes to this project are documented here. The format follows
 - Certificates and reports of the AEAT, TGSS and SEPE and the padrón certificate
   never replace an earlier file in `--out` (the new one gets `-2`) and are
   readable only by their owner.
+- `dgsfp reclamacion`, `reg presentar`, `junta presentar`, `junta aportar`,
+  `caceres aportar`, `caceres tramite`, `junta alta-terceros` and
+  `junta carpeta-completar` say that the filing may or may not be registered,
+  and which command lists it, when the last answer is lost or proves nothing.
+  When a download or a save fails after the filing, the registry number and the
+  CSV are still returned, with `saveError`.
+- `junta carpeta-comparecer` says that the notification is accepted, and how to
+  get its PDF, when a step after the acceptance fails.
+- `registradores alta-abonado` reports the sign-up as executed only when the
+  sede then lists the company as abonado. An HTTP error or the form coming back
+  used to count as a sign-up.
+- The PDFs and evidence files of these commands no longer replace one of the
+  same name: the new file gets `-2`, `-3`...
 - `aeat comparecer` reports the comparecencia only when the answer prints a date
   of notification or the CSV of the acuse, and `aeat aceptar-apoderamiento` the
   acceptance only when the received list then shows the power as confirmed. A

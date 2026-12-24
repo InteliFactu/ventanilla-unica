@@ -46,7 +46,7 @@ export const requestAbonadoAlta = async (
     executed: true,
     receipt,
     notes: [
-      'Sign-up form posted; the sede answers in the receipt. Nothing was paid: the wallet must be activated and loaded separately.',
+      'Signed up: the sede lists the company as abonado. Nothing was paid: the wallet must be activated and loaded separately.',
       ...terms.failed,
     ],
   }

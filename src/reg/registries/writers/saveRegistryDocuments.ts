@@ -1,7 +1,7 @@
 import { basename } from 'node:path'
 
-import { writeFilingFile } from '../../../aeat/documentFiling/writers/writeFilingFile'
 import type { HttpClient } from '../../../http/types/HttpClient'
+import { writeNewFile } from '../../../write/writeNewFile'
 import { fetchRegistryDocument } from '../fetchers/fetchRegistryDocument'
 import type { RegistryDocument } from '../types/RegistryDocument'
 
@@ -16,7 +16,7 @@ export const saveRegistryDocuments = async (
   for (const document of documents) {
     const bytes = await fetchRegistryDocument(client, token, document.uuid)
     const name = `${document.uuid}-${basename(document.name)}`
-    saved.push(await writeFilingFile(outDir, name, bytes))
+    saved.push(await writeNewFile(outDir, name, bytes))
   }
   return saved
 }

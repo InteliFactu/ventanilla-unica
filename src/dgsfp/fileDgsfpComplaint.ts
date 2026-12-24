@@ -1,7 +1,8 @@
-import { mkdir, writeFile } from 'node:fs/promises'
+import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
 import type { HttpClient } from '../http/types/HttpClient'
+import { prepareOutDir } from '../write/prepareOutDir'
 import type { WriteResult } from '../write/types/WriteResult'
 import { mapComplaintPlan } from './mappers/mapComplaintPlan'
 import { prepareComplaint } from './prepareComplaint'
@@ -25,12 +26,11 @@ export const fileDgsfpComplaint = async (
 ): Promise<WriteResult<DgsfpReceipt>> => {
   const prepared = await prepareComplaint(client, query, context.identity)
   const action = 'dgsfp reclamacion'
+  await prepareOutDir(context.outDir)
   const plan = mapComplaintPlan(prepared.session.holder, query, prepared)
   if (!context.confirmed) {
     if (context.outDir !== undefined) {
       // outDir is the holder's own --out choice, not attacker input.
-      // eslint-disable-next-line security/detect-non-literal-fs-filename
-      await mkdir(context.outDir, { recursive: true })
       // eslint-disable-next-line security/detect-non-literal-fs-filename
       await writeFile(
         join(context.outDir, 'solicitud-borrador.pdf'),

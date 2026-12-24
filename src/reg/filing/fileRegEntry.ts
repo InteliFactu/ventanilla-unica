@@ -1,12 +1,13 @@
 import type { HttpClient } from '../../http/types/HttpClient'
+import { prepareOutDir } from '../../write/prepareOutDir'
 import type { WriteResult } from '../../write/types/WriteResult'
-import { fetchRegistryReport } from '../registries/fetchers/fetchRegistryReport'
-import type { RegistryReport } from '../registries/types/RegistryReport'
 import { mapRegFilingPlan } from './mappers/mapRegFilingPlan'
 import { prepareRegFiling } from './prepareRegFiling'
+import { readFiledEntry } from './readFiledEntry'
 import { submitRegFiling } from './submitRegFiling'
 import type { RegFilingContext } from './types/RegFilingContext'
 import type { RegFilingQuery } from './types/RegFilingQuery'
+import type { RegFilingReceipt } from './types/RegFilingReceipt'
 
 /**
  * File a writ with PDFs in the Registro Electrónico General, addressed to any
@@ -19,7 +20,7 @@ export const fileRegEntry = async (
   client: HttpClient,
   query: RegFilingQuery,
   context: RegFilingContext,
-): Promise<WriteResult<RegistryReport>> => {
+): Promise<WriteResult<RegFilingReceipt>> => {
   const prepared = await prepareRegFiling(client, query)
   const action = 'reg presentar'
   const plan = mapRegFilingPlan(query, prepared)
@@ -30,17 +31,18 @@ export const fileRegEntry = async (
       plan,
       notes: ['Only reads ran; --confirmar si files and signs the entry.'],
     }
+  await prepareOutDir(context.outDir)
   const uuid = await submitRegFiling(client, query, prepared, context.identity)
-  return {
-    action,
-    executed: true,
-    plan,
-    receipt: await fetchRegistryReport(
-      client,
-      prepared.session.token,
-      uuid,
-      context.outDir,
-    ),
-    notes: [],
-  }
+  const receipt = await readFiledEntry(
+    client,
+    prepared.session.token,
+    uuid,
+    context.outDir,
+  )
+  const notes = receipt.saveError
+    ? [
+        `Entry ${uuid} is filed; find it in \`reg registros\` and do not file it again.`,
+      ]
+    : []
+  return { action, executed: true, plan, receipt, notes }
 }

@@ -52,7 +52,12 @@ export const fileStaRegistryEntry = async (
     }
   const filed = await submitRegistryEntry(
     client,
-    { session, slot: selectDocumentSlot(schema), identity: context.identity },
+    {
+      portal,
+      session,
+      slot: selectDocumentSlot(schema),
+      identity: context.identity,
+    },
     buildRegistryContent(person, schema, {
       unitKey: unit.key,
       phone: query.phone,

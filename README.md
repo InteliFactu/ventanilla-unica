@@ -212,6 +212,10 @@ and for the other commands that file at the AEAT: `aportar`, `escrito`,
 the 036. Once the filing is proven, a receipt that cannot be downloaded or saved
 comes back as `saveError` next to its number, and the command does not fail.
 
+The filings at the other portals (`dgsfp reclamacion`, `reg presentar`, the
+`junta` and `caceres` registry commands, `registradores alta-abonado`) follow
+the same rule and name the command that lists what is registered.
+
 `aeat presentar-declaracion` does the same for a 390 on its Envío Fichero page:
 it reads the file with Leer declaración, as `validar-declaracion` does, stops on
 any error, and presses "Presentar declaración", which opens the "Diálogo Firma"

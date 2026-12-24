@@ -1,3 +1,6 @@
+/* eslint-disable security/detect-non-literal-fs-filename -- every path is one this test built under its own temp dir */
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
@@ -9,6 +12,7 @@ import { buildComplaintQuery } from './fixtures/buildComplaintQuery'
 import { fakeDgsfpClient } from './fixtures/fakeDgsfpClient'
 import type { DgsfpRegisterRequest } from './types/DgsfpRegisterRequest'
 
+const registerPath = 'registrarPresentacionTelematica'
 const { dir, query } = buildComplaintQuery()
 const identity = buildTestIdentity('PEREZ GIL ANA - 00000000T')
 
@@ -28,7 +32,7 @@ describe('fileDgsfpComplaint confirmed', () => {
       solicitud: join(dir, 'solicitud-REG-0001.pdf'),
     })
     const register = client.calls.find((call) =>
-      call.url.endsWith('registrarPresentacionTelematica'),
+      call.url.endsWith(registerPath),
     )
     const body = JSON.parse(register?.body ?? '{}') as DgsfpRegisterRequest
     expect(body.numTelematico).toBe('TEL43')
@@ -72,13 +76,69 @@ describe('fileDgsfpComplaint confirmed', () => {
     ).rejects.toThrow('without its SHA-256')
   })
 
-  it('reports a filing answered without a registry number, and keeps no files without --out', async () => {
-    const client = fakeDgsfpClient([
-      (url) => url.endsWith('registrarPresentacionTelematica'),
-      (url) => respondWith(url, 'null'),
-    ])
+  it.each([
+    ['null', 'without a registry number'],
+    ['<html>Error</html>', 'is not valid JSON'],
+  ])(
+    'says the complaint may be registered when the answer is %s',
+    async (body, cause) => {
+      const client = fakeDgsfpClient([
+        (url) => url.endsWith(registerPath),
+        (url) => respondWith(url, body),
+      ])
+      const filing = fileDgsfpComplaint(client, query, {
+        identity,
+        confirmed: true,
+      })
+      await expect(filing).rejects.toThrow(cause)
+      await expect(filing).rejects.toThrow(
+        'may or may not be registered; check `dgsfp acuses`',
+      )
+      expect(
+        client.calls.filter((call) => call.url.endsWith(registerPath)),
+      ).toHaveLength(1)
+    },
+  )
+
+  it('refuses an --out that is a file before registering anything', async () => {
+    const client = fakeDgsfpClient()
+    const outDir = join(mkdtempSync(join(tmpdir(), 'dgsfp-')), 'file')
+    writeFileSync(outDir, '')
     await expect(
-      fileDgsfpComplaint(client, query, { identity, confirmed: true }),
-    ).rejects.toThrow('without a registry number')
+      fileDgsfpComplaint(client, query, { identity, confirmed: true, outDir }),
+    ).rejects.toThrow('EEXIST')
+    expect(client.calls.some((call) => call.url.endsWith(registerPath))).toBe(
+      false,
+    )
+  })
+
+  it('returns the registry number and CSV when a PDF cannot be saved', async () => {
+    const outDir = mkdtempSync(join(tmpdir(), 'dgsfp-'))
+    const client = fakeDgsfpClient([
+      (url) => url.endsWith(registerPath),
+      (url) => {
+        rmSync(outDir, { recursive: true })
+        writeFileSync(outDir, '')
+        return respondWith(
+          url,
+          JSON.stringify({
+            numRegistro: 'REG/0002',
+            fechaRegistro: '05/10/2026 17:00:00',
+            csv: 'CSV2',
+            justificanteRegistroB64: 'JVBERg==',
+          }),
+        )
+      },
+    ])
+    const result = await fileDgsfpComplaint(client, query, {
+      identity,
+      confirmed: true,
+      outDir,
+    })
+    expect(result).toMatchObject({
+      executed: true,
+      receipt: { registryNumber: 'REG/0002', csv: 'CSV2' },
+    })
+    expect(result.receipt?.saveError).toContain('do not repeat it')
   })
 })
