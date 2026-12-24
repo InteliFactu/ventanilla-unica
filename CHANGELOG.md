@@ -234,6 +234,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- `junta notificaciones` and `caceres notificaciones` list a notification the
+  sede repeats only once, and count it once as pending also when the holder has
+  it both as interested party and as representative.
 - `aeat baja` and `aeat actividades` refuse a `--calidad` the 036 does not offer
   before any request, as `aeat domicilio` does.
 - `aeat domicilio` and `carpeta activar-avisos` declare every option they cannot

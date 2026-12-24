@@ -1,0 +1,25 @@
+{
+  "tadu": 2,
+  "id": "t-a29dc781-12bc-4e86-a9bf-452726406501",
+  "title": "junta notificaciones: one pending notification listed three times",
+  "state": "done",
+  "category": "junta",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-16",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "2026-12-16, company representative certificate: `junta notificaciones` returned \"pending\": 3 and three identical rows for EX/00000004/0001/000098603 (expediente 2026/00001R, madeAvailableAt 2026-12-16T13:05:16). DEHU listed one notification, and the grant has one resolution.",
+    "Next: capture the tramites.juntaex.es pending tab HTML for one holder, check whether the sede repeats the row (one per role or tab) or the parser does, then dedupe on reference + expediente and count unique rows.",
+    "2026-12-24: the pending list is read from the page and from every tab answer, so a sede that sends it again in a tab repeats the row; which of the two the sede did is not proven live. Rows equal in every field are now listed once and pending counts unique reference, expediente and recipient."
+  ],
+  "closed": "2026-12-24",
+  "result": "junta notificaciones: one pending notification listed three times",
+  "evidence": [
+    "selectDistinctNotifications drops rows equal in every field; the listStaNotifications test repeats one pending row inside the page and in all four tab answers and gets one row per role and pending 1. Not run against the live sede."
+  ]
+}

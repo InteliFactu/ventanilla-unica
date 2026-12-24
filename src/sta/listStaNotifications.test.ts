@@ -57,4 +57,35 @@ describe('listStaNotifications', () => {
     const calls = vi.mocked(request).mock.calls
     expect(calls.filter(([url]) => url.includes('submitAjax'))).toHaveLength(4)
   })
+
+  it('counts a pending notification once when the sede repeats it', async () => {
+    const own = `var ds_NOTIFICACIONES_PENDIENTE = [${row('P1')}, ${row('P1')}];`
+    const represented = `var ds_NOTIFICACIONES_REP_PENDIENTE = [${row('P1')}];`
+    const request = vi
+      .fn<HttpClient['request']>()
+      .mockImplementation(async (url) => {
+        // Each tab answer sends the pending list again.
+        const text = url.includes('submitAjax')
+          ? `<zones><![CDATA[${own}]]></zones>`
+          : `${session}<script>${own}${represented}</script>`
+        return Promise.resolve({
+          status: 200,
+          url,
+          headers: {},
+          body: Buffer.from(text),
+          text,
+        })
+      })
+    const result = await listStaNotifications(
+      { request, cookie: () => undefined },
+      'junta',
+    )
+    expect(result.pending).toBe(1)
+    expect(
+      result.notifications.map(({ role, reference }) => [role, reference]),
+    ).toEqual([
+      ['interesado', 'P1'],
+      ['representante', 'P1'],
+    ])
+  })
 })

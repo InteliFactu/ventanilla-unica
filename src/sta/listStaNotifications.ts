@@ -2,6 +2,7 @@ import type { HttpClient } from '../http/types/HttpClient'
 import { fetchStaPage } from './fetchers/fetchStaPage'
 import { fetchStaTab } from './fetchers/fetchStaTab'
 import { notificationsFromDatasets } from './mappers/notificationsFromDatasets'
+import { selectDistinctNotifications } from './selectors/selectDistinctNotifications'
 import { openStaSession } from './session/openStaSession'
 import { staOrigins } from './session/staOrigins'
 import type { StaNotificationsListing } from './types/StaNotificationsListing'
@@ -33,9 +34,19 @@ export const listStaNotifications = async (
           }),
         ),
       )
+  const distinct = selectDistinctNotifications(notifications)
   return {
     host: new URL(origin).hostname,
-    pending: notifications.filter((item) => item.tab === 'pendiente').length,
-    notifications,
+    // One held in both roles is listed once per role and is still one to open.
+    pending: new Set(
+      distinct
+        .filter((item) => item.tab === 'pendiente')
+        .map((item, index) =>
+          item.reference === ''
+            ? String(index)
+            : JSON.stringify([item.reference, item.expediente, item.recipient]),
+        ),
+    ).size,
+    notifications: distinct,
   }
 }
