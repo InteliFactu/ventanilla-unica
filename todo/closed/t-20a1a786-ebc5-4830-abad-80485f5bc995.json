@@ -2,13 +2,22 @@
   "tadu": 2,
   "id": "t-20a1a786-ebc5-4830-abad-80485f5bc995",
   "title": "Answer an empty list from dgt sanciones when Mi DGT shows no sanctions",
-  "state": "pending",
+  "state": "done",
   "category": "dgt",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-10",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
   "notes": [
     "2026-12-10: dgt sanciones failed for one holder with 'DGT: https://sede.dgt.gob.es/es/mi_dgt/mis-sanciones/ carried no sanctions table; the page changed or the session is not Mi DGT', while it read another holder fine. Likely a holder with zero sanctions gets no table. Next: capture the page for a holder without sanctions and return [] with a note instead of an error."
+  ],
+  "closed": "2026-12-24",
+  "result": "Answer an empty list from dgt sanciones when Mi DGT shows no sanctions",
+  "evidence": [
+    "Fixed in 83c1900 (2026-12-11), one day after the task: readSanctions answers [] on the sede's notice that no sanction is published and still refuses a page without the table; readSanctions.test.ts covers both and passes."
   ]
 }
