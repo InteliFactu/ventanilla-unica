@@ -1,0 +1,17 @@
+{
+  "tadu": 2,
+  "id": "t-2cbabeda-6284-4862-91af-81dcfea54467",
+  "title": "README rows for aeat pagar-autoliquidacion are split by an unescaped pipe",
+  "state": "pending",
+  "category": "documentation",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "README.md:576 and README.es.md:218 write --modelo 111|303 inside a table cell; GitHub splits the cell even inside backticks. Smallest next step: write 111\\|303."
+  ],
+  "done_when": [
+    "The table row renders with its two cells in both READMEs."
+  ]
+}

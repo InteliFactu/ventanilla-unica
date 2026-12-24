@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-1786e216-bd13-40eb-a3b5-db4e55506b90",
+  "title": "Errors after Aceptar envío on the 036 say the presentation did not complete",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "src/aeat/taxAddress/submitM036.ts:30-37: a timeout on the click, an answer without payload, a JSON.parse error or a failed onPresenvali all surface as bare errors; parsers/parsePresenvaliPayload.ts:7-9 even says 'the presentation did not complete'. The comment at lines 14-18 of submitM036.ts says that click registers the 036 and that each retry files another one.",
+    "Reproduced with a fake session. The warning at line 40 is only reached when both calls succeed. The activity registration and withdrawal flows share this function.",
+    "Smallest next step: wrap from the click onwards, rethrow with the line 40 warning and the cause, and drop 'did not complete'."
+  ],
+  "done_when": [
+    "Any failure from the btnAceptarEnvio click onwards says the 036 may be filed and must be checked in the census before a retry."
+  ]
+}

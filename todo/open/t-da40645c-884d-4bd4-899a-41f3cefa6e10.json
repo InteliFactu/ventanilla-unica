@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-da40645c-884d-4bd4-899a-41f3cefa6e10",
+  "title": "aeat aceptar-apoderamiento reports applied when the power is still unconfirmed, and fails after a real acceptance with ten powers",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "src/aeat/powers/acceptAeatPower.ts:43-46 returns applied: true whatever the re-read shows; postPowerSignature.ts:25 checks only the status. Reproduced with a fake error page: {\"applied\":true,\"stateAfter\":\"Sin confirmar\"}, and stateAfter '' when the row is missing.",
+    "Same line 44: listAeatPowers.ts:35-38 throws with 10 or more rows, so a holder with ten received powers gets '10 or more apoderamientos' after the acceptance was posted. The lookup before the act (fetchReceivedPowerDetail) does not use that guard, so nothing stops it earlier. Reproduced with ten fake rows.",
+    "Smallest next step: compare stateAfter with the confirmed state, and verify through fetchPowerList and the row parser without the full-page guard."
+  ],
+  "done_when": [
+    "applied: true only when the re-read state is the confirmed one; a failed re-read says accepted, state not verified."
+  ]
+}

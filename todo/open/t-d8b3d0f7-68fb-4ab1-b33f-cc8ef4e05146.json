@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-d8b3d0f7-68fb-4ab1-b33f-cc8ef4e05146",
+  "title": "aeat pagos reads an error page as no payments and drops paid rows without a receipt link",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "src/aeat/payments/listAeatPayments.ts:26-27 has no check that the page is the MisPagos history, and parsers/parsePaymentRows.ts:17 skips every row without an nrc link.",
+    "Reproduced with a fake client: a 200 error page gives {\"payments\":[],\"total\":0}; a paid row whose receipt link is missing is absent from the list and from the total.",
+    "Impact: accountPayment/submitAccountPayment.ts:19 and the README send the user to aeat pagos when the outcome of a debit is unknown, so a false empty list invites a second payment. aeat pagar itself is protected by readVerifiedHistory.",
+    "Smallest next step: require selectPaymentHistoryTable(stripInertPaymentMarkup(html)) and the holder name, otherwise throw, and return rows without NRC with a note. The layout of a really empty history has not been captured."
+  ],
+  "done_when": [
+    "An answer without the MisPagos table or a verified empty text makes the command fail, and a row without a Descargar link is listed."
+  ]
+}

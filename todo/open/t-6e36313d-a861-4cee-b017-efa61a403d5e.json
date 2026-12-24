@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-6e36313d-a861-4cee-b017-efa61a403d5e",
+  "title": "CIRBE report request is reported as failed when the follow-up list fails",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "src/cirbe/report/requestRiskReport.ts:39-51: submitReportRequest registers the petición, then requests: await listRiskRequests(client) runs without a catch, so a timeout or a stale flow there throws and the registered result is lost. Found by reading; not run.",
+    "Impact: a filed request looks failed and the user asks for it again. Smallest next step: catch the list failure and return requests: [] with a note to check cirbe estado."
+  ],
+  "done_when": [
+    "A failure of listRiskRequests after the submit still returns registered: true with a note."
+  ]
+}

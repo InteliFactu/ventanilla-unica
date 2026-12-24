@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-3a337363-b9b4-4fb2-9a0d-797c6716246e",
+  "title": "aeat deudas reports an unreadable agreement list as no agreements",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "src/aeat/debts/fetchers/fetchAgreements.ts:13-14 parses the listing without reading its status, and lines 20-31 turn a non-200 detail into an agreement with empty fields. sweepAeatDebts.ts then returns agreements: [] and no agreementsNote.",
+    "Reproduced with a fake client that answers 503 to the listing. readAeatAgreementResolution.ts:20 does check the status of the same listing.",
+    "Impact: a live instalment agreement looks absent, so its next payment can be missed. Smallest next step: throw or set agreementsNote when either status is not 200."
+  ],
+  "done_when": [
+    "A SRAF listing or detail that does not answer 200 sets agreementsNote or fails instead of giving an empty list or empty fields."
+  ]
+}

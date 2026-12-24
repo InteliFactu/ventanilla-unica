@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-15d65629-5aa9-4ba5-b3f6-4ce8c48fd15c",
+  "title": "aeat baja-informativa reports a withdrawal without any confirmation",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "src/aeat/informativeWithdrawal/fetchers/postWithdrawal.ts:14-24 drops the HTTP status, and withdrawInformative.ts:45-52 only looks for idDivAlertas. estadoAfter is returned but never compared.",
+    "Reproduced with a fake client answering HTTP 500 to the signing POST: {\"executed\":true, ... \"estadoAfter\":\"DECLARACION CORRECTA\"}, so the declaration is still in force while the command says it was withdrawn.",
+    "Smallest next step: check the status, then throw 'not confirmed, check the declaration before retrying' when there is no CSV and the state did not change. Take the wording of a withdrawn state from a saved answer."
+  ],
+  "done_when": [
+    "executed: true needs status 200 and a CSV in the answer or a detail page whose state shows the baja."
+  ]
+}

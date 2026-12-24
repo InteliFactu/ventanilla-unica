@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-4f8a149f-5069-45e4-8ee7-5afe8a696ca9",
+  "title": "AEAT filing commands do not warn that the act may be done when the send or a later step fails",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "No wrapper around the act in: selfAssessmentDraft/presentSelfAssessment.ts:64, declarationFile/presentDeclarationFile.ts:35, bulkFiling/presentBulkFile.ts:45-59, documentFiling/fileDocumentsWithCsv.ts:45-50, documentFiling/fileProcedureWriting.ts:49-54, informativeWithdrawal/withdrawInformative.ts:40-57, deferralRequest/requestAeatDeferral.ts:35-42 (all under src/aeat).",
+    "Case 1, the request that files times out: the user reads a bare 'request timed out' and files again. Reproduced with a fake client on the 303.",
+    "Case 2, the AEAT accepts and gives a CSV, then the cotejo PDF is not ready or --out is not a directory: the command throws ('CSV ... did not resolve to a PDF', or EEXIST from mkdir) and returns no receipt; with the bad --out the CSV is lost. Reproduced for bulkFiling/saveBulkJustificante.ts:17-20 and documentFiling/saveFilingReceipt.ts:21-33.",
+    "accountPayment/submitAccountPayment.ts, model111/present111.ts and model200/fetchers/save200Receipt.ts already do this correctly.",
+    "Smallest next step: wrap from the act onwards in each flow, keep the CSV in the returned receipt with a note that saving failed, and create --out before the act."
+  ],
+  "done_when": [
+    "Every failure from the filing request onwards either returns executed: true with what is known (CSV, date) or says that it may be filed and must be checked before a retry."
+  ]
+}

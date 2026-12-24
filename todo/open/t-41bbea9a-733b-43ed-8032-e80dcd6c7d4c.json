@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-41bbea9a-733b-43ed-8032-e80dcd6c7d4c",
+  "title": "HTTP client: a stall while reading the response body crashes the process",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "src/http/performRequest.ts:48-54: once(req, 'response') removes its error listener when the headers arrive, so the later req.destroy(new Error('timeout: ...')) emits an unhandled 'error' event.",
+    "Reproduced on 2026-12-24 with a local HTTPS server that sends headers and part of the body, then stalls, with timeoutMs 300: 'Unhandled error event ... Error: timeout: https://...?token=1', exit 1, and the caller's try/catch never ran. A server that closes the socket mid-body is handled (rejects with 'aborted').",
+    "Impact: a stall while the answer to a filing or a payment is being read kills the command before it can print or save the receipt, or say that the act may be done. A program using createHttpClient from the package dies too, and the full URL with its query string is printed. performRequest.test.ts only covers a timeout before the response.",
+    "Smallest next step: keep an error listener on req for the whole exchange, or destroy res with the error so collectResponse rejects, and add the mid-body stall test."
+  ],
+  "done_when": [
+    "A test that stalls mid-body gets a rejected promise from client.request and the process survives."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-b037f2fb-99d2-4f0d-b058-ad1083c17ab0",
+  "title": "calendario fiscal answers an empty list for an unrecognized period",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "src/tools/calendar/selectors/selectDeadlines.ts:11-17 filters by the raw text and readFiscalCalendar.ts:18-28 only refuses an unlisted modelo. --ejercicio 2026 --modelo 303 --periodo T3 (also Q3 or 09) answers plazos: [], while 3T answers the deadline. Reproduced with a script.",
+    "The comment at readFiscalCalendar.ts:9-10 says an empty list would read as 'nothing to file', which is what happens here. Smallest next step: throw when periodo is given and no entry matches."
+  ],
+  "done_when": [
+    "A --periodo that matches no entry of the asked modelo is refused."
+  ]
+}

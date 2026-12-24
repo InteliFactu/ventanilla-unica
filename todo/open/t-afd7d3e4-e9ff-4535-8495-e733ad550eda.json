@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-afd7d3e4-e9ff-4535-8495-e733ad550eda",
+  "title": "Receipts of a second AEAT filing of the same period overwrite the first or cannot be saved",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Overwrites silently: src/aeat/selfAssessmentDraft/writePresentationAnswers.ts:12-20 (aeat-<modelo>-<ejercicio><periodo>-presentacion.txt, the only local receipt of a 303 or 390) and compliance/emitComplianceCertificate.ts:37-41 (aeat-corriente-<purpose>-<nif>-<date>.pdf, a POSITIVO replaced by a later NEGATIVO). Reproduced for the first.",
+    "Fails after filing: model111/fetchers/save111Receipt.ts:29-31, model200/fetchers/save200Receipt.ts:19-21 and model232/fetchers/save232Receipt.ts:23-25 write a name with only year and period and flag wx, so a complementaria filed with the same --out ends in 'Filing may have succeeded' and its justificante is not saved.",
+    "Smallest next step: put the CSV or the justificante number in these file names, and write the answers file with flag wx and a timestamp."
+  ],
+  "done_when": [
+    "Two filings of one modelo and period with the same --out leave both receipts on disk."
+  ]
+}

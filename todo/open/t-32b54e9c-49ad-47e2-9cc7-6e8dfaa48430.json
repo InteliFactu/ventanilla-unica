@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-32b54e9c-49ad-47e2-9cc7-6e8dfaa48430",
+  "title": "aeat declaraciones and informativas read an error answer as nothing filed",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "src/aeat/filings/fetchers/postZkEvent.ts:15-25 and informatives/fetchers/fetchInformativesPage.ts:14-27 return the text whatever the status, and parsers/parseResultRows.ts and parseInformativeRows.ts turn any other page into []. listAeatFilings.ts:34-56 and listAeatInformatives.ts:26-32 then report count: 0 with the usual notes. Reproduced for informativas with a fake HTTP 500.",
+    "Impact: a filed return looks missing, and several commands tell the user to check aeat declaraciones before filing again.",
+    "Limit: the real answer for an empty result has not been captured in either application. Smallest next step: check the status, then require the grid or table marker, or a captured no-results text."
+  ],
+  "done_when": [
+    "Both commands fail on a non-200 answer or an answer without the result grid or table."
+  ]
+}

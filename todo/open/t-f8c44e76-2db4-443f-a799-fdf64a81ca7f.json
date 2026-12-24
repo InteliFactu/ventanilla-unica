@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-f8c44e76-2db4-443f-a799-fdf64a81ca7f",
+  "title": "aeat solicitar-aplazamiento reports a refused request as executed",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "src/aeat/deferralRequest/requestAeatDeferral.ts:35-44 and fetchers/postDeferralRequest.ts:19-23 check only for HTTP 200. Reproduced with a fake 200 page 'Errores detectados: la solicitud NO ha sido presentada': executed: true.",
+    "The debt then runs into the enforcement period while the user believes a deferral is pending.",
+    "Also fetchers/writeDeferralAnswer.ts:10-15 names the file by debt only and overwrites the answer to an earlier request for the same debt.",
+    "Limit: no captured acceptance or refusal page is in the repository. Smallest next step: look for a registry entry number or CSV in the answer, throw 'outcome unknown, check Mis Expedientes before retrying' without it, and write the answer with flag wx under a unique name."
+  ],
+  "done_when": [
+    "executed: true needs an acceptance marker; any other answer is reported as outcome unknown with the path of the saved answer."
+  ]
+}
