@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-7fb433f0-9004-4d54-91b9-341f04520002",
   "title": "Modelos 303 and 390 are reported as filed whatever the AEAT answers to the send",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "urgent",
@@ -20,5 +20,10 @@
   ],
   "done_when": [
     "An HTTP error, an expired-session page or a ZK alert after btnAceptarEnvio makes the command fail with an outcome-unknown message; executed: true needs receipt evidence."
+  ],
+  "closed": "2026-12-24",
+  "result": "Modelos 303 and 390 are reported as filed whatever the AEAT answers to the send",
+  "evidence": [
+    "ecf0497: sendAndKeepAnswers reports a filing only on a justificante, CSV, receipt PDF or success message; anything else throws 'may or may not be filed'. Tests cover HTTP 500, timeout, empty answer, refusal label and failed echo; pnpm check:ci passed. No refused send has been captured live, so refusals read as unknown."
   ]
 }
