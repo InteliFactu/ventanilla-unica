@@ -202,6 +202,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- `ventanilla-unica <portal> <action> --help` says what to write in each option:
+  its format, the values it takes, its default and where an identifier comes
+  from.
 - Every command declares its required options. The help writes them bare and the
   optional ones in brackets, `ventanilla-unica <portal> --help` lists one portal
   and `ventanilla-unica <portal> <action> --help` explains one command, and a
@@ -231,6 +234,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- `aeat domicilio` and `carpeta activar-avisos` declare every option they cannot
+  run without: `--numero`, `--lugar`, `--firmado` and `--calidad` in the first,
+  `--primer-aviso` and `--segundo-aviso` in the second. The help showed them in
+  brackets.
 - `aeat modelo190` refuses a CSV amount whose dots do not group the thousands,
   such as `1.5,00`, instead of reading it as 15,00.
 - `aeat presentar-autoliquidacion`, `aeat presentar-declaracion` and the forms
