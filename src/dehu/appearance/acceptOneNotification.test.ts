@@ -81,6 +81,28 @@ describe('acceptOneNotification', () => {
     expect(outcome).toMatchObject({ accepted: false, status: 403 })
   })
 
+  it.each([
+    ['a lost answer', new Error('socket hang up'), 'socket hang up'],
+    ['a server error', 500, 'may or may not be done'],
+  ])('reports %s as unknown, not as refused', async (_case, answer, text) => {
+    vi.mocked(downloadOneNotification).mockClear()
+    vi.mocked(postNotificationAcceptance).mockImplementationOnce(async () =>
+      typeof answer === 'number'
+        ? Promise.resolve(answer)
+        : Promise.reject(answer),
+    )
+    const outcome = await acceptOneNotification(
+      session,
+      notification,
+      '/o',
+      sleep,
+    )
+    expect(outcome.accepted).toBe('unknown')
+    expect(outcome.error).toContain(text)
+    expect(outcome.error).toContain('dehu list --state all')
+    expect(downloadOneNotification).not.toHaveBeenCalled()
+  })
+
   it('keeps an acceptance that stands when its download fails', async () => {
     vi.mocked(postNotificationAcceptance).mockResolvedValueOnce(200)
     vi.mocked(downloadOneNotification).mockRejectedValueOnce(

@@ -12,6 +12,7 @@ export const collectResponse = async (
   jar: CookieJar,
   defaultCharset: string | undefined,
 ): Promise<HttpResponse> => {
+  const target = new URL(url)
   const chunks: Buffer[] = []
   let received = 0
   for await (const chunk of res) {
@@ -19,12 +20,12 @@ export const collectResponse = async (
     if (received > maxBodyBytes) {
       res.destroy()
       throw new Error(
-        `response from ${url} exceeds ${String(maxBodyBytes)} bytes`,
+        `response from ${target.origin}${target.pathname} exceeds ${String(maxBodyBytes)} bytes`,
       )
     }
     chunks.push(chunk as Buffer)
   }
-  jar.store(new URL(url).hostname, res.headers['set-cookie'] ?? [])
+  jar.store(target.hostname, res.headers['set-cookie'] ?? [])
   const decoded = decodeBody(
     Buffer.concat(chunks),
     res.headers['content-type'],

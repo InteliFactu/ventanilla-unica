@@ -13,7 +13,7 @@ const portal = (): ReturnType<typeof vi.fn<HttpClient['request']>> =>
       const text = url.includes('SvInteresadosQuery')
         ? pendingRow
         : options?.form?.['accion'] === 'firma'
-          ? '<p>Concepto: LIQ</p>'
+          ? '<p>Concepto: LIQ</p><p>Fecha notificación: 26-09-2026</p>'
           : "<script>_fbNif='00000000T';_fbNombre='ANA';</script>"
       return Promise.resolve({
         status: 200,

@@ -8,7 +8,11 @@ import type { HttpClient } from '../../http/types/HttpClient'
 import type { HttpRequestOptions } from '../../http/types/HttpRequestOptions'
 import { performAppearance } from './performAppearance'
 
-const portal = (csv: string): ReturnType<typeof vi.fn<HttpClient['request']>> =>
+const portal = (
+  csv: string,
+  acto = '%PDF acto',
+  firma?: string,
+): ReturnType<typeof vi.fn<HttpClient['request']>> =>
   vi.fn<HttpClient['request']>(
     async (url: string, options?: HttpRequestOptions) => {
       const answer = async (text: string, body = Buffer.from(text)) =>
@@ -22,10 +26,11 @@ const portal = (csv: string): ReturnType<typeof vi.fn<HttpClient['request']>> =>
       if (url.includes('CotejoDocIdSv'))
         return answer('', Buffer.from('%PDF acuse'))
       if (options?.form?.['accion'] === 'vernotif')
-        return answer('', Buffer.from('%PDF acto'))
+        return answer('', Buffer.from(acto))
       if (options?.form?.['accion'] === 'firma')
         return answer(
-          `<p>Concepto: LIQ A01</p><p>Fecha notificación: 26-09-2026</p>${csv ? `<a href='CotejoDocIdSv?CSV=${csv}'>x</a>` : ''}`,
+          firma ??
+            `<p>Concepto: LIQ A01</p><p>Fecha notificación: 26-09-2026</p>${csv ? `<a href='CotejoDocIdSv?CSV=${csv}'>x</a>` : ''}`,
         )
       return answer("<script>_fbNif='00000000T';_fbNombre='ANA';</script>")
     },
@@ -70,6 +75,39 @@ describe('performAppearance', () => {
     )
     expect(withoutCsv.actoPath).toBeDefined()
     expect(withoutCsv.acusePath).toBeUndefined()
+  })
+
+  it('keeps the date and the CSV when a download fails after the act', async () => {
+    const outDir = await mkdtemp(join(tmpdir(), 'ventanilla-unica-perform-'))
+    const receipt = await performAppearance(
+      {
+        request: portal('ABCDEFGH12345678', '<html>error</html>'),
+        cookie: () => undefined,
+      },
+      '00000000T',
+      '1',
+      outDir,
+    )
+    expect(receipt).toMatchObject({
+      fechaNotificacion: '2026-09-26',
+      csv: 'ABCDEFGH12345678',
+      acusePath: join(outDir, 'aeat-notificacion-1-acuse.pdf'),
+    })
+    expect(receipt.actoPath).toBeUndefined()
+    expect(receipt.saveError).toContain('the act is done')
+  })
+
+  it('does not report the act on a page that confirms nothing', async () => {
+    await expect(
+      performAppearance(
+        {
+          request: portal('', '%PDF', '<p>Se ha producido un error</p>'),
+          cookie: () => undefined,
+        },
+        '00000000T',
+        '1',
+      ),
+    ).rejects.toThrow('may or may not be notified')
   })
 
   it('refuses before the act when the screen is for another NIF', async () => {

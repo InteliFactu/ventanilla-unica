@@ -2,17 +2,16 @@ import type { HttpClient } from '../../http/types/HttpClient'
 import { openAeatSession } from '../session/openAeatSession'
 import { fetchReceivedPowerDetail } from './acceptance/fetchers/fetchReceivedPowerDetail'
 import { postPowerConfirmation } from './acceptance/fetchers/postPowerConfirmation'
-import { postPowerSignature } from './acceptance/fetchers/postPowerSignature'
 import { readPowerDetailForm } from './acceptance/parsers/readPowerDetailForm'
+import { signPowerAcceptance } from './acceptance/signPowerAcceptance'
 import type { AeatPowerAcceptance } from './acceptance/types/AeatPowerAcceptance'
-import { listAeatPowers } from './listAeatPowers'
 
 /**
  * `aeat aceptar-apoderamiento`: the apoderado's acceptance of ONE received
  * power, by reference. Refuses a power that is not in the received list, is
  * not addressed to `--nif`, or no longer offers the confirmation. Without
  * `confirmed` it stops after reading the detail page; confirmed, it posts the
- * acceptance and re-reads the received list to report the state.
+ * acceptance and reports it only when the received list shows it confirmed.
  */
 export const acceptAeatPower = async (
   client: HttpClient,
@@ -40,8 +39,6 @@ export const acceptAeatPower = async (
     throw new Error(
       `AEAT: the confirmation screen for power ${id} is not the expected one`,
     )
-  await postPowerSignature(client, signForm, screenUrl)
-  const { powers } = await listAeatPowers(client, nif, 'received')
-  const row = powers.find((power) => power['Núm. Referencia'] === id)
-  return { ...plan, applied: true, stateAfter: row?.['Estado Actual'] ?? '' }
+  const stateAfter = await signPowerAcceptance(client, id, signForm, screenUrl)
+  return { ...plan, applied: true, stateAfter }
 }

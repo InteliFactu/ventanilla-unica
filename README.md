@@ -681,6 +681,10 @@ ventanilla-unica aeat comparecer --id <n> --out dir --confirmar si
 ventanilla-unica junta carpeta-comparecer --id <n> --out dir --confirmar si
 ```
 
+When the answer to the acceptance is lost, or does not prove it, the command
+says that the notification may or may not be notified (`accepted: "unknown"` in
+`dehu comparecer`). Check the pending list before trying again.
+
 ## The certificate
 
 The portals accept the qualified certificates FNMT issues to people and to legal

@@ -50,6 +50,11 @@ beforeAll(async () => {
         body += chunk.toString()
       })
       req.on('end', () => {
+        if (req.url?.startsWith('/stall')) {
+          res.writeHead(200, { 'Content-Length': '100' })
+          res.write('partial')
+          return
+        }
         seenBody = body
         res.setHeader('Set-Cookie', ['session=42; Path=/'])
         res.setHeader('Content-Type', 'text/plain; charset=utf-8')
@@ -95,5 +100,16 @@ describe('performRequest', () => {
         timeoutMs: 100,
       }),
     ).rejects.toThrow(/timeout|EHOSTUNREACH|ENETUNREACH|ECONNREFUSED/)
+  })
+
+  it('rejects when the body stalls, without the query string', async () => {
+    const stalled = performRequest(
+      `${origin}/stall?token=secret`,
+      identity,
+      new CookieJar(),
+      { timeoutMs: 200 },
+    )
+    await expect(stalled).rejects.toThrow(`timeout: ${origin}/stall`)
+    await expect(stalled).rejects.not.toThrow('secret')
   })
 })

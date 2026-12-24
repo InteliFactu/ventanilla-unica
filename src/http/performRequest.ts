@@ -1,5 +1,5 @@
 import { once } from 'node:events'
-import type { IncomingMessage } from 'node:http'
+import type { ClientRequest, IncomingMessage } from 'node:http'
 import { request as httpsRequest } from 'node:https'
 
 import type { CertificateIdentity } from '../certificate/types/CertificateIdentity'
@@ -45,11 +45,17 @@ export const performRequest = async (
     headers: buildRequestHeaders(target, jar, options, body),
     timeout: options.timeoutMs ?? defaultTimeoutMs,
   })
+  let pending: ClientRequest | IncomingMessage = req
+  // Destroying the response makes its reader reject; destroying only the
+  // request once the headers are in would end in an error nobody awaits.
   req.on('timeout', () => {
-    req.destroy(new Error(`timeout: ${url}`))
+    pending.destroy(new Error(`timeout: ${target.origin}${target.pathname}`))
   })
+  // `once` below stops listening for errors when the headers arrive.
+  req.on('error', () => undefined)
   if (body !== undefined) req.write(body)
   req.end()
   const [res] = (await once(req, 'response')) as [IncomingMessage]
+  pending = res
   return collectResponse(res, url, jar, options.defaultCharset)
 }

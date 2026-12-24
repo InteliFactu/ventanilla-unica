@@ -252,6 +252,16 @@ All notable changes to this project are documented here. The format follows
 - Certificates and reports of the AEAT, TGSS and SEPE and the padrón certificate
   never replace an earlier file in `--out` (the new one gets `-2`) and are
   readable only by their owner.
+- `aeat comparecer` reports the comparecencia only when the answer prints a date
+  of notification or the CSV of the acuse, and `aeat aceptar-apoderamiento` the
+  acceptance only when the received list then shows the power as confirmed. A
+  holder with ten powers no longer gets an error after a real acceptance.
+- `dehu comparecer` reports `accepted: "unknown"`, with what to check, when the
+  acceptance was sent and its answer was lost or was a server error. It used to
+  say `accepted: false`.
+- A sede that stalls in the middle of an answer no longer kills the process: the
+  request rejects like any other timeout, and neither error prints the query
+  string of the URL.
 - `caceres padron` certificates post the hidden fields of the page's own form,
   decoded, instead of every hidden input on the page.
 - `rayuela faltas` and `rayuela conductas` read every term. The portal opens
