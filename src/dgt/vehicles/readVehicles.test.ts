@@ -67,4 +67,13 @@ describe('readVehicles', () => {
     )
     await expect(readVehicles(scriptedClient())).rejects.toThrow('is not')
   })
+
+  it('fails without the vehicle table rather than report none', async () => {
+    vi.mocked(loginWithCertificate).mockResolvedValue(
+      htmlResponse('https://sede.dgt.gob.es/x', '<title>Mis vehículos</title>'),
+    )
+    await expect(readVehicles(scriptedClient())).rejects.toThrow(
+      'no vehicle table',
+    )
+  })
 })

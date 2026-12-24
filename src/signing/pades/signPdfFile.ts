@@ -1,24 +1,19 @@
-import { readFile, writeFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
+import { readFile } from 'node:fs/promises'
 
 import type { CertificateIdentity } from '../../certificate/types/CertificateIdentity'
+import { writeSignedFile } from '../xades/writeSignedFile'
 import { selectCommonName } from './selectors/selectCommonName'
 import { signPdfStamped } from './signPdfStamped'
 import type { SignPdfFileRequest } from './types/SignPdfFileRequest'
 import type { SignPdfFileResult } from './types/SignPdfFileResult'
+import { drawsStamp } from './validators/drawsStamp'
 
-/** Read a PDF, sign it (PAdES-B-B, incremental update) and write the signed copy; never overwrites the input. */
+/** Read a PDF, sign it (PAdES-B-B, incremental update) and write the signed copy; never over an existing file. */
 export const signPdfFile = async (
   identity: CertificateIdentity,
   request: SignPdfFileRequest,
 ): Promise<SignPdfFileResult> => {
-  if (resolve(request.input) === resolve(request.output)) {
-    throw new Error(
-      '--out must differ from --in: the original is never overwritten',
-    )
-  }
-  // The paths are the holder's own, given on the command line: reading and
-  // writing them is the feature, not an injection surface.
+  // The path is the holder's own, given on the command line.
   // eslint-disable-next-line security/detect-non-literal-fs-filename
   const original = await readFile(request.input)
   const signed = await signPdfStamped(identity, original, {
@@ -26,14 +21,13 @@ export const signPdfFile = async (
     timestamp: request.timestamp,
     documentTimestamp: request.documentTimestamp,
   })
-  // eslint-disable-next-line security/detect-non-literal-fs-filename
-  await writeFile(request.output, signed)
+  await writeSignedFile(request.output, signed)
   return {
     input: request.input,
     output: request.output,
     bytes: signed.length,
     signer: selectCommonName(identity),
-    visible: request.options.visible === true,
+    visible: drawsStamp(request.options),
     subFilter: request.options.subFilter ?? 'ETSI.CAdES.detached',
   }
 }

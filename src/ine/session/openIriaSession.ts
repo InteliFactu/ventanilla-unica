@@ -19,7 +19,12 @@ export const openIriaSession = async (
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     const client = createHttpClient(identity)
     const page = await loginToIria(client)
-    if (!page.url.includes('errorCertificado')) return { client, page }
+    if (page.url.includes('errorCertificado')) continue
+    if (page.status !== 200)
+      throw new Error(
+        `IRIA: the login ended at ${page.url} (${String(page.status)})`,
+      )
+    return { client, page }
   }
   throw new Error(
     `IRIA: no user for this certificate's NIF (errorCertificado=3 on ${String(attempts)} logins); register it once at iria.ine.es with a survey's nº de orden`,

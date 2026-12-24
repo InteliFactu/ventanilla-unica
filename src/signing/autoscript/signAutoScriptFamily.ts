@@ -20,7 +20,7 @@ export const signAutoScriptFamily = async (
   const { data, format, params } = signing
   if (family === 'cades') return signAutoScriptCades(identity, signing, digest)
   if (family === 'pades') return signAutoScriptPades(identity, signing, digest)
-  const xml =
+  const signed =
     family === 'facturae'
       ? signAutoScriptFacturae(identity, data, params, digest)
       : signAutoScriptXades(
@@ -31,6 +31,6 @@ export const signAutoScriptFamily = async (
         )
   const authority = timestampAuthorityOf(params)
   return authority === undefined
-    ? xml
-    : timestampXadesSignature(xml, authority, signing.post)
+    ? signed.xml
+    : timestampXadesSignature(signed, authority, signing.post)
 }

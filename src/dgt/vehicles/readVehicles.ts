@@ -20,6 +20,10 @@ export const readVehicles = async (
     throw new Error(
       `DGT: ${page.url} is not "Mis vehículos"; the page changed or the session is not Mi DGT`,
     )
+  if (!page.text.includes('tabla-vehiculos'))
+    throw new Error(
+      'DGT: "Mis vehículos" carried no vehicle table; the holder may have none, but the wording of that page has not been captured',
+    )
   const vehicles = parseVehicleRows(page.text)
   if (!withDetail) return vehicles
   const links = parseVehicleDetailLinks(page.text)

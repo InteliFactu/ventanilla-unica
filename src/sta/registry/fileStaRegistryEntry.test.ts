@@ -11,6 +11,7 @@ import { fakeRegistryClient } from './fixtures/fakeRegistryClient'
 import { postsOf } from './fixtures/postsOf'
 import { registryRoutes } from './fixtures/registryRoutes'
 import { registrySubmitAnswer } from './fixtures/registrySubmitAnswer'
+import { representativePersonFixture } from './fixtures/representativePersonFixture'
 import { respondWith } from './fixtures/respondWith'
 
 const dir = mkdtempSync(join(tmpdir(), 'registry-'))
@@ -66,6 +67,34 @@ describe('fileStaRegistryEntry', () => {
     expect(Buffer.from(signed?.body ?? '', 'base64').toString()).toContain(
       '<ds:Signature',
     )
+  })
+
+  it('files for the entity a representative certificate stands for', async () => {
+    const client = fakeRegistryClient([
+      [
+        (url) => url.includes('/people/me/'),
+        (url) =>
+          respondWith(
+            url,
+            JSON.stringify({ person: representativePersonFixture }),
+          ),
+      ],
+      ...registryRoutes,
+    ])
+    const result = await fileStaRegistryEntry(client, 'junta', query, {
+      identity,
+      confirmed: true,
+    })
+    expect(result.plan[0]).toContain('representing EJEMPLO SL (B12345678)')
+    const saved = postsOf(client).find((call) =>
+      call.url.endsWith('/requests/6269000000814004007984'),
+    )
+    expect(JSON.parse(saved?.body ?? '')).toMatchObject({
+      parties: {
+        subject: { displayName: 'EJEMPLO SL', isAgent: false },
+        representedBy: { isAgent: true },
+      },
+    })
   })
 
   it.each([

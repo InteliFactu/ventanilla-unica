@@ -9,6 +9,8 @@ import { parseXmlDocument } from '../xml/parsers/parseXmlDocument'
 import { hasXmlsec } from './fixtures/hasXmlsec'
 import { xmlsecVerifies } from './fixtures/xmlsecVerifies'
 import { selectElementByLocalName } from './selectors/selectElementByLocalName'
+import { selectPathById } from './selectors/selectPathById'
+import { selectXadesQualifyingPath } from './selectors/selectXadesQualifyingPath'
 import { signXml } from './signXml'
 import { timestampXadesSignature } from './timestampXadesSignature'
 import type { XadesMode } from './types/XadesMode'
@@ -24,10 +26,10 @@ describe('timestampXadesSignature', () => {
   it.skipIf(!hasXmlsec).each(['enveloped', 'enveloping'] as const)(
     'stamps the C14N of the SignatureValue when %s, leaving the signature valid',
     async (mode: XadesMode) => {
-      const { xml } = signXml(identity, document, { mode })
+      const signed = signXml(identity, document, { mode })
       let query: Buffer = Buffer.alloc(0)
       const timestamped = await timestampXadesSignature(
-        xml,
+        signed,
         authority,
         async (url, body) => {
           query = body
@@ -35,7 +37,7 @@ describe('timestampXadesSignature', () => {
         },
       )
       const value = selectElementByLocalName(
-        parseXmlDocument(xml).root,
+        parseXmlDocument(signed.xml).root,
         'SignatureValue',
       )
       const imprint = createHash('sha256')
@@ -52,14 +54,60 @@ describe('timestampXadesSignature', () => {
   )
 
   it('refuses a signature that already has unsigned properties', async () => {
-    const { xml } = signXml(identity, document, { mode: 'enveloped' })
+    const signed = signXml(identity, document, { mode: 'enveloped' })
     const once = await timestampXadesSignature(
-      xml,
+      signed,
       authority,
       answerTestTimestamp,
     )
     await expect(
-      timestampXadesSignature(once, authority, answerTestTimestamp),
+      timestampXadesSignature(
+        { ...signed, xml: once },
+        authority,
+        answerTestTimestamp,
+      ),
     ).rejects.toThrow('already has unsigned properties')
   })
+
+  it.each(['enveloped', 'enveloping'] as const)(
+    'stamps the new signature, not the older one, when %s over a signed document',
+    async (mode: XadesMode) => {
+      const first = signXml(identity, document, { mode: 'enveloped' })
+      const xml = await timestampXadesSignature(
+        first,
+        authority,
+        answerTestTimestamp,
+      )
+      const second = signXml(identity, xml, { mode })
+      const stamped = await timestampXadesSignature(
+        second,
+        authority,
+        answerTestTimestamp,
+      )
+      const stampsOf = (id: string): number =>
+        canonicalizeSubtree(
+          selectXadesQualifyingPath(
+            selectPathById(parseXmlDocument(stamped).root, id),
+          ),
+          { withComments: false, exclusive: false },
+        ).split('<xades:SignatureTimeStamp>').length - 1
+      expect(stampsOf(second.signatureId)).toBe(1)
+      expect(stampsOf(first.signatureId)).toBe(1)
+    },
+  )
+
+  it.skipIf(!hasXmlsec)(
+    'leaves both signatures valid after stamping the second',
+    async () => {
+      const first = signXml(identity, document, { mode: 'enveloped' })
+      const second = signXml(identity, first.xml, { mode: 'enveloped' })
+      const stamped = await timestampXadesSignature(
+        second,
+        authority,
+        answerTestTimestamp,
+      )
+      for (const id of [first.signatureId, second.signatureId])
+        expect(xmlsecVerifies(stamped, undefined, id)).toBe('')
+    },
+  )
 })

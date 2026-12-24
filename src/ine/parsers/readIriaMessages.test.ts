@@ -7,8 +7,11 @@ describe('readIriaMessages', () => {
     const xml =
       '<partial-response><changes><update id="formTotal:pErrors"><![CDATA[<div class="ui-messages"><span class="ui-messages-info-summary">Se ha asignado correctamente la encuesta: Encuesta Anual de Estructura Salarial.</span><span class="ui-messages-error-summary">N&#250;mero de orden incorrecto</span><span class="ui-messages-warn-summary"> </span></div>]]></update></changes></partial-response>'
     expect(readIriaMessages(xml)).toEqual([
-      'Se ha asignado correctamente la encuesta: Encuesta Anual de Estructura Salarial.',
-      'Número de orden incorrecto',
+      {
+        severity: 'info',
+        text: 'Se ha asignado correctamente la encuesta: Encuesta Anual de Estructura Salarial.',
+      },
+      { severity: 'error', text: 'Número de orden incorrecto' },
     ])
   })
 })

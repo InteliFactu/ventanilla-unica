@@ -18,7 +18,7 @@ describe('countersignXadesSignature', () => {
     'countersigns the SignatureValue beside a timestamp, every signature valid',
     async () => {
       const stamped = await timestampXadesSignature(
-        signXml(signer, document, { mode: 'enveloped' }).xml,
+        signXml(signer, document, { mode: 'enveloped' }),
         { url: 'https://tsa.example.test/tsr' },
         answerTestTimestamp,
       )

@@ -1,6 +1,7 @@
 import type { CertificateIdentity } from '../../certificate/types/CertificateIdentity'
 import { signXml } from '../xades/signXml'
 import type { SignXmlOptions } from '../xades/types/SignXmlOptions'
+import type { SignXmlResult } from '../xades/types/SignXmlResult'
 import type { ExtraParams } from './types/ExtraParams'
 
 /**
@@ -12,8 +13,8 @@ export const signAutoScriptXades = (
   data: Buffer,
   params: ExtraParams,
   options: SignXmlOptions,
-): Buffer => {
+): SignXmlResult => {
   if (params.get('mode') === 'explicit')
     throw new Error('XAdES explicit (hash) signatures are not supported')
-  return signXml(identity, data, options).xml
+  return signXml(identity, data, options)
 }

@@ -1,5 +1,4 @@
-import { formatPersonName } from '../formatters/formatPersonName'
-import { formatPersonNif } from '../formatters/formatPersonNif'
+import { formatActingHolder } from '../formatters/formatActingHolder'
 import type { ContributionPlanFacts } from '../types/ContributionPlanFacts'
 import type { StaContributionQuery } from '../types/StaContributionQuery'
 
@@ -9,13 +8,10 @@ export const mapContributionPlan = (
   query: StaContributionQuery,
   facts: ContributionPlanFacts,
 ): readonly string[] => {
-  const holder = formatPersonName(facts.holder)
-  const { represented, expediente } = facts
+  const { expediente } = facts
   return [
     `Contribute documents at ${host} to expediente ${expediente.numExp}${expediente.procedure ? ` (${expediente.procedure})` : ''}`,
-    represented === undefined
-      ? `As ${holder}, in their own name`
-      : `As ${holder}, representing ${formatPersonName(represented)} (${formatPersonNif(represented)})`,
+    `As ${formatActingHolder(facts.holder, facts.represented)}`,
     ...(query.comment === undefined
       ? []
       : [`Additional information: ${query.comment}`]),

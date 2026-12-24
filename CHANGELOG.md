@@ -373,6 +373,22 @@ All notable changes to this project are documented here. The format follows
   ones it has.
 - `dehu comunicaciones` checks `--nif` against the holder of the session, also
   when it downloads.
+- `rayuela responder`: when the answer to the send is lost, the error says the
+  reply may have been sent and to check the sent box.
+- `dgt sanciones` and `dgt vehiculos` refuse a detail page without its fields,
+  and `dgt vehiculos` a "Mis vehículos" page without its table.
+- `firmar pdf --out` refuses an existing file, so it can no longer replace the
+  original through a link, and the result says a stamp drawn by `--texto` or
+  `--posicion` is visible.
+- `firmar xml --tsa` stamps the new signature when the document already carried
+  one, instead of the older one.
+- `firmar xml` and AutoScript refuse a second signature on a Facturae invoice,
+  and `firmar xml` any enveloped signature that would break an existing one.
+- `ine asignar` reports a survey as assigned only with IRIA's confirmation; a
+  refusal fails with its message and any other answer as unknown.
+- `ine encuestas` refuses a page that is neither the survey list nor a survey.
+- `junta presentar` files for the entity when the certificate represents one,
+  and the plan names it.
 
 ### Added
 

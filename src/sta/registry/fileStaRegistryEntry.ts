@@ -18,11 +18,12 @@ import { assertPdfFiles } from './validators/assertPdfFiles'
 
 /**
  * File an entry in an STA sede's general electronic registry in the holder's
- * own name. Without confirmation only reads run (session, draft reference,
- * holder, procedure schema) and the plan names the unit, the notice e-mail and
- * the files. With confirmation the draft is saved, the PDFs uploaded, the
- * registry form signed with the holder's key, the request submitted and, with
- * `--out`, the justificante saved.
+ * own name, or for the entity a representative certificate stands for. Without
+ * confirmation only reads run (session, draft reference, holder, procedure
+ * schema) and the plan names the unit, the notice e-mail and the files. With
+ * confirmation the draft is saved, the PDFs uploaded, the registry form signed
+ * with the holder's key, the request submitted and, with `--out`, the
+ * justificante saved.
  */
 export const fileStaRegistryEntry = async (
   client: HttpClient,

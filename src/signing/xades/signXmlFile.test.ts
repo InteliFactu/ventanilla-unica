@@ -1,5 +1,5 @@
 /* eslint-disable security/detect-non-literal-fs-filename -- every path is a fixture or one this test built under its own temp dir */
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -46,5 +46,35 @@ describe('signXmlFile', () => {
     expect(readFileSync(output, 'utf8')).toContain('URI="factura.xml"')
     expect(result.notes).toHaveLength(1)
     expect(readFileSync(output, 'utf8')).not.toContain('SignaturePolicy')
+  })
+
+  it.each(['facturae', 'ninguna'] as const)(
+    'refuses a second signature (%s) that would break the one of a signed invoice',
+    async (policy) => {
+      const signed = join(dir, `signed-${policy}.xml`)
+      await signXmlFile(
+        { input, output: signed, mode: 'enveloped', policy: 'facturae' },
+        identity,
+      )
+      const output = join(dir, `again-${policy}.xml`)
+      await expect(
+        signXmlFile(
+          { input: signed, output, mode: 'enveloped', policy },
+          identity,
+        ),
+      ).rejects.toThrow(/already (contains|carries) a signature/)
+      expect(existsSync(output)).toBe(false)
+    },
+  )
+
+  it('adds a second signature beside one that leaves others out', async () => {
+    const signed = join(dir, 'cosign-1.xml')
+    const output = join(dir, 'cosign-2.xml')
+    const options = { mode: 'enveloped', policy: 'ninguna' } as const
+    await signXmlFile({ input, output: signed, ...options }, identity)
+    await signXmlFile({ input: signed, output, ...options }, identity)
+    expect(readFileSync(output, 'utf8').match(/<ds:Signature /g)).toHaveLength(
+      2,
+    )
   })
 })

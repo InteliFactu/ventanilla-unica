@@ -1,4 +1,5 @@
 import type { HttpClient } from '../../../../http/types/HttpClient'
+import { guardAct } from '../../../../write/guardAct'
 import { buildRayuelaReplySend } from '../mappers/buildRayuelaReplySend'
 import type { RayuelaReplyForm } from '../types/RayuelaReplyForm'
 import type { RayuelaReplyReceipt } from '../types/RayuelaReplyReceipt'
@@ -24,6 +25,9 @@ export const sendRayuelaReply = async (
     DESTINATARIO: form.recipientId,
     CONFIG_ENVIO: send['CONFIG_ENVIO'],
   })
-  const answer = await fetchRayuelaTemplate(client, 'ENVMEN', 'PROCESA', send)
+  const answer = await guardAct(
+    'Rayuela: the reply may or may not have been sent; look for it in the sent box (`rayuela mensajes --bandeja ENV`) before trying again',
+    async () => fetchRayuelaTemplate(client, 'ENVMEN', 'PROCESA', send),
+  )
   return { status: answer.status }
 }

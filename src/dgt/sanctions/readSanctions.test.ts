@@ -50,4 +50,17 @@ describe('readSanctions', () => {
     const client = scriptedClient(...loginLandingOn('<h1>Mi DGT</h1>'))
     await expect(readSanctions(client)).rejects.toThrow('no sanctions table')
   })
+
+  it.each([
+    [500, dgtSanctionDetailHtml],
+    [200, '<h1>Error</h1>'],
+  ])('refuses a detail that is not one (HTTP %i)', async (status, text) => {
+    const client = scriptedClient(...loginLandingOn(dgtSanctionsHtml), {
+      ...htmlResponse(dgtUrls.sanctionDetail, text),
+      status,
+    })
+    await expect(readSanctions(client)).rejects.toThrow(
+      `the detail of expediente 060000000001 did not come back (${String(status)})`,
+    )
+  })
 })

@@ -2,8 +2,8 @@ import { writeNamedPdf } from '../../dgsfp/writers/writeNamedPdf'
 import type { HttpClient } from '../../http/types/HttpClient'
 import { dgtUrls } from '../session/dgtUrls'
 import { loginWithCertificate } from '../session/loginWithCertificate'
+import { fetchSanctionDetail } from './fetchers/fetchSanctionDetail'
 import { fetchSanctionPdf } from './fetchers/fetchSanctionPdf'
-import { parseSanctionDetail } from './parsers/parseSanctionDetail'
 import { parseSanctionRows } from './parsers/parseSanctionRows'
 import type { DgtSanction } from './types/DgtSanction'
 
@@ -26,10 +26,7 @@ export const readSanctions = async (
     )
   const sanctions: DgtSanction[] = []
   for (const row of parseSanctionRows(page.text)) {
-    const detail = await client.request(
-      `${dgtUrls.sanctionDetail}?numExpediente=${encodeURIComponent(row.expediente)}&a=`,
-      { referer: dgtUrls.sanctionsPage },
-    )
+    const detalle = await fetchSanctionDetail(client, row.expediente)
     const path =
       outDir === undefined
         ? undefined
@@ -39,7 +36,7 @@ export const readSanctions = async (
             `${row.expediente}.pdf`,
             await fetchSanctionPdf(client, row.expediente),
           )
-    sanctions.push({ ...row, detalle: parseSanctionDetail(detail.text), path })
+    sanctions.push({ ...row, detalle, path })
   }
   return sanctions
 }

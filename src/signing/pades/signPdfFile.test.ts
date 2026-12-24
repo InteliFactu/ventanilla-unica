@@ -20,7 +20,7 @@ describe('signPdfFile', () => {
     const result = await signPdfFile(identity, {
       input,
       output,
-      options: { visible: true },
+      options: { text: 'Firmado' },
     })
     expect(result).toMatchObject({
       signer: 'ANA',
@@ -31,9 +31,16 @@ describe('signPdfFile', () => {
     expect((await readFile(output)).length).toBe(result.bytes)
   })
 
-  it('never overwrites the input', async () => {
+  it('never writes over a file, the original included', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'ventanilla-unica-pades-'))
+    const input = join(dir, 'in.pdf')
+    const original = buildClassicPdf()
+    // eslint-disable-next-line security/detect-non-literal-fs-filename -- a temporary test directory
+    await writeFile(input, original)
     await expect(
-      signPdfFile(identity, { input: 'a.pdf', output: './a.pdf', options: {} }),
-    ).rejects.toThrow(/must differ/)
+      signPdfFile(identity, { input, output: input, options: {} }),
+    ).rejects.toThrow(/EEXIST/)
+    // eslint-disable-next-line security/detect-non-literal-fs-filename -- a temporary test directory
+    expect((await readFile(input)).equals(original)).toBe(true)
   })
 })
