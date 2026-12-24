@@ -6,34 +6,37 @@ import type { Agreement } from '../types/Agreement'
 import { agreementListingUrl } from '../urls/agreementListingUrl'
 import { fetchAgreementCalendar } from './fetchAgreementCalendar'
 
-/** Every SRAF deferral/instalment agreement on the certificate's NIF, read-only. */
+/** Every SRAF deferral/instalment agreement on the certificate's NIF, read-only. Fails when the list or a detail cannot be read. */
 export const fetchAgreements = async (
   client: HttpClient,
 ): Promise<readonly Agreement[]> => {
-  const listingResponse = await client.request(agreementListingUrl)
-  const listings = parseAgreementList(listingResponse.text, aeatBaseUrl)
+  const listing = await client.request(agreementListingUrl)
+  if (listing.status !== 200)
+    throw new Error(
+      `AEAT: the agreement list answered HTTP ${String(listing.status)}`,
+    )
+  const listings = parseAgreementList(listing.text, aeatBaseUrl)
+  if (listings.length === 0 && !listing.text.includes('TablaSolicitudes'))
+    throw new Error(
+      'AEAT: the agreement page shows no list of requests; the holder may have none, but the wording of that page has not been captured',
+    )
   const agreements: Agreement[] = []
-  for (const listing of listings) {
-    const detailResponse = await client.request(listing.detailUrl, {
+  for (const { acuerdo, detailUrl } of listings) {
+    const { status, text } = await client.request(detailUrl, {
       followRedirects: false,
     })
-    const detail = parseAgreementDetail(
-      detailResponse.status === 200 ? detailResponse.text : '',
+    if (status !== 200)
+      throw new Error(
+        `AEAT: the detail of agreement ${acuerdo} answered HTTP ${String(status)}`,
+      )
+    const detail = parseAgreementDetail(text)
+    const calendar = await fetchAgreementCalendar(
+      client,
+      text,
+      acuerdo,
+      detail.deudas,
     )
-    const calendar =
-      detailResponse.status === 200
-        ? await fetchAgreementCalendar(
-            client,
-            detailResponse.text,
-            listing.acuerdo,
-            detail.deudas,
-          )
-        : {}
-    agreements.push({
-      acuerdo: listing.acuerdo,
-      ...detail,
-      ...calendar,
-    })
+    agreements.push({ acuerdo, ...detail, ...calendar })
   }
   return agreements
 }

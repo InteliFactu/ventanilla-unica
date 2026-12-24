@@ -13,6 +13,7 @@ const page = (text: string): HttpResponse => ({
   text,
 })
 
+const searchPath = '/index.zul'
 const searchPage = [
   String.raw`['zul.inp.Combobox','cM1',{id:'cbModelos'},[['zul.inp.Comboitem','iM303',{label:'303 - IVA'}]]],`,
   String.raw`['zul.inp.Combobox','cE1',{id:'cbEjercicios'},[['zul.inp.Comboitem','iE2025',{label:'2025'}]]],`,
@@ -30,7 +31,7 @@ describe('listAeatFilings', () => {
     const request = vi.fn<HttpClient['request']>(
       async (url: string, options?: HttpRequestOptions) => {
         if (url.endsWith('/MdcAcceso')) return Promise.resolve(page(''))
-        if (url.endsWith('/index.zul')) return Promise.resolve(page(searchPage))
+        if (url.endsWith(searchPath)) return Promise.resolve(page(searchPage))
         const form = options?.form ?? {}
         zkau.push(`${form['cmd_0'] ?? ''}:${form['uuid_0'] ?? ''}`)
         if (form['uuid_0'] === 'bB1') return Promise.resolve(page(grid))
@@ -70,7 +71,7 @@ describe('listAeatFilings', () => {
   it('keeps an expediente whose Ver button the grid did not carry', async () => {
     const request = vi.fn<HttpClient['request']>(
       async (url: string, options?: HttpRequestOptions) => {
-        if (url.endsWith('/index.zul')) return Promise.resolve(page(searchPage))
+        if (url.endsWith(searchPath)) return Promise.resolve(page(searchPage))
         if (options?.form?.['uuid_0'] === 'bB1')
           return Promise.resolve(
             page("['zul.wgt.Label','l1',{label:'2025303000012345 '}]"),
@@ -86,5 +87,48 @@ describe('listAeatFilings', () => {
     })
 
     expect(report.filings).toEqual([{ expediente: '2025303000012345' }])
+  })
+
+  it.each([
+    ['an HTTP error', 500, 'Error interno', 'answered HTTP 500'],
+    ['a page without the grid', 200, 'Sesión caducada', 'without its result'],
+  ])('fails on %s instead of listing nothing', async (_, status, text, why) => {
+    const request = vi.fn<HttpClient['request']>(
+      async (url: string, options?: HttpRequestOptions) => {
+        if (url.endsWith(searchPath)) return Promise.resolve(page(searchPage))
+        return Promise.resolve(
+          options?.form?.['uuid_0'] === 'bB1'
+            ? { ...page(text), status }
+            : page(''),
+        )
+      },
+    )
+    await expect(
+      listAeatFilings({ request, cookie: () => undefined }, '12345678Z', {
+        modelo: '303',
+        ejercicio: '2025',
+      }),
+    ).rejects.toThrow(why)
+  })
+
+  it('lists nothing for a grid without rows', async () => {
+    const request = vi.fn<HttpClient['request']>(
+      async (url: string, options?: HttpRequestOptions) => {
+        if (url.endsWith(searchPath)) return Promise.resolve(page(searchPage))
+        return Promise.resolve(
+          page(
+            options?.form?.['uuid_0'] === 'bB1'
+              ? "['zul.grid.Grid','g1',{},[]]"
+              : '',
+          ),
+        )
+      },
+    )
+    const report = await listAeatFilings(
+      { request, cookie: () => undefined },
+      '12345678Z',
+      { modelo: '303', ejercicio: '2025' },
+    )
+    expect(report.count).toBe(0)
   })
 })

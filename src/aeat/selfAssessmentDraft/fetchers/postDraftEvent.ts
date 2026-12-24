@@ -1,7 +1,8 @@
+import { asciiJson } from '../../taxAddress/mappers/asciiJson'
 import type { DraftEvent } from '../types/DraftEvent'
 import type { DraftSession } from '../types/DraftSession'
 
-/** Send one ZK event to the simulator, with the next ZK-SID; any status but 200 is a failure. */
+/** Send one ZK event to the simulator, with the next ZK-SID; any status but 200 is a failure. Text travels as ASCII escapes, which survive whatever charset the `zkau` decodes. */
 export const postDraftEvent = async (
   session: DraftSession,
   event: DraftEvent,
@@ -13,7 +14,7 @@ export const postDraftEvent = async (
       dtid: session.desktopId,
       cmd_0: event.cmd,
       ...(event.uuid === undefined ? {} : { uuid_0: event.uuid }),
-      data_0: JSON.stringify(event.data),
+      data_0: asciiJson(event.data),
     },
     headers: { 'ZK-SID': String(session.sid) },
     referer: session.pageUrl,

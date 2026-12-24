@@ -63,4 +63,13 @@ describe('readFiscalCalendar', () => {
       readFiscalCalendar({ ejercicio: 2025, modelo: '111' }),
     ).toThrow('modelo 111 is not verified in the 2025 calendar')
   })
+
+  it.each(['T3', 'Q3', '09'])(
+    'refuses the period %s instead of listing no deadline',
+    (periodo) => {
+      expect(() =>
+        readFiscalCalendar({ ejercicio: 2026, modelo: '303', periodo }),
+      ).toThrow(/has no deadline in the 2026 calendar; periods: .*3T/)
+    },
+  )
 })

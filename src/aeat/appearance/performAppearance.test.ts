@@ -27,7 +27,7 @@ const portal = (
         return answer('', Buffer.from('%PDF acuse'))
       if (options?.form?.['accion'] === 'vernotif')
         return answer('', Buffer.from(acto))
-      if (options?.form?.['accion'] === 'firma')
+      if (String(options?.body).startsWith('accion=firma&'))
         return answer(
           firma ??
             `<p>Concepto: LIQ A01</p><p>Fecha notificación: 26-09-2026</p>${csv ? `<a href='CotejoDocIdSv?CSV=${csv}'>x</a>` : ''}`,
@@ -55,8 +55,11 @@ describe('performAppearance', () => {
       acusePath: join(outDir, 'aeat-notificacion-123456-acuse.pdf'),
     })
     expect(
-      request.mock.calls.map(([, options]) => options?.form?.['accion']),
-    ).toEqual([undefined, 'firma', 'vernotif', undefined])
+      request.mock.calls.map(
+        ([, options]) =>
+          options?.form?.['accion'] ?? options?.body?.toString().split('&')[0],
+      ),
+    ).toEqual([undefined, 'accion=firma', 'vernotif', undefined])
   })
 
   it('skips downloads without outDir and the acuse without a CSV', async () => {

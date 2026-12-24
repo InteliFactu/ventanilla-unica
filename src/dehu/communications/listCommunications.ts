@@ -1,8 +1,8 @@
 import type { HttpClient } from '../../http/types/HttpClient'
 import { communicationsCollection } from '../api/communicationsCollection'
 import { fetchRealizedNotifications } from '../notifications/fetchers/fetchRealizedNotifications'
+import { assertSessionHolder } from '../session/assertSessionHolder'
 import { loginWithCertificate } from '../session/loginWithCertificate'
-import { readJwtUsername } from '../session/readJwtUsername'
 import type { CommunicationListing } from './types/CommunicationListing'
 import type { CommunicationsQuery } from './types/CommunicationsQuery'
 
@@ -16,11 +16,7 @@ export const listCommunications = async (
   query: CommunicationsQuery,
 ): Promise<CommunicationListing> => {
   const authData = await loginWithCertificate(client)
-  if (
-    query.expectedNif !== undefined &&
-    readJwtUsername(authData).toUpperCase() !== query.expectedNif.toUpperCase()
-  )
-    throw new Error('DEHU: the session belongs to a different holder')
+  assertSessionHolder(authData, query.expectedNif)
   const sweep = await fetchRealizedNotifications(
     client,
     authData,

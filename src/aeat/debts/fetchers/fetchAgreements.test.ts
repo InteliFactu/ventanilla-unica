@@ -60,10 +60,29 @@ describe('fetchAgreements', () => {
     expect(request.mock.calls[1]?.[1]).toEqual({ followRedirects: false })
   })
 
-  it('returns an empty list when the listing page carries no agreement', async () => {
+  it('fails when a listed agreement does not open', async () => {
     const request = vi
       .fn<HttpClient['request']>()
-      .mockResolvedValue(page('https://www1.agenciatributaria.gob.es/x', ''))
+      .mockResolvedValueOnce(page('', listingHtml))
+      .mockResolvedValueOnce({ ...page('', 'Error'), status: 302 })
+    await expect(
+      fetchAgreements({ request, cookie: () => undefined }),
+    ).rejects.toThrow('agreement 101400000001R answered HTTP 302')
+  })
+
+  it('fails on a page without the list', async () => {
+    const request = vi
+      .fn<HttpClient['request']>()
+      .mockResolvedValue(page('', '<h1>Identifíquese</h1>'))
+    await expect(
+      fetchAgreements({ request, cookie: () => undefined }),
+    ).rejects.toThrow('shows no list of requests')
+  })
+
+  it('returns an empty list when the listing table carries no agreement', async () => {
+    const request = vi
+      .fn<HttpClient['request']>()
+      .mockResolvedValue(page('', "<table id='TablaSolicitudes'></table>"))
     const client: HttpClient = { request, cookie: () => undefined }
     expect(await fetchAgreements(client)).toEqual([])
     expect(request).toHaveBeenCalledTimes(1)

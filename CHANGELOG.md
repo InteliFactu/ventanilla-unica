@@ -356,6 +356,23 @@ All notable changes to this project are documented here. The format follows
   notification pending at the AEAT as a possible cause of an unexpected page.
 - `justicia expedientes` and `justicia documentos` refuse an error page instead
   of listing nothing, and a page that is not a PDF is no longer saved as one.
+- `caceres datos-contacto` and `oargt datos-contacto` plan what the sede's page
+  offers: when it already holds contact data, the plan says that `--correo` and
+  `--telefono` are not saved. A failed certificate login is an error, no longer
+  "nothing to confirm", and a page without a known button is refused before
+  anything is sent.
+- `aeat comparecer` sends a holder name with accents in the encoding the AEAT
+  page declares, and the ZK forms (232, 200, autoliquidaciones) get them
+  ASCII-escaped.
+- `aeat declaraciones` and `aeat informativas` refuse an answer without the
+  results list instead of reporting that nothing was filed.
+- `aeat deudas` keeps the debts already read when the SRAF agreements cannot be
+  read, and says so in `agreementsNote`; an error page is no longer an empty
+  list of agreements.
+- `calendario fiscal` refuses a `--periodo` the year does not have and lists the
+  ones it has.
+- `dehu comunicaciones` checks `--nif` against the holder of the session, also
+  when it downloads.
 
 ### Added
 

@@ -13,7 +13,9 @@
   that holds a qualified certificate is the point.
 - No real data in the repository. Fixtures are synthetic: invented NIFs, names,
   references and amounts, with the exact structure the portal emits. If you
-  captured a real page to understand it, rewrite it before committing.
+  captured a real page to understand it, rewrite it before committing. A test
+  (`src/tooling/publicIdentifiers.test.ts`) fails on any NIF, NIE, CIF or IBAN
+  in a tracked file that is not plainly invented, such as `00000000T`.
 - English everywhere: code, comments, tests, docs, commit messages.
 
 ## Setup

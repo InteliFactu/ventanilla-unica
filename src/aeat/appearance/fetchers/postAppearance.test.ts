@@ -14,24 +14,19 @@ const answer = (
 })
 
 describe('postAppearance', () => {
-  it('POSTs accion=firma with FirmaBasica', async () => {
+  it('POSTs accion=firma with FirmaBasica and the name in the charset of the page', async () => {
     const request = vi
       .fn<HttpClient['request']>()
       .mockResolvedValue(answer(200))
     const text = await postAppearance(
       { request, cookie: () => undefined },
       '123456',
-      { nif: '00000000T', nombre: 'ANA' },
+      { nif: '00000000T', nombre: 'NÚÑEZ ANA' },
     )
     expect(text).toBe('done')
     expect(request.mock.calls[0]?.[1]).toMatchObject({
       method: 'POST',
-      form: {
-        accion: 'firma',
-        FIRNIF: '00000000T',
-        FIRNOMBRE: 'ANA',
-        FIR: 'FirmaBasica',
-      },
+      body: 'accion=firma&FIRNIF=00000000T&FIRNOMBRE=N%DA%D1EZ+ANA&FIR=FirmaBasica',
     })
   })
 

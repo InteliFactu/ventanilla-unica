@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import type { HttpClient } from '../../http/types/HttpClient'
 import type { HttpResponse } from '../../http/types/HttpResponse'
+import { loginWithCertificate } from '../session/loginWithCertificate'
 import { downloadNotificationDocuments } from './downloadNotificationDocuments'
 import type { Sleep } from './types/Sleep'
 
@@ -115,6 +116,21 @@ describe('downloadNotificationDocuments', () => {
 
     expect(result.downloaded).toEqual([])
     expect(result.notes).toContain('N3: no sent reference, skipped')
+  })
+
+  it('downloads nothing from a session of another holder', async () => {
+    const claims = Buffer.from('{"username":"00000000T"}').toString('base64url')
+    vi.mocked(loginWithCertificate).mockResolvedValueOnce(`x.${claims}.x`)
+    const request = vi.fn<HttpClient['request']>()
+    await expect(
+      downloadNotificationDocuments(
+        { request, cookie: () => undefined },
+        { year: 2026, expectedNif: '12345678Z' },
+        '/nowhere',
+        noSleep(),
+      ),
+    ).rejects.toThrow('different holder')
+    expect(request).not.toHaveBeenCalled()
   })
 
   it('points to the AEAT when DEHU does not serve the act', async () => {

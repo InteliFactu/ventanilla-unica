@@ -40,6 +40,7 @@ describe('dehuComunicaciones', () => {
     await dehuComunicaciones.run(client, {
       year: '2026',
       id: '2616418005337, ',
+      nif: '12345678z',
       out: '/tmp/out',
     })
 
@@ -48,6 +49,7 @@ describe('dehuComunicaciones', () => {
       {
         year: 2026,
         ids: ['2616418005337'],
+        expectedNif: '12345678Z',
         collection: communicationsCollection,
       },
       '/tmp/out',

@@ -1,5 +1,6 @@
 import type { HttpClient } from '../../http/types/HttpClient'
 import { fetchRealizedNotifications } from '../notifications/fetchers/fetchRealizedNotifications'
+import { assertSessionHolder } from '../session/assertSessionHolder'
 import { loginWithCertificate } from '../session/loginWithCertificate'
 import { defaultSleep } from './defaultSleep'
 import { downloadOneNotification } from './downloadOneNotification'
@@ -25,6 +26,7 @@ export const downloadNotificationDocuments = async (
 ): Promise<DocumentsResult> => {
   const pacingMs = 1_500
   const authData = await loginWithCertificate(client)
+  assertSessionHolder(authData, query.expectedNif)
   const realized = await fetchRealizedNotifications(
     client,
     authData,
@@ -50,10 +52,9 @@ export const downloadNotificationDocuments = async (
       continue
     }
     if (index > 0) await sleep(pacingMs)
-    const item = { id: notification.id, reference }
     const result = await downloadOneNotification(
       { client, authData, collection: query.collection },
-      item,
+      { id: notification.id, reference },
       outDir,
       sleep,
     )

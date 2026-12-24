@@ -36,7 +36,7 @@ const detalleHtml = `
 <p>Fecha límite ingreso en voluntaria: 20-06-2025</p>
 `
 
-const sinAgreementsHtml = ''
+const sinAgreementsHtml = "<table id='TablaSolicitudes'></table>"
 
 const buildClient = (
   responses: Readonly<
@@ -80,6 +80,7 @@ describe('sweepAeatDebts', () => {
       },
     })
     expect(report.agreements).toEqual([])
+    expect(report.agreementsNote).toBeUndefined()
     expect(report.totals).toEqual({ pendiente: 639.26, aIngresar: 0 })
     expect(report.hint).toBeUndefined()
   })
@@ -141,6 +142,23 @@ describe('sweepAeatDebts', () => {
     ).rejects.toThrow(
       'AEAT: debt list locked: 12345678Z JANE DOE tiene notificaciones pendientes.',
     )
+  })
+
+  it('keeps the debts and says why when SRAF cannot be read', async () => {
+    const client = buildClient({
+      'https://www1.agenciatributaria.gob.es/wlpl/BUGC-JDIT/MdcAcceso': () =>
+        page(''),
+      'https://www1.agenciatributaria.gob.es/wlpl/SRVO-JDIT/ConsultaDdas': () =>
+        page(consultaHtml),
+      'https://www1.agenciatributaria.gob.es/wlpl/SRVO-JDIT/DetalleDda': () =>
+        page(detalleHtml),
+      'https://www1.agenciatributaria.gob.es/wlpl/inwinvoc/es.aeat.dit.adu.sraf.solicitud.SolAccionW?fAccion=petic&fFigura=obli':
+        () => ({ ...page('Servicio no disponible'), status: 503 }),
+    })
+    const report = await sweepAeatDebts(client, '12345678Z')
+    expect(report.debts).toHaveLength(1)
+    expect(report.agreements).toEqual([])
+    expect(report.agreementsNote).toMatch(/proves nothing: .*HTTP 503/)
   })
 
   it('skips the SRAF agreements when told to, saying why', async () => {

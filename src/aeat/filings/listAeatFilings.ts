@@ -10,6 +10,7 @@ import { selectSearchCriteria } from './selectors/selectSearchCriteria'
 import type { AeatFiling } from './types/AeatFiling'
 import type { AeatFilingsReport } from './types/AeatFilingsReport'
 import type { FilingsQuery } from './types/FilingsQuery'
+import { assertResultGrid } from './validators/assertResultGrid'
 
 /**
  * List the declarations the certificate holder filed for one modelo and
@@ -32,6 +33,7 @@ export const listAeatFilings = async (
     data: zkClickData,
   })
   const rows = parseResultRows(gridResponse)
+  if (rows.expedientes.length === 0) assertResultGrid(gridResponse)
   const filings: AeatFiling[] = []
   for (const [index, expediente] of rows.expedientes.entries()) {
     const verUuid = rows.verButtons[index]

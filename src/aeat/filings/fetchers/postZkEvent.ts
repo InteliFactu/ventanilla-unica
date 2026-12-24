@@ -22,5 +22,9 @@ export const postZkEvent = async (
     },
     referer: `${aeatBaseUrl}/wlpl/SCEJ-MANT/CONSUL/index.zul`,
   })
+  if (response.status !== 200)
+    throw new Error(
+      `AEAT: the filings search answered HTTP ${String(response.status)}`,
+    )
   return response.text
 }

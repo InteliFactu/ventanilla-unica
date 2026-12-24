@@ -59,6 +59,52 @@ describe('confirmStaContactData', () => {
     expect(posts(client)).toEqual([])
   })
 
+  it('refuses a login page that is neither the gate nor a session', async () => {
+    const text = '<h1>Error de autenticación</h1>'
+    const client: HttpClient = {
+      request: vi.fn<HttpClient['request']>().mockResolvedValue({
+        status: 200,
+        url: `${origin}/sta/login`,
+        headers: {},
+        body: Buffer.from(text),
+        text,
+      }),
+      cookie: () => undefined,
+    }
+    await expect(
+      confirmStaContactData(client, 'caceres', query, false),
+    ).rejects.toThrow('did not open a session')
+  })
+
+  it('says it confirms the held data when the gate offers only SÍ', async () => {
+    const yesOnly = gateButtonHtml('PERSCONTACT', 'PERSCONTACT_YES', 'SÍ')
+    const request = vi
+      .fn<HttpClient['request']>()
+      .mockResolvedValueOnce(page(gate, yesOnly))
+      .mockResolvedValue(page(home))
+    const client: HttpClient = { request, cookie: () => undefined }
+    const result = await confirmStaContactData(client, 'caceres', query, true)
+    expect(result.plan).toEqual([
+      'Press "SÍ" at sede.caceres.es, which confirms the data the sede already holds; --correo and --telefono are not saved',
+    ])
+    expect(result.receipt?.steps).toEqual(['PERSCONTACT_YES'])
+  })
+
+  it('refuses a gate without a button it knows, before any write', async () => {
+    const request = vi
+      .fn<HttpClient['request']>()
+      .mockResolvedValue(page(gate, '<p>Datos</p>'))
+    await expect(
+      confirmStaContactData(
+        { request, cookie: () => undefined },
+        'caceres',
+        query,
+        true,
+      ),
+    ).rejects.toThrow('offers no button')
+    expect(request).toHaveBeenCalledTimes(1)
+  })
+
   it('only plans without confirmation', async () => {
     const client = clientLanding(gate)
     const result = await confirmStaContactData(client, 'caceres', query, false)

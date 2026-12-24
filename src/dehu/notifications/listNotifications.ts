@@ -1,6 +1,6 @@
 import type { HttpClient } from '../../http/types/HttpClient'
+import { assertSessionHolder } from '../session/assertSessionHolder'
 import { loginWithCertificate } from '../session/loginWithCertificate'
-import { readJwtUsername } from '../session/readJwtUsername'
 import { fetchPendingNotifications } from './fetchers/fetchPendingNotifications'
 import { fetchRealizedNotifications } from './fetchers/fetchRealizedNotifications'
 import { mergeSweeps } from './mappers/mergeSweeps'
@@ -20,11 +20,7 @@ export const listNotifications = async (
   if (state !== 'pending' && year === undefined)
     throw new Error('--year is required for state=realized or state=all')
   const authData = await loginWithCertificate(client)
-  if (
-    expectedNif !== undefined &&
-    readJwtUsername(authData).toUpperCase() !== expectedNif.toUpperCase()
-  )
-    throw new Error('DEHU: the session belongs to a different holder')
+  assertSessionHolder(authData, expectedNif)
   const sweeps: NotificationSweep[] = []
   if (state !== 'realized')
     sweeps.push(await fetchPendingNotifications(client, authData))

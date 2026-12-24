@@ -1,7 +1,6 @@
 import type { HttpClient } from '../../http/types/HttpClient'
 import { openAeatSession } from '../session/openAeatSession'
 import { parseEntityName } from '../session/parseEntityName'
-import { fetchAgreements } from './fetchers/fetchAgreements'
 import { fetchDebtDetail } from './fetchers/fetchDebtDetail'
 import { fetchDebtList } from './fetchers/fetchDebtList'
 import { buildDebt } from './mappers/buildDebt'
@@ -10,6 +9,7 @@ import { parseDebtDetail } from './parsers/parseDebtDetail'
 import { parseDebtRows } from './parsers/parseDebtRows'
 import { parseNoDebtsHint } from './parsers/parseNoDebtsHint'
 import { parsePendingNotificationsGate } from './parsers/parsePendingNotificationsGate'
+import { readDebtAgreements } from './readDebtAgreements'
 import type { AeatDebtReport } from './types/AeatDebtReport'
 import type { Debt } from './types/Debt'
 
@@ -45,15 +45,18 @@ export const sweepAeatDebts = async (
     const detailHtml = await fetchDebtDetail(client, nif, row.clave)
     debts.push(buildDebt(row, parseDebtDetail(detailHtml)))
   }
-  const agreements = withAgreements ? await fetchAgreements(client) : []
+  const agreements = withAgreements
+    ? await readDebtAgreements(client)
+    : {
+        agreements: [],
+        agreementsNote:
+          'SRAF agreements not read: SRAF lists only the certificate holder’s, not those of this NIF',
+      }
   return {
     nif,
     entity,
     debts,
-    agreements,
-    agreementsNote: withAgreements
-      ? undefined
-      : 'SRAF agreements not read: SRAF lists only the certificate holder’s, not those of this NIF',
+    ...agreements,
     totals: sumDebtTotals(debts),
     hint,
   }

@@ -24,12 +24,10 @@ export const dehuComunicaciones: Command = {
       rawYear === undefined ? new Date().getFullYear() : Number(rawYear)
     if (!Number.isInteger(year))
       throw new Error('--year must be a whole year number, e.g. 2026')
+    const expectedNif = selectDehuListingNif(options['nif'], identity)
     const outDir = options['out']
     if (outDir === undefined)
-      return listCommunications(client, {
-        year,
-        expectedNif: selectDehuListingNif(options['nif'], identity),
-      })
+      return listCommunications(client, { year, expectedNif })
     const rawIds = options['id']
     const ids =
       rawIds === undefined
@@ -40,7 +38,7 @@ export const dehuComunicaciones: Command = {
             .filter((id) => id !== '')
     return downloadNotificationDocuments(
       client,
-      { year, ids, collection: communicationsCollection },
+      { year, ids, expectedNif, collection: communicationsCollection },
       outDir,
     )
   },

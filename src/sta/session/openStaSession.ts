@@ -1,4 +1,5 @@
 import type { HttpClient } from '../../http/types/HttpClient'
+import { assertStaSession } from './assertStaSession'
 
 /**
  * Log the holder in with a plain client certificate, no Cl@ve involved. A
@@ -17,6 +18,5 @@ export const openStaSession = async (
     throw new Error(
       `${host}: the sede asks the holder to confirm contact data first; that is a write this tool does not make`,
     )
-  if (!response.text.includes('CarpetaPrivate/Logout'))
-    throw new Error(`${host}: certificate login did not open a session`)
+  assertStaSession(response, host)
 }
