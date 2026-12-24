@@ -1,9 +1,8 @@
-import { mkdir } from 'node:fs/promises'
 import type { CliOptions } from '../../cli/types/CliOptions'
 import type { HttpClient } from '../../http/types/HttpClient'
 import { isConfirmed } from '../../write/isConfirmed'
+import { sendAndSavePdf } from '../selfAssessmentDraft/fetchers/sendAndSavePdf'
 import { open232Dialog } from './fetchers/open232Dialog'
-import { save232Receipt } from './fetchers/save232Receipt'
 import { parse232File } from './parsers/parse232File'
 
 /** File a modelo 232 export through the AEAT web form. Unconfirmed, it stops at the signature dialog. */
@@ -32,15 +31,12 @@ export const present232 = async (
   }
   if (!confirm || !out)
     return { executed: false, plan, stoppedAt: 'Signature dialog' }
-  // eslint-disable-next-line security/detect-non-literal-fs-filename -- explicit CLI output directory
-  await mkdir(out, { recursive: true, mode: 0o700 })
-  const receipt = await save232Receipt(session, dialog, data, out).catch(
-    (error: unknown) => {
-      throw new Error(
-        'Filing may have succeeded. Check aeat informativas and the saved answers before retrying.',
-        { cause: error },
-      )
-    },
+  const { ejercicio, periodo } = data
+  const receipt = await sendAndSavePdf(
+    session,
+    dialog,
+    { modelo: '232', ejercicio, periodo },
+    { outDir: out, pdfName: `232-${ejercicio}-${periodo}.pdf` },
   )
   return { executed: true, plan, ...receipt }
 }

@@ -50,11 +50,15 @@ describe('present200', () => {
     expect(await saved()).toContain('200-2025-justificante.pdf')
   })
 
-  it('warns that the filing may stand when the receipt is missing', async () => {
+  it('returns the receipt with the error when only its PDF is missing', async () => {
     const { client } = model200FakeClient({ receiptUrl: '' })
-    await expect(
-      present200(client, file, { out, confirmar: 'si' }, nif),
-    ).rejects.toThrow('Filing may have succeeded')
+    const options = { out, confirmar: 'si' }
+    const result = await present200(client, file, options, nif)
+    expect(result).toMatchObject({
+      executed: true,
+      receipt: { labels: ['Justificante 2000000000000'] },
+    })
+    expect(result.receipt?.saveError).toContain('Missing receipt PDF')
     expect(await saved()).toContain('aeat-200-20250A-presentacion.txt')
   })
 

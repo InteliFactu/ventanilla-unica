@@ -3,4 +3,5 @@ export type SelfAssessmentReceipt = {
   readonly labels: readonly string[]
   readonly urls: readonly string[]
   readonly answersPath?: string | undefined
+  readonly saveError?: string | undefined
 }

@@ -231,6 +231,15 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- `aeat presentar-autoliquidacion`, `aeat presentar-declaracion` and the forms
+  of the 111, 200 and 232 reported the declaration as filed whatever the AEAT
+  answered to the send, an HTTP 500 included. Now only a justificante number, a
+  CSV, the receipt PDF or the success message counts as filed; anything else
+  ends in an error that says the declaration may or may not be filed and where
+  to check it. Once filed, a receipt that cannot be downloaded or saved is
+  reported as `saveError` next to the receipt instead of failing the command,
+  `--out` is checked before the send, and a second filing of the same period no
+  longer replaces the first one's answers.
 - `rayuela faltas` and `rayuela conductas` read every term. The portal opens
   both on the term in progress, so on its first day they came back empty;
   `faltas` now also lists justified absences.

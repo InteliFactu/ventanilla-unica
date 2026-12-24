@@ -199,7 +199,14 @@ replaces the one it rectifies; a result to pay is owed from that moment, and a
 domiciled payment is ordered). The command never retries the send, since each
 retry would file again; with `--out` it keeps the form's raw answers to the send
 (`aeat-303-<ejercicio><periodo>-presentacion.txt`), which carry the justificante
-number and the links of the receipt.
+number and the links of the receipt. A second filing of the same period gets its
+own file, with `-2` in the name.
+
+The command reports the declaration as filed only when the AEAT's answer proves
+it: a justificante number, a CSV, the receipt PDF or the success message.
+Anything else (an HTTP error, a timeout, an unreadable answer) ends in an error
+that says the declaration may or may not be filed and where to check it. Check
+before trying again. This holds for every form signed in the "Diálogo Firma".
 
 `aeat presentar-declaracion` does the same for a 390 on its Envío Fichero page:
 it reads the file with Leer declaración, as `validar-declaracion` does, stops on

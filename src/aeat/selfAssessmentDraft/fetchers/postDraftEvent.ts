@@ -1,7 +1,7 @@
 import type { DraftEvent } from '../types/DraftEvent'
 import type { DraftSession } from '../types/DraftSession'
 
-/** Send one ZK event to the simulator, with the next ZK-SID. */
+/** Send one ZK event to the simulator, with the next ZK-SID; any status but 200 is a failure. */
 export const postDraftEvent = async (
   session: DraftSession,
   event: DraftEvent,
@@ -18,5 +18,9 @@ export const postDraftEvent = async (
     headers: { 'ZK-SID': String(session.sid) },
     referer: session.pageUrl,
   })
+  if (response.status !== 200)
+    throw new Error(
+      `AEAT: the form answered HTTP ${String(response.status)} to ${event.cmd}`,
+    )
   return response.text
 }

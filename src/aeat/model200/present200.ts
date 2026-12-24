@@ -3,16 +3,16 @@ import type { HttpClient } from '../../http/types/HttpClient'
 import { isConfirmed } from '../../write/isConfirmed'
 import type { WriteResult } from '../../write/types/WriteResult'
 import { fetchDraftPdf } from '../selfAssessmentDraft/fetchers/fetchDraftPdf'
+import { sendAndSavePdf } from '../selfAssessmentDraft/fetchers/sendAndSavePdf'
 import { noticesHaveNoError } from '../selfAssessmentDraft/mappers/noticesHaveNoError'
 import { presentationPlan } from '../selfAssessmentDraft/mappers/presentationPlan'
 import { parsePresentationCheck } from '../selfAssessmentDraft/parsers/parsePresentationCheck'
+import type { SavedReceipt } from '../selfAssessmentDraft/types/SavedReceipt'
 import { writeDraftPdf } from '../selfAssessmentDraft/writeDraftPdf'
 import { findWidgetUuid } from '../taxAddress/parsers/findWidgetUuid'
 import { import200File } from './fetchers/import200File'
 import { open200Dialog } from './fetchers/open200Dialog'
-import { save200Receipt } from './fetchers/save200Receipt'
 import { parse200File } from './parsers/parse200File'
-import type { Receipt200 } from './types/Receipt200'
 import { verify200Dialog } from './validators/verify200Dialog'
 
 /** File a zero-result modelo 200 of 2025 from its `.200` file. Unconfirmed, it stops at the signature dialog. */
@@ -21,7 +21,7 @@ export const present200 = async (
   file: Buffer,
   options: CliOptions,
   holder: string,
-): Promise<WriteResult<Receipt200>> => {
+): Promise<WriteResult<SavedReceipt>> => {
   const data = parse200File(file)
   if (data.nif !== holder)
     throw new Error('Modelo 200 does not match the certificate holder')
@@ -48,11 +48,14 @@ export const present200 = async (
   const plan = presentationPlan({ ...check, formaDePago: 'Resultado cero' })
   if (!confirm || !out) return { action, executed: false, plan, notes }
   const { session } = form
-  const receipt = await save200Receipt(
+  const receipt = await sendAndSavePdf(
     session,
     dialog.dialogAnswer,
     data.header,
-    out,
+    {
+      outDir: out,
+      pdfName: `200-${data.header.ejercicio}-justificante.pdf`,
+    },
   )
   return { action, executed: true, plan, receipt, notes }
 }
