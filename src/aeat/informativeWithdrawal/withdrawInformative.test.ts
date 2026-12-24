@@ -37,6 +37,8 @@ describe('withdrawInformative', () => {
     try {
       const { client, request } = fakeWithdrawalClient({
         answer: 'Baja registrada',
+        detailAfter:
+          '<li><strong>ESTADO:</strong>&nbsp;<span>DECLARACION DE BAJA</span></li>',
       })
       const result = await withdrawInformative(client, query, {
         confirmed: true,
@@ -53,6 +55,37 @@ describe('withdrawInformative', () => {
       expect(await readFile(result.receipt?.responsePath ?? '', 'utf8')).toBe(
         'Baja registrada',
       )
+    } finally {
+      await rm(out, { recursive: true, force: true })
+    }
+  })
+
+  it.each([
+    [{ answerStatus: 500 }, /answered HTTP 500/],
+    [{ answer: 'Baja registrada' }, /the state reads DECLARACION CORRECTA/],
+    [{ answer: withdrawalPageHtml() }, /the state reads DECLARACION CORRECTA/],
+  ])('reports the baja as unknown without proof: %#', async (fake, cause) => {
+    const { client, request } = fakeWithdrawalClient(fake)
+    const baja = withdrawInformative(client, query, {
+      confirmed: true,
+      outDir: undefined,
+    })
+    await expect(baja).rejects.toThrow(/may or may not be withdrawn; check/)
+    await expect(baja).rejects.toThrow(cause)
+    expect(bodyPosts(request)).toHaveLength(1)
+  })
+
+  it('keeps the CSV when its justificante cannot be downloaded', async () => {
+    const out = await mkdtemp(join(tmpdir(), 'baja-'))
+    try {
+      const { client } = fakeWithdrawalClient()
+      const result = await withdrawInformative(client, query, {
+        confirmed: true,
+        outDir: out,
+      })
+      expect(result.executed).toBe(true)
+      expect(result.receipt?.csv).toBe('BBBB111122223333')
+      expect(result.receipt?.saveError).toMatch(/do not repeat it/)
     } finally {
       await rm(out, { recursive: true, force: true })
     }

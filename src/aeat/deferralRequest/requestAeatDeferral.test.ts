@@ -1,3 +1,8 @@
+/* eslint-disable security/detect-non-literal-fs-filename -- every path is one this test built under its own temp dir */
+import { mkdtemp, readdir, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+
 import { describe, expect, it } from 'vitest'
 
 import { htmlResponse } from '../../http/fixtures/htmlResponse'
@@ -15,11 +20,13 @@ const request = {
   plazos: 8,
   primerPlazo: '20-02-2030',
 }
-const pages = (): ReturnType<typeof scriptedClient> =>
+const accepted =
+  '<p>Solicitud registrada. Número de registro: RGE000000002030</p>'
+const pages = (answer = accepted): ReturnType<typeof scriptedClient> =>
   scriptedClient(
     htmlResponse('x', deferralEntryPage(nif)),
     htmlResponse('x', deferralDataScreen(nif, iban)),
-    htmlResponse('x', '<p>Solicitud registrada</p>'),
+    htmlResponse('x', answer),
   )
 
 describe('requestAeatDeferral', () => {
@@ -34,7 +41,11 @@ describe('requestAeatDeferral', () => {
   it('signs the request with firma básica, exemption and own account', async () => {
     const client = pages()
     const result = await requestAeatDeferral(client, request, true)
-    expect(result.receipt?.text).toBe('Solicitud registrada')
+    expect(result.receipt).toEqual({
+      csv: undefined,
+      registro: 'RGE000000002030',
+      text: 'Solicitud registrada. Número de registro: RGE000000002030',
+    })
     const sent = client.request.mock.calls[2]?.[1]?.form ?? {}
     expect(sent).toMatchObject({
       fAccion: 'cclatanr',
@@ -53,6 +64,29 @@ describe('requestAeatDeferral', () => {
     expect(sent['motivo']).toContain('situacion economico-financiera')
     expect(sent).not.toHaveProperty('P-APORTAGARA')
   })
+
+  it.each([
+    '<p>Errores detectados: la solicitud NO ha sido presentada</p>',
+    deferralDataScreen(nif, iban),
+    '',
+  ])(
+    'reports an answer without proof as unknown and keeps it: %#',
+    async (answer) => {
+      const out = await mkdtemp(join(tmpdir(), 'aplazamiento-'))
+      try {
+        await expect(
+          requestAeatDeferral(pages(answer), request, true, out),
+        ).rejects.toThrow(
+          /may or may not be requested; check "Mis Expedientes".*answer kept in .*aeat-aplazamiento-A0000000000000001\.html/s,
+        )
+        expect(await readdir(out)).toEqual([
+          'aeat-aplazamiento-A0000000000000001.html',
+        ])
+      } finally {
+        await rm(out, { recursive: true, force: true })
+      }
+    },
+  )
 
   it('refuses a form opened for another holder', async () => {
     const client = pages()

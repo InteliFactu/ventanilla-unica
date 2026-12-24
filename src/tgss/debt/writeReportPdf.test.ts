@@ -24,6 +24,9 @@ describe('writeReportPdf', () => {
     // filePath is the path this same test just built under its own temp dir.
     // eslint-disable-next-line security/detect-non-literal-fs-filename
     await expect(readFile(filePath)).resolves.toEqual(pdf)
+    expect(await writeReportPdf(dir, 'tgss-deuda-12345678Z.pdf', pdf)).toBe(
+      join(dir, 'tgss-deuda-12345678Z-2.pdf'),
+    )
   })
 
   it('keeps a name built from a hostile --nif inside the directory', async () => {

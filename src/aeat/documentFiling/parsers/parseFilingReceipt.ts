@@ -15,7 +15,7 @@ export const parseFilingReceipt = (html: string): DocumentFilingReceipt => {
       text,
     )?.[1]
   const registro =
-    /(?:N[uú]mero de (?:registro|entrada|asiento registral)|Registro)\W+([A-Z0-9-]{8,})/i.exec(
+    /(?:N[uú]mero de (?:registro|entrada|asiento registral)|Registro)\W+(?!\d{2}-\d{2}-\d{4}\b)(?=[A-Z][A-Z-]*\d|\d)([A-Z0-9-]{8,})/i.exec(
       text,
     )?.[1]
   const fecha =

@@ -4,4 +4,5 @@ export type WithdrawalReceipt = {
   readonly csv?: string | undefined
   readonly responsePath?: string | undefined
   readonly justificantePath?: string | undefined
+  readonly saveError?: string | undefined
 }

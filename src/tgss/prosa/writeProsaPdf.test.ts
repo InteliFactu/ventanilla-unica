@@ -24,6 +24,9 @@ describe('writeProsaPdf', () => {
     // the path is the temp file this test just wrote
     // eslint-disable-next-line security/detect-non-literal-fs-filename
     expect(await readFile(path)).toEqual(pdf)
+    expect(await writeProsaPdf(dir, 'nss', 'NOMBRE APELLIDO/2', pdf)).toBe(
+      join(dir, 'tgss-nss-NOMBRE_APELLIDO_2-2.pdf'),
+    )
   })
 
   it('creates a missing --out directory first', async () => {

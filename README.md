@@ -206,7 +206,11 @@ The command reports the declaration as filed only when the AEAT's answer proves
 it: a justificante number, a CSV, the receipt PDF or the success message.
 Anything else (an HTTP error, a timeout, an unreadable answer) ends in an error
 that says the declaration may or may not be filed and where to check it. Check
-before trying again. This holds for every form signed in the "Diálogo Firma".
+before trying again. This holds for every form signed in the "Diálogo Firma",
+and for the other commands that file at the AEAT: `aportar`, `escrito`,
+`baja-informativa`, `solicitar-aplazamiento`, the bulk informative returns and
+the 036. Once the filing is proven, a receipt that cannot be downloaded or saved
+comes back as `saveError` next to its number, and the command does not fail.
 
 `aeat presentar-declaracion` does the same for a 390 on its Envío Fichero page:
 it reads the file with Leer declaración, as `validar-declaracion` does, stops on

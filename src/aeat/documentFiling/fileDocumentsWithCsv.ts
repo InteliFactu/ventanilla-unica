@@ -2,10 +2,9 @@ import type { HttpClient } from '../../http/types/HttpClient'
 import type { WriteResult } from '../../write/types/WriteResult'
 import { attachDocument } from './attachDocument'
 import { fetchSignatureScreen } from './fetchSignatureScreen'
-import { postFilingSignature } from './fetchers/postFilingSignature'
 import { mapDocumentFilingPlan } from './mappers/mapDocumentFilingPlan'
 import { prepareDocumentFiling } from './prepareDocumentFiling'
-import { saveFilingReceipt } from './saveFilingReceipt'
+import { signFiling } from './signFiling'
 import type { DocumentFilingContext } from './types/DocumentFilingContext'
 import type { DocumentFilingQuery } from './types/DocumentFilingQuery'
 import type { DocumentFilingReceipt } from './types/DocumentFilingReceipt'
@@ -42,12 +41,11 @@ export const fileDocumentsWithCsv = async (
     throw new Error(
       `AEAT: the signature step lists ${screen.fileNames.join(', ')} instead of ${expected}; nothing is filed`,
     )
-  const answer = await postFilingSignature(client, screen)
   return {
     action,
     executed: true,
     plan,
-    receipt: await saveFilingReceipt(client, answer, context.outDir),
+    receipt: await signFiling(client, screen, context.outDir),
     notes: [`Signed as ${screen.signer.nif} ${screen.signer.nombre}.`],
   }
 }

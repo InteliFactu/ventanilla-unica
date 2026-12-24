@@ -2,4 +2,5 @@
 export type BulkFilingReceipt = {
   readonly csv: string
   readonly justificantePath?: string | undefined
+  readonly saveError?: string | undefined
 }

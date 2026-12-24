@@ -240,6 +240,20 @@ All notable changes to this project are documented here. The format follows
   reported as `saveError` next to the receipt instead of failing the command,
   `--out` is checked before the send, and a second filing of the same period no
   longer replaces the first one's answers.
+- `aeat aportar`, `escrito`, `baja-informativa`, `solicitar-aplazamiento` and
+  the bulk informative returns follow the same rule. A 200 page with an alert,
+  or without a registry number or CSV, was reported as filed; it is now an error
+  that names what to check, and `--out` keeps the page. A justificante that
+  fails to download no longer hides the CSV.
+- Any failure after "Aceptar envío" on a 036 (`aeat domicilio`, `actividades`,
+  `baja`) says the 036 may be filed; it used to say the presentation did not
+  complete. An answer to "Validar declaración" or "Firmar y Enviar" without the
+  "no errors" code stops the command instead of counting as valid.
+- Certificates and reports of the AEAT, TGSS and SEPE and the padrón certificate
+  never replace an earlier file in `--out` (the new one gets `-2`) and are
+  readable only by their owner.
+- `caceres padron` certificates post the hidden fields of the page's own form,
+  decoded, instead of every hidden input on the page.
 - `rayuela faltas` and `rayuela conductas` read every term. The portal opens
   both on the term in progress, so on its first day they came back empty;
   `faltas` now also lists justified absences.

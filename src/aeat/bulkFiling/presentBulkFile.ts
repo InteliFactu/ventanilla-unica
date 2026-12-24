@@ -1,12 +1,15 @@
 import type { HttpClient } from '../../http/types/HttpClient'
+import { keepAfterAct } from '../../write/keepAfterAct'
+import { prepareOutDir } from '../../write/prepareOutDir'
 import type { WriteResult } from '../../write/types/WriteResult'
+import { writeNewFile } from '../../write/writeNewFile'
+import { fetchFilingPdf } from '../filings/fetchers/fetchFilingPdf'
 import { fetchSignatureDialog } from './fetchers/fetchSignatureDialog'
-import { postPresentation } from './fetchers/postPresentation'
 import { mapBulkFilingPlan } from './mappers/mapBulkFilingPlan'
 import { openTgviAs } from './openTgviAs'
 import { readBulkFile } from './readBulkFile'
 import { runTgviValidation } from './runTgviValidation'
-import { saveBulkJustificante } from './saveBulkJustificante'
+import { sendPresentation } from './sendPresentation'
 import type { BulkFilingContext } from './types/BulkFilingContext'
 import type { BulkFilingQuery } from './types/BulkFilingQuery'
 import type { BulkFilingReceipt } from './types/BulkFilingReceipt'
@@ -42,21 +45,24 @@ export const presentBulkFile = async (
     )
   const dialog = await fetchSignatureDialog(client, validation.idEnvio)
   checkSignedHeader(file, dialog)
-  const answer = await postPresentation(client, dialog)
-  if (answer.codigo !== 0 || !answer.csv)
-    throw new Error(
-      `TGVI: presentation refused (${String(answer.codigo)}: ${answer.mensaje})`,
-    )
+  const { outDir } = context
+  await prepareOutDir(outDir)
+  const csv = await sendPresentation(client, dialog)
+  const saved =
+    outDir === undefined
+      ? {}
+      : await keepAfterAct(async () => ({
+          justificantePath: await writeNewFile(
+            outDir,
+            `aeat-${file.modelo}-${csv}.pdf`,
+            await fetchFilingPdf(client, csv),
+          ),
+        }))
   return {
     action,
     executed: true,
     plan,
-    receipt: await saveBulkJustificante(
-      client,
-      file.modelo,
-      answer.csv,
-      context.outDir,
-    ),
+    receipt: { csv, ...saved },
     notes: [`Signed as ${dialog.nif} ${dialog.nombre}.`],
   }
 }

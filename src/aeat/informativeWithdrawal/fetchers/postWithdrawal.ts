@@ -11,14 +11,16 @@ export const postWithdrawal = async (
   client: HttpClient,
   bajaUrl: string,
   fields: readonly FormFieldPair[],
-): Promise<string> =>
-  (
-    await client.request(bajaUrl, {
-      method: 'POST',
-      body: encodeLatin1Form(fields),
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded; charset=ISO-8859-1',
-      },
-      defaultCharset: 'iso-8859-1',
-    })
-  ).text
+): Promise<string> => {
+  const response = await client.request(bajaUrl, {
+    method: 'POST',
+    body: encodeLatin1Form(fields),
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded; charset=ISO-8859-1',
+    },
+    defaultCharset: 'iso-8859-1',
+  })
+  if (response.status !== 200)
+    throw new Error(`AEAT: the baja answered HTTP ${String(response.status)}`)
+  return response.text
+}

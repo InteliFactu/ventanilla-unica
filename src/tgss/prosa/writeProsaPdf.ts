@@ -1,19 +1,14 @@
-import { mkdir, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { writeNewFile } from '../../write/writeNewFile'
 
-/** Write a downloaded report as `tgss-<kind>-<label>.pdf` under `outDir`. */
+/** Write a downloaded report as `tgss-<kind>-<label>.pdf` under `outDir`, never over an earlier one. */
 export const writeProsaPdf = async (
   outDir: string,
   kind: string,
   label: string,
   pdf: Buffer,
-): Promise<string> => {
-  const safeLabel = label.replaceAll(/[^\w-]+/g, '_')
-  const filePath = join(outDir, `tgss-${kind}-${safeLabel}.pdf`)
-  // outDir is the holder's own --out choice, not attacker input.
-  // eslint-disable-next-line security/detect-non-literal-fs-filename
-  await mkdir(outDir, { recursive: true })
-  // eslint-disable-next-line security/detect-non-literal-fs-filename
-  await writeFile(filePath, pdf)
-  return filePath
-}
+): Promise<string> =>
+  writeNewFile(
+    outDir,
+    `tgss-${kind}-${label.replaceAll(/[^\w-]+/g, '_')}.pdf`,
+    pdf,
+  )

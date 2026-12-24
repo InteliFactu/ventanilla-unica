@@ -3,7 +3,8 @@ import { vi } from 'vitest'
 import type { HttpClient } from '../../../http/types/HttpClient'
 import type { FakeWithdrawal } from './FakeWithdrawal'
 import type { FakeWithdrawalOptions } from './FakeWithdrawalOptions'
-import { withdrawalDetailHtml } from './withdrawalDetailHtml'
+import { withdrawalActReply } from './withdrawalActReply'
+import { withdrawalDetailFor } from './withdrawalDetailFor'
 import { withdrawalListHtml } from './withdrawalListHtml'
 import { withdrawalPageHtml } from './withdrawalPageHtml'
 import { withdrawalReply } from './withdrawalReply'
@@ -12,6 +13,7 @@ import { withdrawalReply } from './withdrawalReply'
 export const fakeWithdrawalClient = (
   options: FakeWithdrawalOptions = {},
 ): FakeWithdrawal => {
+  let isPosted = false
   const request = vi.fn<HttpClient['request']>(async (url, init) => {
     if (url.endsWith('/BUGC-JDIT/MdcAcceso'))
       return Promise.resolve(withdrawalReply(''))
@@ -21,16 +23,16 @@ export const fakeWithdrawalClient = (
       )
     if (url.includes('/SCGI-DTRA/DetalleExpedienteOServlet'))
       return Promise.resolve(
-        withdrawalReply(options.detailHtml ?? withdrawalDetailHtml()),
+        withdrawalReply(withdrawalDetailFor(options, isPosted)),
       )
-    if (url.includes('/DDII-INTE/BajaDeclaracionO'))
+    if (url.includes('/DDII-INTE/BajaDeclaracionO')) {
+      isPosted ||= init?.body !== undefined
       return Promise.resolve(
-        withdrawalReply(
-          init?.body === undefined
-            ? (options.pageHtml ?? withdrawalPageHtml())
-            : (options.answer ?? 'Baja registrada CSV=BBBB111122223333'),
-        ),
+        init?.body === undefined
+          ? withdrawalReply(options.pageHtml ?? withdrawalPageHtml())
+          : withdrawalActReply(options),
       )
+    }
     throw new Error(`unexpected request: ${url}`)
   })
   return { client: { request, cookie: () => undefined }, request }

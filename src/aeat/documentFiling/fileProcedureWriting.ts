@@ -3,10 +3,9 @@ import type { WriteResult } from '../../write/types/WriteResult'
 import { attachDocument } from './attachDocument'
 import { fetchSignatureScreen } from './fetchSignatureScreen'
 import { fetchProcedureForm } from './fetchers/fetchProcedureForm'
-import { postFilingSignature } from './fetchers/postFilingSignature'
 import { mapProcedureFilingPlan } from './mappers/mapProcedureFilingPlan'
 import { parseFilingForm } from './parsers/parseFilingForm'
-import { saveFilingReceipt } from './saveFilingReceipt'
+import { signFiling } from './signFiling'
 import type { DocumentFilingContext } from './types/DocumentFilingContext'
 import type { DocumentFilingReceipt } from './types/DocumentFilingReceipt'
 import type { ProcedureFilingQuery } from './types/ProcedureFilingQuery'
@@ -46,12 +45,11 @@ export const fileProcedureWriting = async (
       `AEAT: the signature step lists ${screen.fileNames.join(', ')} instead of ${expected}; nothing is filed`,
     )
   if (query.nif !== undefined) assertSignatureInteresado(screen, query.nif)
-  const answer = await postFilingSignature(client, screen)
   return {
     action,
     executed: true,
     plan,
-    receipt: await saveFilingReceipt(client, answer, context.outDir),
+    receipt: await signFiling(client, screen, context.outDir),
     notes: [`Signed as ${screen.signer.nif} ${screen.signer.nombre}.`],
   }
 }

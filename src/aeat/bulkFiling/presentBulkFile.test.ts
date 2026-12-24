@@ -114,6 +114,14 @@ describe('presentBulkFile', () => {
       },
       /presentation refused \(7: no\)/,
     ],
+    [
+      { ...switched, shownHeader: header, presented: {} },
+      /may or may not be filed; check `aeat informativas`/,
+    ],
+    [
+      { ...switched, shownHeader: header, presented: { codigo: '0' } },
+      /may or may not be filed; check `aeat informativas`/,
+    ],
   ])('fails safe: %o', async (fake, message) => {
     const { fichero } = await fileOnDisk()
     await expect(

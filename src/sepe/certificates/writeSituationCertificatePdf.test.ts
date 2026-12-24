@@ -24,5 +24,8 @@ describe('writeSituationCertificatePdf', () => {
     // the path is the temp file this test just wrote
     // eslint-disable-next-line security/detect-non-literal-fs-filename
     expect(await readFile(path)).toEqual(pdf)
+    expect(await writeSituationCertificatePdf(dir, pdf)).toBe(
+      join(dir, 'sepe-certificado-situacion-2.pdf'),
+    )
   })
 })

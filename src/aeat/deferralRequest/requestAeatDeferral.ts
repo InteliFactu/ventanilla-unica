@@ -1,9 +1,13 @@
 import { htmlToText } from '../../html/htmlToText'
 import type { HttpClient } from '../../http/types/HttpClient'
+import { guardAct } from '../../write/guardAct'
+import { keepAfterAct } from '../../write/keepAfterAct'
+import { prepareOutDir } from '../../write/prepareOutDir'
 import type { WriteResult } from '../../write/types/WriteResult'
+import { writeNewFile } from '../../write/writeNewFile'
+import { confirmFiling } from '../documentFiling/validators/confirmFiling'
 import { fetchDeferralForm } from './fetchers/fetchDeferralForm'
 import { postDeferralRequest } from './fetchers/postDeferralRequest'
-import { writeDeferralAnswer } from './fetchers/writeDeferralAnswer'
 import { aeatDeferralPlan } from './mappers/aeatDeferralPlan'
 import { deferralRequestFields } from './mappers/deferralRequestFields'
 import { parseDeferralForm } from './parsers/parseDeferralForm'
@@ -32,14 +36,24 @@ export const requestAeatDeferral = async (
     throw new Error('AEAT: the form offers no own account for direct debit')
   const plan = aeatDeferralPlan(form, request)
   if (!confirmed) return { action, executed: false, plan, notes: [] }
-  const answer = await postDeferralRequest(
-    client,
-    deferralRequestFields(form, request),
+  await prepareOutDir(outDir)
+  const advice =
+    'AEAT: the deferral may or may not be requested; check "Mis Expedientes" at the sede before requesting it again'
+  const answer = await guardAct(advice, async () =>
+    postDeferralRequest(client, deferralRequestFields(form, request)),
   )
-  const answerPath =
+  const kept =
     outDir === undefined
-      ? undefined
-      : await writeDeferralAnswer(outDir, request.deuda, answer)
-  const receipt = { text: htmlToText(answer).slice(0, 4000), answerPath }
+      ? {}
+      : await keepAfterAct(async () => ({
+          answerPath: await writeNewFile(
+            outDir,
+            `aeat-aplazamiento-${request.deuda}.html`,
+            answer,
+          ),
+        }))
+  const { csv, registro } = confirmFiling(answer, advice, kept.answerPath)
+  const text = htmlToText(answer).slice(0, 4000)
+  const receipt = { csv, registro, text, ...kept }
   return { action, executed: true, plan, receipt, notes: [] }
 }

@@ -12,6 +12,8 @@ const events = (portal: ReturnType<typeof m036Portal>): readonly string[] =>
         `${options?.form?.['cmd_0'] ?? ''}:${options?.form?.['uuid_0'] ?? ''}`,
     )
 
+const signClick = 'onClick:bFirm'
+
 describe('changeTaxAddress', () => {
   it('sends nothing in plan mode', async () => {
     const portal = m036Portal()
@@ -69,7 +71,7 @@ describe('changeTaxAddress', () => {
       'onChange:rc',
       'onCheck:tr',
       'onClick:bVal',
-      'onClick:bFirm',
+      signClick,
       'onCheck:chA',
       'onClick:bAE',
       'onPresenvali:',
@@ -129,7 +131,7 @@ describe('changeTaxAddress', () => {
         { ...taxAddressRequest, confirm: true },
       ),
     ).rejects.toThrow('did not validate (12345 Mal)')
-    expect(events(invalid)).not.toContain('onClick:bFirm')
+    expect(events(invalid)).not.toContain(signClick)
     const refused = m036Portal({ bFirm: "value:'99999',value:'No'" })
     await expect(
       changeTaxAddress(
@@ -149,9 +151,46 @@ describe('changeTaxAddress', () => {
         { ...taxAddressRequest, confirm: true },
       ),
     ).rejects.toThrow(
-      'did not confirm (Se ha producido un error inesperado. / Aceptar)',
+      /may or may not be filed.*did not confirm \(Se ha producido un error inesperado\. \/ Aceptar\)/,
     )
   })
+
+  it.each([
+    ['', /no onPresenvali payload/],
+    ["['onPresenvali',[{kls}]]", /JSON/],
+  ])(
+    'says the 036 may be filed when "Aceptar envío" answers %j',
+    async (bAE, cause) => {
+      const portal = m036Portal({ bAE })
+      const filing = changeTaxAddress(
+        { request: portal, cookie: () => undefined },
+        { ...taxAddressRequest, confirm: true },
+      )
+      await expect(filing).rejects.toThrow(/may or may not be filed; check/)
+      await expect(filing).rejects.toThrow(cause)
+      expect(
+        events(portal).filter((event) => event === 'onClick:bAE'),
+      ).toHaveLength(1)
+    },
+  )
+
+  it.each([
+    [{ bVal: '' }, signClick],
+    [{ bVal: '<html>Otra página</html>' }, signClick],
+    [{ bFirm: '' }, 'onClick:bAE'],
+  ])(
+    'sends nothing further after an unrecognised answer %o',
+    async (answers, next) => {
+      const portal = m036Portal(answers)
+      await expect(
+        changeTaxAddress(
+          { request: portal, cookie: () => undefined },
+          { ...taxAddressRequest, confirm: true },
+        ),
+      ).rejects.toThrow(/nothing was filed/)
+      expect(events(portal)).not.toContain(next)
+    },
+  )
 
   it('refuses an ambiguous street and a form for another NIF', async () => {
     const ambiguous = m036Portal({ nvf: "Listitem','l1' Listitem','l2'" })

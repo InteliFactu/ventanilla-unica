@@ -5,4 +5,5 @@ export type DocumentFilingReceipt = {
   readonly fecha?: string | undefined
   readonly receiptPagePath?: string | undefined
   readonly justificantePath?: string | undefined
+  readonly saveError?: string | undefined
 }

@@ -1,5 +1,5 @@
 /* eslint-disable security/detect-non-literal-fs-filename -- paths belong to this test's temporary directory */
-import { mkdtempSync, readFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -12,7 +12,7 @@ const entry = (label: string, value: string): string =>
   `<dt class="entry-label ">${label}</dt><dd class="entry-value ">${value}</dd>`
 
 const page = `<a href="/sta/CarpetaPrivate/Logout?EXIT=true">Salir</a>
-<input type="hidden" id="APP_CODE" name="APP_CODE" value="STA"/>
+<form id="webAppPageForm"><input type="hidden" id="APP_CODE" name="APP_CODE" value="STA"/></form>
 <h4 class="title4 ">Identificación del ciudadano</h4>${entry('Nombre', 'ANA PRUEBA')}${entry('Documento', 'DNI: 00000000-T')}
 <a onclick="callWidgetEventExecuteOn('DATOS_HABITANTE', 'BOTON', 'IMPRIMIR', 'EPOB_VC_0010', '/sta/docs/GetDocumentServlet','');"><span class="a-text">Certificado individual</span></a>`
 
@@ -82,5 +82,14 @@ describe('issueStaPadronCertificate', () => {
     )
     expect(servletCalls(request)).toHaveLength(1)
     expect(readFileSync(result.pdfPath ?? '').toString()).toContain('%PDF-')
+    const permissionBits = 0o777
+    expect(statSync(result.pdfPath ?? '').mode & permissionBits).toBe(0o600)
+    const second = await issueStaPadronCertificate(
+      clientOf(requestOf()),
+      'individual',
+      true,
+      outDir,
+    )
+    expect(second.pdfPath).toBe(join(outDir, 'caceres-padron-individual-2.pdf'))
   })
 })
