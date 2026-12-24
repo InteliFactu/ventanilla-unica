@@ -51,6 +51,14 @@ describe('activitiesProblems', () => {
     ])
   })
 
+  it('refuses a capacity the form does not offer', () => {
+    expect(
+      activitiesProblems({ ...request, calidad: 'Administrador' }),
+    ).toEqual([
+      '--calidad must be one of Representante, Apoderado, Interesado, Sucesor.',
+    ])
+  })
+
   it('needs at least one activity', () => {
     expect(activitiesProblems({ ...request, actividades: [] })).toEqual([
       '--actividades is required.',

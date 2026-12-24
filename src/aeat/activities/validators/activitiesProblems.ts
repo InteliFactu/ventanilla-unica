@@ -1,5 +1,6 @@
 import { isSpanishDate } from '../../../dates/isSpanishDate'
 import { isExactNif } from '../../../tools/nif/validators/isExactNif'
+import { m036Calidades } from '../../taxAddress/m036Calidades'
 import type { ActivitiesRequest } from '../types/ActivitiesRequest'
 import { activityProblems } from './activityProblems'
 
@@ -21,7 +22,10 @@ export const activitiesProblems = (
     [request.municipio.trim() !== '', '--municipio is required.'],
     [request.lugar.trim() !== '', '--lugar is required.'],
     [request.firmado.trim() !== '', '--firmado is required.'],
-    [request.calidad.trim() !== '', '--calidad is required.'],
+    [
+      m036Calidades.includes(request.calidad),
+      `--calidad must be one of ${m036Calidades.join(', ')}.`,
+    ],
   ]
   return [
     ...checks.filter(([ok]) => !ok).map(([, message]) => message),

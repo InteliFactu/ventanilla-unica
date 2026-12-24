@@ -35,6 +35,14 @@ describe('deregistrationProblems', () => {
     expect(problems).toHaveLength(9)
   })
 
+  it('refuses a capacity the form does not offer', () => {
+    expect(
+      deregistrationProblems({ ...request, calidad: 'Administrador' }),
+    ).toEqual([
+      '--calidad must be one of Representante, Apoderado, Interesado, Sucesor.',
+    ])
+  })
+
   it('refuses an impossible date and wrong control characters', () => {
     expect(
       deregistrationProblems({

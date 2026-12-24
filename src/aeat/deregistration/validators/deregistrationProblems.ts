@@ -1,5 +1,6 @@
 import { isSpanishDate } from '../../../dates/isSpanishDate'
 import { isExactNif } from '../../../tools/nif/validators/isExactNif'
+import { m036Calidades } from '../../taxAddress/m036Calidades'
 import { isLegalEntityNif } from '../../taxAddress/validators/isLegalEntityNif'
 import type { DeregistrationRequest } from '../types/DeregistrationRequest'
 import { successorProblems } from './successorProblems'
@@ -32,7 +33,10 @@ export const deregistrationProblems = (
     ],
     [request.lugar.trim() !== '', '--lugar is required.'],
     [request.firmado.trim() !== '', '--firmado is required.'],
-    [request.calidad.trim() !== '', '--calidad is required.'],
+    [
+      m036Calidades.includes(request.calidad),
+      `--calidad must be one of ${m036Calidades.join(', ')}.`,
+    ],
   ]
   return [
     ...checks.filter(([ok]) => !ok).map(([, message]) => message),

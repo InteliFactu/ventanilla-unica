@@ -234,6 +234,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- `aeat baja` and `aeat actividades` refuse a `--calidad` the 036 does not offer
+  before any request, as `aeat domicilio` does.
 - `aeat domicilio` and `carpeta activar-avisos` declare every option they cannot
   run without: `--numero`, `--lugar`, `--firmado` and `--calidad` in the first,
   `--primer-aviso` and `--segundo-aviso` in the second. The help showed them in
