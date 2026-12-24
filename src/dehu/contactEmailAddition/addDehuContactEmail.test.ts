@@ -107,6 +107,22 @@ describe('addDehuContactEmail', () => {
     })
   })
 
+  it('says the change was sent when the read after it fails', async () => {
+    vi.mocked(loginWithCertificate).mockResolvedValue(jwt)
+    const client = scriptedClient(
+      record(owner),
+      htmlResponse(
+        'https://dehu.redsara.es/api/v1/get_legal_text/2/es',
+        '{"id":9}',
+      ),
+      htmlResponse(contactUrl, JSON.stringify('<form action="/sp"></form>')),
+    )
+    client.request.mockRejectedValue(new Error('timeout'))
+    await expect(addDehuContactEmail(client, added, true)).rejects.toThrow(
+      /was sent and may or may not be applied; check dehu contacto/,
+    )
+  })
+
   it('shows a status 2 email as confirmed, as verificar-email treats it', async () => {
     vi.mocked(loginWithCertificate).mockResolvedValue(jwt)
     const client = scriptedClient(

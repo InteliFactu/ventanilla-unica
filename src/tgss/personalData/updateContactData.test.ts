@@ -80,4 +80,19 @@ describe('updateContactData', () => {
       /still shows/,
     )
   })
+
+  it('says the change was sent when the answer is lost or is another page', async () => {
+    const sent = /was sent and may or may not be saved; check tgss datos/
+    request.mockRejectedValueOnce(new Error('timeout'))
+    await expect(updateContactData(client, update, true)).rejects.toThrow(sent)
+    request.mockResolvedValue({
+      status: 500,
+      url,
+      headers: {},
+      body: Buffer.alloc(0),
+      text: '<p>Error</p>',
+    })
+    await expect(updateContactData(client, update, true)).rejects.toThrow(sent)
+    expect(request).toHaveBeenCalledTimes(2)
+  })
 })

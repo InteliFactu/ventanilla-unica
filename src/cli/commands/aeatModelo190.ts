@@ -18,8 +18,15 @@ export const aeatModelo190: Command = {
     'complementaria',
   ],
   needsCertificate: false,
-  nifFromCertificate: true,
-  required: ['contacto', 'datos', 'ejercicio', 'nombre', 'out', 'telefono'],
+  required: [
+    'contacto',
+    'datos',
+    'ejercicio',
+    'nif',
+    'nombre',
+    'out',
+    'telefono',
+  ],
   run: async (_client, options): Promise<unknown> =>
     writeModel190File(validateModel190Options(options)),
 }

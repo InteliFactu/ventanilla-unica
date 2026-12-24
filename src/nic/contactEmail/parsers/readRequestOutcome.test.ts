@@ -16,12 +16,20 @@ describe('readRequestOutcome', () => {
       readRequestOutcome(
         '<div class="errorMessage"><li>El identificador no existe</li></div>',
       ),
-    ).toThrow('El identificador no existe')
+    ).toThrow('refused the email change: El identificador no existe')
   })
 
-  it('throws with the page text when there is no error box', () => {
+  it('does not take a denied success for a success', () => {
+    expect(() =>
+      readRequestOutcome(
+        '<div class="error">La petici&oacute;n no ha sido realizada con &eacute;xito.</div>',
+      ),
+    ).toThrow('refused the email change')
+  })
+
+  it('calls the outcome unknown when there is no error box', () => {
     expect(() => readRequestOutcome('<p>Algo inesperado</p>')).toThrow(
-      'Algo inesperado',
+      /may or may not have been filed.*Algo inesperado/,
     )
   })
 })

@@ -7,7 +7,7 @@ export const aeatActividades: Command = {
   portal: 'aeat',
   action: 'actividades',
   description:
-    "File a modelo 036 casilla 127 alta of economic activities carried on outside a fixed premises (--actividades 'tipo;seccion;epigrafe;descripcion|...', the values of the AEAT activity finder; --fecha, --provincia, --municipio as the 036 lists them). Without --confirmar si it plans offline; --validar si fills the 036 and presses Validar at the AEAT, filing nothing; confirmed, it signs and files it, which registers the activities in the censo",
+    "File a modelo 036 with casilla 127 (modificación de actividades económicas) to register the alta of activities carried on outside a fixed premises (--actividades 'tipo;seccion;epigrafe;descripcion|...', the values of the AEAT activity finder; --fecha, --provincia, --municipio as the 036 lists them). Without --confirmar si it plans offline; --validar si fills the 036 and presses Validar at the AEAT, filing nothing; confirmed, it signs and files it, which registers the activities in the censo",
   options: [
     'nif',
     'actividades',

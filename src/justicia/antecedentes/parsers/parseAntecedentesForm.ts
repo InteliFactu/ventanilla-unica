@@ -14,7 +14,7 @@ export const parseAntecedentesForm = (
       'Justicia: the antecedentes penales request form did not open',
     )
   return {
-    holder: htmlToText(holder).replaceAll('&deg;', 'º'),
+    holder: htmlToText(holder).replaceAll('°', 'º'),
     tasaEuros,
     paymentTypes: selectOptionValues(html, 'cboTipoPago'),
     finalidades: selectOptionValues(html, 'solicitante.datosBBDD.dsFinalidad'),

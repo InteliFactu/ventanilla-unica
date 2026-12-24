@@ -17,7 +17,7 @@ export const activityProblems = (
     ],
     [
       /^\d{3,4}$/.test(activity.epigrafe),
-      `${where}: the grupo or epígrafe must be 3 or 4 digits (763, 965.4).`,
+      `${where}: the grupo or epígrafe must be 3 or 4 digits (763, or 9654 for 965.4).`,
     ],
     [activity.descripcion !== '', `${where}: the description is required.`],
   ]

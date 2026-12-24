@@ -1,4 +1,5 @@
 import type { HttpClient } from '../../http/types/HttpClient'
+import { guardAct } from '../../write/guardAct'
 import { fetchJustificante } from '../fetchers/fetchJustificante'
 import { postSignedApplication } from '../fetchers/postSignedApplication'
 import { readFilingAnswer } from '../parsers/readFilingAnswer'
@@ -9,9 +10,9 @@ import type { SigningScreen } from '../types/SigningScreen'
 import { writeFilingFiles } from './writeFilingFiles'
 
 /**
- * Post the signed application once, then keep the answer page, the signed
- * document and the justificante electrónico (a ZIP of the registry's signed
- * proof) as `<stem>.html`, `<stem>-firmada.xml` and `<stem>.zip`. Never posts twice:
+ * Save the signed document, post it once, then keep the answer page and the
+ * justificante electrónico (a ZIP of the registry's signed proof), as
+ * `<stem>-firmada.xml`, `<stem>.html` and `<stem>.zip`. Never posts twice:
  * whatever the portal answers is returned and saved.
  */
 export const fileSignedApplication = async (
@@ -20,18 +21,27 @@ export const fileSignedApplication = async (
   signed: SignedApplication,
   output: FilingOutputTarget,
 ): Promise<FiledApplicationResult> => {
-  const answer = await postSignedApplication(client, screen, signed)
+  const kept = await writeFilingFiles(output.outDir, output.stem, {
+    '-firmada.xml': signed.xml,
+  })
+  if (kept.failed.length > 0)
+    throw new Error(
+      `ROLECE: nothing was filed, the signed application could not be saved: ${kept.failed.join('; ')}`,
+    )
+  const answer = await guardAct(
+    `ROLECE: the application may or may not be filed; check rolece estado before trying again. The signed document is at ${kept.written.join(', ')}`,
+    async () => postSignedApplication(client, screen, signed),
+  )
   const read = readFilingAnswer(answer)
   const justificante = read.filed
     ? await fetchJustificante(client, answer).catch(() => undefined)
     : undefined
   const files = await writeFilingFiles(output.outDir, output.stem, {
     '.html': answer.body,
-    '-firmada.xml': signed.xml,
     '.zip': justificante,
   })
   return {
-    receipt: { ...read, files: files.written },
+    receipt: { ...read, files: [...kept.written, ...files.written] },
     notes: [
       ...(read.filed
         ? []

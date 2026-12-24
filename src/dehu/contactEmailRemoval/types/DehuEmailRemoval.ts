@@ -9,6 +9,8 @@ export type DehuEmailRemoval = {
   }[]
   /** False in plan mode: nothing was sent to DEHU. */
   readonly applied: boolean
-  /** When applied, true once a fresh read no longer lists the removed email. */
+  /** When applied, true once a fresh read no longer lists the removed email and still has every other channel. */
   readonly verified: boolean
+  /** What else the contact had before and the fresh read no longer shows; empty when nothing was lost. */
+  readonly lost: readonly string[]
 }

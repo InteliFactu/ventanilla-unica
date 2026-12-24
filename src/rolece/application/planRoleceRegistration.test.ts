@@ -1,8 +1,8 @@
-import { mkdtempSync } from 'node:fs'
+import { mkdtempSync, readdirSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { htmlResponse } from '../../http/fixtures/htmlResponse'
 import { scriptedClient } from '../../http/fixtures/scriptedClient'
@@ -35,12 +35,17 @@ const walk = (xml = document) => [
     signingScreenHtml(xml, nif),
   ),
 ]
+const newDir = () => mkdtempSync(join(tmpdir(), 'ventanilla-unica-rolece-'))
 const posts = (client: ReturnType<typeof scriptedClient>) =>
   client.request.mock.calls.filter((call) =>
     call[0].includes('firmarSolicitud'),
   )
 
 describe('planRoleceRegistration', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
   it('plans the draft, the signature and the post without filing', async () => {
     const escritura = await writeTestPdf('escritura.pdf')
     const client = scriptedClient(...walk())
@@ -68,7 +73,7 @@ describe('planRoleceRegistration', () => {
   })
 
   it('files once, in ISO-8859-1, and keeps the acuse de recibo', async () => {
-    const outDir = mkdtempSync(join(tmpdir(), 'ventanilla-unica-rolece-'))
+    const outDir = newDir()
     const zip = {
       ...htmlResponse(`${base}descargarJustificante.action`, ''),
       body: roleceReceiptZip,
@@ -102,6 +107,63 @@ describe('planRoleceRegistration', () => {
     )
     expect(download).not.toContain('verJustificante')
     expect(download).not.toContain('imprimir')
+  })
+
+  it('keeps the signed document and says the outcome is unknown when the post is lost', async () => {
+    const outDir = newDir()
+    const client = scriptedClient(...walk())
+    client.request.mockRejectedValue(new Error('socket hang up'))
+    await expect(
+      planRoleceRegistration(client, { ...query, outDir }, true, identity),
+    ).rejects.toThrow(
+      /may or may not be filed; check rolece estado.*-firmada\.xml.*socket hang up/,
+    )
+    expect(posts(client)).toHaveLength(1)
+    // eslint-disable-next-line security/detect-non-literal-fs-filename
+    expect(readdirSync(outDir)).toEqual([
+      expect.stringMatching(/-firmada\.xml$/),
+    ])
+  })
+
+  it('files nothing when the signed document cannot be saved', async () => {
+    const blocked = join(newDir(), 'file')
+    // eslint-disable-next-line security/detect-non-literal-fs-filename
+    writeFileSync(blocked, '')
+    const client = scriptedClient(...walk())
+    await expect(
+      planRoleceRegistration(
+        client,
+        { ...query, outDir: blocked },
+        true,
+        identity,
+      ),
+    ).rejects.toThrow('nothing was filed')
+    expect(posts(client)).toHaveLength(0)
+  })
+
+  it('saves the files of a second run on the same day under their own names', async () => {
+    const outDir = newDir()
+    vi.useFakeTimers({ toFake: ['Date'] })
+    for (const time of ['2026-03-02T09:00:00Z', '2026-03-02T09:05:07Z']) {
+      vi.setSystemTime(new Date(time))
+      const result = await planRoleceRegistration(
+        scriptedClient(
+          ...walk(),
+          htmlResponse(`${base}firmaSolicitud!firmarSolicitud`, '<p>Error</p>'),
+        ),
+        { ...query, outDir },
+        true,
+        identity,
+      )
+      expect(result.receipt?.files).toHaveLength(2)
+    }
+    // eslint-disable-next-line security/detect-non-literal-fs-filename
+    expect(readdirSync(outDir).sort()).toEqual([
+      `rolece-solicitud-${nif}-2026-03-02-100000-firmada.xml`,
+      `rolece-solicitud-${nif}-2026-03-02-100000.html`,
+      `rolece-solicitud-${nif}-2026-03-02-100507-firmada.xml`,
+      `rolece-solicitud-${nif}-2026-03-02-100507.html`,
+    ])
   })
 
   it('refuses a draft for another operator or a certificate of another company', async () => {

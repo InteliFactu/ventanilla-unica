@@ -90,4 +90,17 @@ describe('updateDgtContact', () => {
       updateDgtContact(stale, query, { confirmed: true }),
     ).rejects.toThrow('not what was sent')
   })
+
+  it('says the data were sent when the answer or the read after it is lost', async () => {
+    const client = scriptedClient(
+      ...dgtLoginResponses(),
+      dgtJsonResponse(dgtUrls.atex, dgtAtexAnswer),
+      dgtJsonResponse(dgtUrls.saviSubscription, none),
+      htmlResponse(dgtUrls.subscriptionsPage, '<p>Datos actualizados</p>'),
+    )
+    client.request.mockRejectedValue(new Error('timeout'))
+    await expect(
+      updateDgtContact(client, query, { confirmed: true }),
+    ).rejects.toThrow(/were sent and may or may not be saved.*timeout/)
+  })
 })

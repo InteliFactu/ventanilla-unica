@@ -2,7 +2,7 @@ import type { HttpClient } from '../../../http/types/HttpClient'
 import { nicBaseUrl } from '../../nicBaseUrl'
 import type { NicMultipartBody } from '../types/NicMultipartBody'
 
-/** Post the signed request; the answer page carries Red.es's verdict. */
+/** Post the signed request; the answer page carries Red.es's verdict, an error status none. */
 export const submitEmailChange = async (
   client: HttpClient,
   multipart: NicMultipartBody,
@@ -17,5 +17,7 @@ export const submitEmailChange = async (
       defaultCharset: 'latin1',
     },
   )
+  if (response.status !== 200)
+    throw new Error(`nic.es answered HTTP ${String(response.status)}`)
   return response.text
 }

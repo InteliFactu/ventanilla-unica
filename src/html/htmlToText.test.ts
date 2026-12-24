@@ -19,4 +19,12 @@ describe('unescapeHtml', () => {
       'ñéñÁ&&unknown;',
     )
   })
+
+  it('decodes the letters of other Latin languages and names with digits', () => {
+    expect(
+      unescapeHtml(
+        'Gon&ccedil;alves Magalh&atilde;es, Alc&agrave;sser 1&frac12;',
+      ),
+    ).toBe('Gonçalves Magalhães, Alcàsser 1½')
+  })
 })

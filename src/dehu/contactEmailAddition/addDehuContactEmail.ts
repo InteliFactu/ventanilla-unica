@@ -1,7 +1,7 @@
 import type { HttpClient } from '../../http/types/HttpClient'
 import { asRecord } from '../api/asRecord'
 import { fetchDehuContact } from '../contact/fetchers/fetchDehuContact'
-import { confirmContactUpdate } from '../contactEmailRemoval/confirmContactUpdate'
+import { applyContactUpdate } from '../contactEmailRemoval/applyContactUpdate'
 import { fetchContactLegalTextId } from '../contactEmailRemoval/fetchers/fetchContactLegalTextId'
 import { putDehuContact } from '../contactEmailRemoval/fetchers/putDehuContact'
 import { remainingContactEmails } from '../contactEmailRemoval/mappers/remainingContactEmails'
@@ -50,12 +50,7 @@ export const addDehuContactEmail = async (
       await fetchContactLegalTextId(client, authData),
     ),
   )
-  await confirmContactUpdate(client, form)
-  const reread = await fetchDehuContact(
-    client,
-    await loginWithCertificate(client),
-    nif,
-  )
+  const reread = await applyContactUpdate(client, nif, form)
   const lost = lostContactChannels(current, reread)
   return {
     nif,

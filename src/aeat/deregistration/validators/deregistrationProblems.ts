@@ -25,7 +25,11 @@ export const deregistrationProblems = (
       request.causa !== 'disolucion' || request.sucesores.length > 0,
       '--causa disolucion needs --sucesores (page 13): the AEAT asks who succeeds the entity.',
     ],
-    [request.sucesores.length <= 12, 'The 036 takes at most 12 sucesores.'],
+    // shortcut: 12 is unverified (no capture or AEAT document backs it), replace it when a capture shows the real limit.
+    [
+      request.sucesores.length <= 12,
+      'This command types at most 12 sucesores (the limit of the 036 itself is not verified).',
+    ],
     [request.lugar.trim() !== '', '--lugar is required.'],
     [request.firmado.trim() !== '', '--firmado is required.'],
     [request.calidad.trim() !== '', '--calidad is required.'],

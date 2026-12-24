@@ -1,4 +1,5 @@
 import type { HttpClient } from '../../http/types/HttpClient'
+import { guardAct } from '../../write/guardAct'
 import { acceptNotification } from './acceptNotification'
 import { downloadNotificationFiles } from './downloadNotificationFiles'
 import { fetchNotifications } from './fetchers/fetchNotifications'
@@ -11,7 +12,10 @@ export const confirmAppearance = async (
   outDir: string | undefined,
 ): Promise<RegistradoresAppearanceReceipt> => {
   await acceptNotification(client, id)
-  const listed = await fetchNotifications(client)
+  const listed = await guardAct(
+    `registradores: the acceptance of ${id} was sent, but the listing that proves it could not be read; list the notifications (registradores notificaciones) before trying again`,
+    async () => fetchNotifications(client),
+  )
   const notification = listed.find((item) => item.id === id)
   if (notification?.state !== 'NOTIFICADA')
     throw new Error(

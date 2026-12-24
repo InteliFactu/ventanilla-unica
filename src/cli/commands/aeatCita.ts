@@ -20,7 +20,6 @@ export const aeatCita: Command = {
   ],
   login: 'password',
   effect: 'write',
-  nifFromCertificate: true,
-  required: ['fecha', 'hora', 'nombre', 'postal'],
+  required: ['fecha', 'hora', 'nif', 'nombre', 'postal'],
   run: runAppointmentCommand,
 }

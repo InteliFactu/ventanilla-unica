@@ -1,6 +1,9 @@
 import type { EconomicActivity } from './EconomicActivity'
 
-/** A modelo 036 casilla 127: alta of activities carried on outside a fixed premises. */
+/**
+ * A modelo 036 with casilla 127 (modificación de actividades económicas), to
+ * register the alta of activities carried on outside a fixed premises.
+ */
 export type ActivitiesRequest = {
   readonly nif: string
   readonly actividades: readonly EconomicActivity[]

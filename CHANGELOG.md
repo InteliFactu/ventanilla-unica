@@ -389,6 +389,24 @@ All notable changes to this project are documented here. The format follows
 - `ine encuestas` refuses a page that is neither the survey list nor a survey.
 - `junta presentar` files for the entity when the certificate represents one,
   and the plan names it.
+- `registradores comparecer` says that the notification may have been accepted
+  when the answer to the acceptance is lost, and that the acceptance was sent
+  when the listing after it cannot be read.
+- `rolece solicitud` saves the signed document before it files, says that the
+  application may be filed when the answer is lost, and names its files with the
+  time, so a second run on the same day saves its own.
+- `dehu quitar-email`, `dehu agregar-email`, `tgss contacto`, `dgt contacto` and
+  `nic correo` say that the change was sent when the check after it fails.
+  `dehu quitar-email` also names any other notice channel the change lost
+  (`lost`), and `nic correo` no longer reads "no ha sido realizada con éxito" as
+  a success.
+- `aeat comparecer` keeps an apostrophe in the signer's name instead of cutting
+  the name there.
+- `aeat cita` and `aeat modelo190` declare `--nif` as required; they load no
+  certificate to take it from.
+- HTML entities of every Latin-1 letter and symbol (`&ccedil;`, `&atilde;`,
+  `&agrave;`, `&deg;`) are decoded, so names that carry them are read and posted
+  as written.
 
 ### Added
 

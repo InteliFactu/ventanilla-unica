@@ -108,6 +108,19 @@ describe('commandRegistry', () => {
       expect(commandHelpText(command)).toContain('another NIF is refused')
   })
 
+  it('takes --nif from the certificate only where one is loaded', () => {
+    expect(
+      commandRegistry
+        .filter(
+          (command) =>
+            command.nifFromCertificate &&
+            (command.needsCertificate === false ||
+              command.login === 'password'),
+        )
+        .map((command) => label(command)),
+    ).toEqual([])
+  })
+
   it('declares as required every option the command refuses to run without', async () => {
     process.env['VENTANILLA_UNICA_RAYUELA_USUARIO'] ??= 'user'
     process.env['VENTANILLA_UNICA_RAYUELA_CLAVE'] ??= 'key'

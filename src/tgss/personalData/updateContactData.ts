@@ -1,5 +1,6 @@
 import { postForm } from '../../http/postForm'
 import type { HttpClient } from '../../http/types/HttpClient'
+import { guardAct } from '../../write/guardAct'
 import type { WriteResult } from '../../write/types/WriteResult'
 import { importassUrls } from '../session/importassUrls'
 import { mapContactChanges } from './mappers/mapContactChanges'
@@ -37,8 +38,13 @@ export const updateContactData = async (
   }
   const fields = mapContactFormFields(data, update)
   const referer = importassUrls.personalData
-  const saved = await postForm(client, contactForm, fields, { referer })
-  const after = parsePersonalDataPage(saved.text, saved.url).data
+  const { data: after } = await guardAct(
+    'tgss contacto: the change was sent and may or may not be saved; check tgss datos-personales before trying again',
+    async () => {
+      const saved = await postForm(client, contactForm, fields, { referer })
+      return parsePersonalDataPage(saved.text, saved.url)
+    },
+  )
   if (mapContactChanges(after, update).length > 0)
     throw new Error(
       `tgss contacto: the page still shows ${after.mobile} / ${after.email} after saving`,

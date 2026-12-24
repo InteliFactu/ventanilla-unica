@@ -1,4 +1,5 @@
 import type { HttpClient } from '../../http/types/HttpClient'
+import { guardAct } from '../../write/guardAct'
 import { fetchAtexHolder } from '../holder/fetchers/fetchAtexHolder'
 import { readAtexHolder } from '../holder/parsers/readAtexHolder'
 import { readDgtJson } from '../holder/parsers/readDgtJson'
@@ -39,8 +40,13 @@ export const updateDgtContact = async (
     request: { url: dgtUrls.subscriptionsPage, fields },
   }
   if (!context.confirmed) return { ...plan, submitted: false }
-  await submitSubscription(client, fields)
-  const despues = await readContact(client)
+  const despues = await guardAct(
+    'DGT: the contact data were sent and may or may not be saved; check dgt datos before trying again',
+    async () => {
+      await submitSubscription(client, fields)
+      return readContact(client)
+    },
+  )
   if (despues?.email !== query.email || despues.telefono !== query.telefono)
     throw new Error(
       `DGT: the contact data read back (${JSON.stringify(despues)}) is not what was sent`,

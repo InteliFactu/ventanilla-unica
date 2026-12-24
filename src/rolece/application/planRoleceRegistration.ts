@@ -46,14 +46,17 @@ export const planRoleceRegistration = async (
         'Filing is a legal act signed as the company representative; it needs --confirmar si and --out.',
       ],
     }
-  const stem = `rolece-solicitud-${query.nif}-${new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' })}`
+  const filedAt = new Date()
+    .toLocaleString('sv-SE', { timeZone: 'Europe/Madrid' })
+    .replace(' ', '-')
+    .replaceAll(':', '')
   const filed = await fileSignedApplication(
     client,
     prepared.screen,
     prepared.signed,
     {
       outDir: query.outDir,
-      stem,
+      stem: `rolece-solicitud-${query.nif}-${filedAt}`,
     },
   )
   return {

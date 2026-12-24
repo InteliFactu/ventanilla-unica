@@ -88,4 +88,39 @@ describe('appearAtRegistradoresNotification', () => {
       ),
     ).rejects.toThrow('the listing says PENDIENTE')
   })
+
+  it('says the outcome is unknown when the answer to the acceptance is lost', async () => {
+    const client = scriptedClient(
+      ...registradoresNotificationsPages(registradoresNotificationItem),
+      page,
+      page,
+    )
+    client.request.mockRejectedValue(new Error('socket hang up'))
+    await expect(
+      appearAtRegistradoresNotification(client, {
+        id: 'pending-1',
+        confirm: true,
+      }),
+    ).rejects.toThrow(
+      /pending-1 may or may not have been accepted.*before trying again.*socket hang up/,
+    )
+    expect(acceptances(client)).toHaveLength(1)
+  })
+
+  it('says the acceptance was sent when the listing after it fails', async () => {
+    const client = scriptedClient(
+      ...registradoresNotificationsPages(registradoresNotificationItem),
+      page,
+      page,
+      registradoresJsonResponse({ estado: 'OK' }),
+      page,
+    )
+    await expect(
+      appearAtRegistradoresNotification(client, {
+        id: 'pending-1',
+        confirm: true,
+      }),
+    ).rejects.toThrow(/the acceptance of pending-1 was sent.*before trying/)
+    expect(acceptances(client)).toHaveLength(1)
+  })
 })

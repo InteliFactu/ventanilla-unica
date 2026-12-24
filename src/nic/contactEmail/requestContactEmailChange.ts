@@ -1,4 +1,5 @@
 import type { HttpClient } from '../../http/types/HttpClient'
+import { guardAct } from '../../write/guardAct'
 import { buildEmailChangeBody } from './builders/buildEmailChangeBody'
 import { buildSignedFields } from './builders/buildSignedFields'
 import { fetchEmailForm } from './fetchers/fetchEmailForm'
@@ -30,6 +31,10 @@ export const requestContactEmailChange = async (
   const body = buildEmailChangeBody(
     buildSignedFields(context.identity, token, query),
   )
-  const message = readRequestOutcome(await submitEmailChange(client, body))
+  const answer = await guardAct(
+    'nic.es: the email change may or may not have been filed; check with the registry before trying again',
+    async () => submitEmailChange(client, body),
+  )
+  const message = readRequestOutcome(answer)
   return { ...query, submitted: true, message }
 }

@@ -11,6 +11,17 @@ describe('parseSignatureIdentity', () => {
     ).toEqual({ nif: '00000000T', nombre: 'GARCIA LOPEZ ANA' })
   })
 
+  it.each([
+    `var _fbNombre="O'DONNELL GARCIA ANA";`,
+    String.raw`var _fbNombre='O\'DONNELL GARCIA ANA';`,
+  ])('keeps an apostrophe in the name: %s', (script) => {
+    expect(
+      parseSignatureIdentity(
+        `<script>var _fbNif='00000000T'; ${script}</script>`,
+      ).nombre,
+    ).toBe("O'DONNELL GARCIA ANA")
+  })
+
   it('refuses a page without them', () => {
     expect(() => parseSignatureIdentity('<p>error</p>')).toThrow(
       'not a signature screen',
