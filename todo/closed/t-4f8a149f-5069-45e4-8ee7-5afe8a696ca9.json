@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-4f8a149f-5069-45e4-8ee7-5afe8a696ca9",
   "title": "AEAT filing commands do not warn that the act may be done when the send or a later step fails",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -21,5 +21,10 @@
   ],
   "done_when": [
     "Every failure from the filing request onwards either returns executed: true with what is known (CSV, date) or says that it may be filed and must be checked before a retry."
+  ],
+  "closed": "2026-12-24",
+  "result": "AEAT filing commands do not warn that the act may be done when the send or a later step fails",
+  "evidence": [
+    "0bf9069: guardAct wraps the act and prepareOutDir runs before it in the bulk, registry, withdrawal, deferral and 036 flows; a later download or save failure comes back as saveError with the CSV kept (tests per flow). pnpm check:ci passed."
   ]
 }

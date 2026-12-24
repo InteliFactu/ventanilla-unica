@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-1786e216-bd13-40eb-a3b5-db4e55506b90",
   "title": "Errors after Aceptar envío on the 036 say the presentation did not complete",
-  "state": "pending",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -15,5 +15,10 @@
   ],
   "done_when": [
     "Any failure from the btnAceptarEnvio click onwards says the 036 may be filed and must be checked in the census before a retry."
+  ],
+  "closed": "2026-12-24",
+  "result": "Errors after Aceptar envío on the 036 say the presentation did not complete",
+  "evidence": [
+    "0bf9069: submitM036 wraps everything from the btnAceptarEnvio click; tests cover an empty answer, unreadable JSON and an unconfirmed echo. pnpm check:ci passed."
   ]
 }

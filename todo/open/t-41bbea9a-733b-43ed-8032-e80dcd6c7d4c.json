@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-41bbea9a-733b-43ed-8032-e80dcd6c7d4c",
   "title": "HTTP client: a stall while reading the response body crashes the process",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "src/http/performRequest.ts:48-54: once(req, 'response') removes its error listener when the headers arrive, so the later req.destroy(new Error('timeout: ...')) emits an unhandled 'error' event.",
     "Reproduced on 2026-12-24 with a local HTTPS server that sends headers and part of the body, then stalls, with timeoutMs 300: 'Unhandled error event ... Error: timeout: https://...?token=1', exit 1, and the caller's try/catch never ran. A server that closes the socket mid-body is handled (rejects with 'aborted').",

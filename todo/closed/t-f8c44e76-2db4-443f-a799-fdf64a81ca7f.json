@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-f8c44e76-2db4-443f-a799-fdf64a81ca7f",
   "title": "aeat solicitar-aplazamiento reports a refused request as executed",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -20,5 +20,10 @@
   ],
   "done_when": [
     "executed: true needs an acceptance marker; any other answer is reported as outcome unknown with the path of the saved answer."
+  ],
+  "closed": "2026-12-24",
+  "result": "aeat solicitar-aplazamiento reports a refused request as executed",
+  "evidence": [
+    "0bf9069: requestAeatDeferral needs a registry number or CSV; otherwise it throws 'may or may not be requested' with the path of the answer, saved without overwriting. pnpm check:ci passed."
   ]
 }

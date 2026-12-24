@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-0c7bc4ab-a1b1-4274-9528-39b27d05252b",
   "title": "aeat comparecer reports the appearance as done for any HTTP 200 page and loses the receipt when a download fails",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "src/aeat/appearance/fetchers/postAppearance.ts:27-31 checks only the status, parsers/parseAppearanceConfirmation.ts:10-17 returns undefined fields for any page, and appearAtNotification.ts:25-31 returns executed: true. Reproduced with a fake 200 error page: receipt {\"ncc\":\"1\"}.",
     "performAppearance.ts:31-41: when the act PDF or the acuse fetch fails, or --out is not writable, after the POST, the command throws 'did not answer a PDF' and drops the notification date and the acuse CSV already read. A retry answers 'not pending', so the CLI cannot get them back. Reproduced with a fake client.",

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-ac895c5f-816f-4cfd-9867-ddeff65578d5",
   "title": "aeat aportar and escrito report a refusal after the signature as filed",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -20,5 +20,10 @@
   ],
   "done_when": [
     "An answer with an alert, or without CSV and registry number, is not reported as executed: true."
+  ],
+  "closed": "2026-12-24",
+  "result": "aeat aportar and escrito report a refusal after the signature as filed",
+  "evidence": [
+    "0bf9069: signFiling and confirmFiling throw on an alert, on a page without registry number or printed CSV, and on the form shown again; the page is kept with --out. pnpm check:ci passed."
   ]
 }

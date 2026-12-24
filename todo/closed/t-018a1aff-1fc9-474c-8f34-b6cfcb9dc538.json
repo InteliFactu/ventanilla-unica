@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-018a1aff-1fc9-474c-8f34-b6cfcb9dc538",
   "title": "Padrón certificate: private file modes, no overwrite, and STA hidden fields scoped to webAppPageForm and decoded",
-  "state": "pending",
+  "state": "done",
   "category": "caceres",
   "type": "bug",
   "priority": "high",
@@ -11,5 +11,10 @@
   "created_by": "agent:claude",
   "notes": [
     "2026-12-13 Codex review of 0f3e41b, verified: writeStaPadronCertificatePdf.ts uses mkdir/writeFile without mode 0o700/0o600 or flag 'wx' (writeAgreementResolutionPdf does both), so a colectivo certificate listing every resident is world-readable and a second issue of the same type overwrites the first; parseStaFormHiddenFields.ts matches hidden inputs across the whole page and returns raw attribute values, so a duplicate name in another form or an &amp; entity changes the confirmed POST. Fix before the first --confirmar si run."
+  ],
+  "closed": "2026-12-24",
+  "result": "Padrón certificate: private file modes, no overwrite, and STA hidden fields scoped to webAppPageForm and decoded",
+  "evidence": [
+    "0bf9069: the certificate is written 0600 without overwriting and parseStaFormHiddenFields reads only webAppPageForm, decoded; tests cover both. pnpm check:ci passed."
   ]
 }

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-f0abc01f-81b0-4f42-b223-d6268e4ca3dc",
   "title": "Require a positive validated marker before reporting a modelo 036 as validated",
-  "state": "pending",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -14,5 +14,10 @@
   ],
   "done_when": [
     "an empty or unrecognized answer to Validar or to Firmar y Enviar throws instead of counting as validated, with a test"
+  ],
+  "closed": "2026-12-24",
+  "result": "Require a positive validated marker before reporting a modelo 036 as validated",
+  "evidence": [
+    "0bf9069: isM036Accepted requires code 00000 after Validar and after Firmar y Enviar; empty and unrelated answers throw with nothing filed. The marker comes from the fixtures and still needs a live capture. pnpm check:ci passed."
   ]
 }

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-15d65629-5aa9-4ba5-b3f6-4ce8c48fd15c",
   "title": "aeat baja-informativa reports a withdrawal without any confirmation",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "executed: true needs status 200 and a CSV in the answer or a detail page whose state shows the baja."
+  ],
+  "closed": "2026-12-24",
+  "result": "aeat baja-informativa reports a withdrawal without any confirmation",
+  "evidence": [
+    "0bf9069: sendWithdrawal needs status 200 and a CSV or a state that reads baja; HTTP 500 and an unchanged state are tested. pnpm check:ci passed."
   ]
 }

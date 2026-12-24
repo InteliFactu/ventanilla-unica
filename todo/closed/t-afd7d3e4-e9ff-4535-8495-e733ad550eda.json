@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-afd7d3e4-e9ff-4535-8495-e733ad550eda",
   "title": "Receipts of a second AEAT filing of the same period overwrite the first or cannot be saved",
-  "state": "pending",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -15,5 +15,10 @@
   ],
   "done_when": [
     "Two filings of one modelo and period with the same --out leave both receipts on disk."
+  ],
+  "closed": "2026-12-24",
+  "result": "Receipts of a second AEAT filing of the same period overwrite the first or cannot be saved",
+  "evidence": [
+    "0bf9069: writeNewFile gives a second receipt its own name in every AEAT filing; the compliance certificate goes through writeReportPdf, which no longer overwrites. pnpm check:ci passed."
   ]
 }

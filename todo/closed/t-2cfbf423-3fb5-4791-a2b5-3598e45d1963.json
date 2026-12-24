@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-2cfbf423-3fb5-4791-a2b5-3598e45d1963",
   "title": "Re-issued TGSS and SEPE certificates overwrite earlier ones in the same --out",
-  "state": "pending",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -16,5 +16,10 @@
   ],
   "done_when": [
     "a certificate PDF never replaces an existing file: the name carries the date or the write refuses to overwrite; tests cover a second run"
+  ],
+  "closed": "2026-12-24",
+  "result": "Re-issued TGSS and SEPE certificates overwrite earlier ones in the same --out",
+  "evidence": [
+    "0bf9069: writeReportPdf, writeProsaPdf, writeSituationCertificatePdf and writeStaPadronCertificatePdf use writeNewFile; tests cover a second run. pnpm check:ci passed."
   ]
 }
