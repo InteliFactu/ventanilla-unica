@@ -13,7 +13,10 @@ export const commandHelpText = (command: Command): string =>
     'Options in brackets are optional; the others are required.',
     ...(command.nifFromCertificate
       ? [
-          "[--nif] defaults to the NIF the certificate acts for (the entity on a representative's certificate); pass it only to act for someone else.",
+          "[--nif] defaults to the NIF the certificate acts for (the entity on a representative's certificate); " +
+            (command.holderOnly
+              ? 'this portal answers only for that holder, so another NIF is refused.'
+              : 'pass it only to act for someone else.'),
         ]
       : []),
     ...(command.needsCertificate === false || command.login === 'password'

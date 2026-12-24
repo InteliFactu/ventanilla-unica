@@ -1,7 +1,7 @@
 import type { CliOptions } from '../../../cli/types/CliOptions'
-import { plainUpperText } from '../../boeFixedWidth/mappers/plainUpperText'
 import type { Model190Query } from '../types/Model190Query'
 import { readDigitsColumn } from './readDigitsColumn'
+import { readNameColumn } from './readNameColumn'
 import { readNifColumn } from './readNifColumn'
 import { requireColumn } from './requireColumn'
 
@@ -23,9 +23,9 @@ export const validateModel190Options = (options: CliOptions): Model190Query => {
       ...(anterior ? { anterior } : {}),
       ejercicio: readDigitsColumn(row, 'ejercicio', 4),
       nif: readNifColumn(row, 'nif'),
-      nombre: plainUpperText(requireColumn(row, 'nombre')),
+      nombre: readNameColumn(row, 'nombre'),
       telefono: readDigitsColumn(row, 'telefono', 9),
-      contacto: plainUpperText(requireColumn(row, 'contacto')),
+      contacto: readNameColumn(row, 'contacto'),
       correo: (row['correo'] ?? '').trim(),
     },
   }

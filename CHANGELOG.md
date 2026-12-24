@@ -265,6 +265,13 @@ All notable changes to this project are documented here. The format follows
   entries, `aeat pagos` and `tgss deuda`: the command fails and says so.
   `aeat pagos` also lists the payments without a receipt link, and the DEHU
   lists count the items they could not read as `skipped`.
+- `aeat comparecer`, `tgss deuda` and `tgss corriente` refuse a `--nif` other
+  than the certificate's holder before any request. They used to answer with the
+  holder's notifications, debt or certificate, labelled as the other NIF.
+- `aeat modelo190` refuses a CSV that is not UTF-8, a name with a letter the BOE
+  file does not have, a row with more or fewer values than the header, and an
+  unknown, repeated or missing column. It used to blank the letters and write
+  shifted or zero amounts.
 - `junta carpeta-comparecer` says that the notification is accepted, and how to
   get its PDF, when a step after the acceptance fails.
 - `registradores alta-abonado` reports the sign-up as executed only when the

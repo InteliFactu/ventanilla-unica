@@ -18,6 +18,8 @@ export type Command = {
   readonly required?: readonly string[] | undefined
   /** `--nif` defaults to the NIF the certificate acts for (the entity on a representative's certificate). */
   readonly nifFromCertificate?: true | undefined
+  /** The portal answers for the certificate's own holder whatever `--nif` says, so another NIF is refused. */
+  readonly holderOnly?: true | undefined
   /** What the command does beyond reading; `read` when absent. */
   readonly effect?: CommandEffect | undefined
   run(

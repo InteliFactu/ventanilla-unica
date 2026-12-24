@@ -595,15 +595,20 @@ writers. AEAT runs its fiscal checks when the file is presented.
 | `ventanilla-unica aeat modelo190 --datos f.csv --out f.txt --ejercicio 2025 [--nif X] --nombre ... --telefono ... --contacto ... [--correo ...] [--complementaria justificante]`            | Builds the BOE file of a modelo 190 (claves A, G 01 and L) from a perceptor CSV, ready for `aeat informativa`                                                                                     |
 | `ventanilla-unica calendario fiscal --ejercicio 2026 [--modelo 303] [--periodo 3T]`                                                                                                         | Filing deadlines and direct-debit cut-offs as the AEAT publishes them; unverified years answer an error                                                                                           |
 
-The modelo 190 CSV has one row per perceptor and key. `provincia` is the
-province of the perceptor's home (an employee living in Badajoz is `06` even if
-the workplace is in Cáceres), not the declarant's. `L` with subclave `05` is
-only for a payment actually exempt under art. 7.e LIRPF: the payment at the end
-of a temporary contract (art. 49.1.c ET) is taxable and goes in `A` with the
-rest of that perceptor's pay. `retencion` is what each payslip actually
-withheld, even when the quarterly 111 returns add up to something else. The AEAT
-validation only checks format and census, so reconcile the amounts against the
-payslips before filing.
+The modelo 190 CSV is UTF-8 text separated by commas, with one row per perceptor
+and key and a header with the columns `nif`, `nombre`, `provincia`, `clave`,
+`percepcion` and `retencion`, plus `subclave`, `gastos`, `nacimiento`,
+`situacion` and `contrato` where a row needs them. An amount with a decimal
+comma goes in double quotes. A name with a letter the BOE file does not have
+(`Ł`) is refused, not blanked. `provincia` is the province of the perceptor's
+home (an employee living in Badajoz is `06` even if the workplace is in
+Cáceres), not the declarant's. `L` with subclave `05` is only for a payment
+actually exempt under art. 7.e LIRPF: the payment at the end of a temporary
+contract (art. 49.1.c ET) is taxable and goes in `A` with the rest of that
+perceptor's pay. `retencion` is what each payslip actually withheld, even when
+the quarterly 111 returns add up to something else. The AEAT validation only
+checks format and census, so reconcile the amounts against the payslips before
+filing.
 
 No certificate needed.
 
@@ -717,6 +722,8 @@ ventanilla-unica aeat deudas
 A `[--nif]` in the help is optional: it defaults to the NIF the certificate acts
 for, which is the entity's on a representative's certificate and the person's on
 a personal one. Pass `--nif` only to act for someone else, as an apoderado.
+`aeat pagos`, `aeat comparecer`, `tgss deuda` and `tgss corriente` answer only
+for the certificate's holder, so they refuse another NIF before any request.
 
 `VENTANILLA_UNICA_KEY_PASSPHRASE` unlocks an encrypted key. Prefer the
 environment variables on a shared machine: command-line arguments show up in the

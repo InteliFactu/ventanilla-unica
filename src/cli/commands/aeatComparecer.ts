@@ -11,6 +11,7 @@ export const aeatComparecer: Command = {
   options: ['nif', 'id'],
   effect: 'write',
   nifFromCertificate: true,
+  holderOnly: true,
   run: async (client, options): Promise<unknown> => {
     const nif = options['nif']
     const ncc = options['id']

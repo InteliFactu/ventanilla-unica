@@ -67,6 +67,17 @@ describe('commandRegistry', () => {
     expect(failures).toEqual([])
   })
 
+  it('refuses another --nif where the portal answers only for the holder', () => {
+    expect(
+      commandRegistry
+        .filter((command) => command.holderOnly)
+        .map((command) => label(command))
+        .sort(),
+    ).toEqual(['aeat comparecer', 'aeat pagos', 'tgss corriente', 'tgss deuda'])
+    for (const command of commandRegistry.filter((one) => one.holderOnly))
+      expect(commandHelpText(command)).toContain('another NIF is refused')
+  })
+
   it('declares as required every option the command refuses to run without', async () => {
     process.env['VENTANILLA_UNICA_RAYUELA_USUARIO'] ??= 'user'
     process.env['VENTANILLA_UNICA_RAYUELA_CLAVE'] ??= 'key'

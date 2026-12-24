@@ -296,6 +296,8 @@ ventanilla-unica aeat deudas
 Un `[--nif]` en la ayuda es opcional: por defecto es el NIF por el que actúa el
 certificado, el de la entidad en un certificado de representante y el de la
 persona en uno personal. Pasa `--nif` solo para actuar por otro, como apoderado.
+`aeat pagos`, `aeat comparecer`, `tgss deuda` y `tgss corriente` responden solo
+por el titular del certificado, así que rechazan otro NIF antes de pedir nada.
 
 `VENTANILLA_UNICA_KEY_PASSPHRASE` desbloquea una clave cifrada. En una máquina
 compartida usa las variables de entorno: los argumentos se ven en la lista de

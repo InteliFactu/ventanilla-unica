@@ -30,6 +30,19 @@ describe('withHolderNif', () => {
     ).toEqual({ nif: 'B00000000' })
   })
 
+  it('refuses a --nif other than the holder on a holder-only command', () => {
+    const holderOnly: Command = { ...command(true), holderOnly: true }
+    expect(() =>
+      withHolderNif(holderOnly, { nif: 'B00000000' }, identity),
+    ).toThrow(/holder \(00000001R\), not for --nif B00000000/)
+    expect(() =>
+      withHolderNif(holderOnly, { nif: 'B00000000' }, buildTestIdentity()),
+    ).toThrow(/names no NIF/)
+    expect(withHolderNif(holderOnly, { nif: '1-r' }, identity)).toEqual({
+      nif: '00000001R',
+    })
+  })
+
   it('leaves --nif empty on a command without the default', () => {
     expect(withHolderNif(command(), {}, identity)).toEqual({})
   })

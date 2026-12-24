@@ -2,6 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 
 import { buildModel190File } from './builders/buildModel190File'
 import { centsToEuros } from './mappers/centsToEuros'
+import { decodeCsvText } from './parsers/decodeCsvText'
 import { parsePerceptorRows } from './parsers/parsePerceptorRows'
 import type { Model190Query } from './types/Model190Query'
 import type { Model190Summary } from './types/Model190Summary'
@@ -16,7 +17,8 @@ export const writeModel190File = async (
 ): Promise<Model190Summary> => {
   // Both paths are the holder's own arguments, not attacker input.
   // eslint-disable-next-line security/detect-non-literal-fs-filename
-  const perceptors = parsePerceptorRows(await readFile(query.datos, 'utf8'))
+  const csv = decodeCsvText(await readFile(query.datos))
+  const perceptors = parsePerceptorRows(csv)
   if (perceptors.length === 0)
     throw new Error('modelo 190: the CSV has no perceptor rows')
   // eslint-disable-next-line security/detect-non-literal-fs-filename

@@ -70,7 +70,7 @@ describe('aeatModelo190', () => {
   it('refuses an empty CSV and a missing option', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'modelo190-'))
     const datos = join(dir, 'datos.csv')
-    await writeFile(datos, 'nif,nombre\n')
+    await writeFile(datos, 'nif,nombre,provincia,clave,percepcion,retencion\n')
     await expect(
       aeatModelo190.run(client, {
         ...declarantOptions,

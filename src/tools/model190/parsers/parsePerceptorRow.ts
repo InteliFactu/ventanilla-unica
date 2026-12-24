@@ -1,12 +1,11 @@
-import { plainUpperText } from '../../boeFixedWidth/mappers/plainUpperText'
 import type { Model190Perceptor } from '../types/Model190Perceptor'
 import { readClave } from '../validators/readClave'
 import { readContract } from '../validators/readContract'
 import { readDigitsColumn } from '../validators/readDigitsColumn'
 import { readFamilySituation } from '../validators/readFamilySituation'
+import { readNameColumn } from '../validators/readNameColumn'
 import { readNifColumn } from '../validators/readNifColumn'
 import { readSubclave } from '../validators/readSubclave'
-import { requireColumn } from '../validators/requireColumn'
 import { parseAmountCents } from './parseAmountCents'
 
 /** One CSV row -> one perceptor; the A-only data is required under A and zeroed under L. */
@@ -17,7 +16,7 @@ export const parsePerceptorRow = (
   const underA = clave === 'A'
   return {
     nif: readNifColumn(row, 'nif'),
-    nombre: plainUpperText(requireColumn(row, 'nombre')),
+    nombre: readNameColumn(row, 'nombre'),
     provincia: readDigitsColumn(row, 'provincia', 2),
     clave,
     subclave: readSubclave(clave, row['subclave']),

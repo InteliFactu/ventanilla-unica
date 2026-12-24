@@ -7,6 +7,7 @@ import { buildModel190File } from './builders/buildModel190File'
 import { declarant } from './fixtures/declarant'
 import { perceptorCsv } from './fixtures/perceptorCsv'
 import { centsToEuros } from './mappers/centsToEuros'
+import { decodeCsvText } from './parsers/decodeCsvText'
 import { parseAmountCents } from './parsers/parseAmountCents'
 import { parsePerceptorRow } from './parsers/parsePerceptorRow'
 import { parsePerceptorRows } from './parsers/parsePerceptorRows'
@@ -30,6 +31,24 @@ const at = (record: string, from: number, to: number): string =>
 describe('modelo 190 fields', () => {
   it('drops accents and punctuation but keeps Ñ and Ç', () => {
     expect(plainUpperText('Peña,  José  Çà')).toBe('PEÑA JOSE ÇA')
+  })
+
+  it.each(['WAŁĘSA LECH', 'ИВАНОВ', 'PE\u{FFFD}A'])(
+    'refuses %s instead of blanking its letters',
+    (name) => {
+      expect(() => plainUpperText(name)).toThrow(/the BOE file has no/)
+    },
+  )
+
+  it('blanks ª and º, which are marks and not letters', () => {
+    expect(plainUpperText('Mª Carmen, 1º')).toBe('M CARMEN 1')
+  })
+
+  it('refuses a CSV that is not UTF-8', () => {
+    expect(() => decodeCsvText(Buffer.from('PEÑA', 'latin1'))).toThrow(
+      /not UTF-8/,
+    )
+    expect(decodeCsvText(Buffer.from('PEÑA'))).toBe('PEÑA')
   })
 
   it('renders cents in euros', () => {
@@ -67,12 +86,33 @@ describe('parsePerceptorRow', () => {
     [{ contrato: '5' }, /must be 1 to 4/],
     [{ situacion: '4' }, /must be 1, 2 or 3/],
     [{ nif: '00000001A' }, /not a valid NIF/],
+    [{ nombre: '---' }, /nombre "---" has no letters/],
   ])('refuses %o', (overrides, message) => {
     expect(() => parsePerceptorRow(row(overrides))).toThrow(message)
   })
 
   it('names the data row that failed', () => {
-    expect(() => parsePerceptorRows(`clave\nX\n`)).toThrow(/^row 1: /)
+    const [header = ''] = perceptorCsv.split('\n')
+    expect(() => parsePerceptorRows(`${header}\n,,,X,,,,,,,\n`)).toThrow(
+      /^row 1: .*only A, G and L/,
+    )
+  })
+
+  it('refuses a row whose unquoted decimal commas shift the amounts', () => {
+    expect(() =>
+      parsePerceptorRows(
+        `${perceptorCsv}00000001R,PEREZ PEREZ JUAN,10,L,05,1500,50,200,00,,,,\n`,
+      ),
+    ).toThrow(/^row 4: .*13 values for 11 columns/)
+  })
+
+  it.each([
+    ['retencion', 'retenciones', /Missing: retencion\. Unknown.*retenciones/],
+    ['gastos', 'nif', /contrato\. Unknown or repeated: nif/],
+  ])('refuses a header with %s written %s', (from, to, message) => {
+    expect(() => parsePerceptorRows(perceptorCsv.replace(from, to))).toThrow(
+      message,
+    )
   })
 })
 
