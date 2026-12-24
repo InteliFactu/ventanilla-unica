@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-b6a3a924-5b75-4f09-b701-dcd2c087da70",
+  "title": "firmar xml breaks the signature of an invoice that is already signed and says nothing",
+  "state": "pending",
+  "category": "signing",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Location: src/signing/xades/signXmlFile.ts (the signXml call), src/signing/autoscript/signAutoScriptFacturae.ts. The Facturae profile (src/signing/xades/facturaeProfile.ts, contentC14nTransform: false) signs with the enveloped-signature transform alone, so its digest covers everything except its own ds:Signature. Any second signature added to the root changes that digest.",
+    "Failing input: a Facturae already signed with --politica facturae, then 'firmar xml --in signed.xml --out again.xml --politica facturae' (or with no --politica). The command ends well, writes the file and returns no note.",
+    "Evidence (synthetic invoice, throwaway key, xmlsec1 --verify): after the first signature, signature 1 is OK. After the second one, signature 1 is FAILED (REFERENCE) and signature 2 is OK, with both facturae and ninguna as the second policy. Two signatures without the policy verify both, because that profile carries the XPath filter that leaves other signatures out.",
+    "The input file stays intact because --out must differ. The damage is a double-signed invoice delivered with a broken issuer signature. src/face/validators/assertUnsignedFacturae.ts already refuses this case for face, and the comment in src/signing/autoscript/multisignAutoScript.ts says FacturaE admits a single signature.",
+    "Smallest next step: call assertUnsignedFacturae (moved beside the signing code) on the parsed document when the policy is facturae, in signXmlFile and signAutoScriptFacturae; then refuse an enveloped signature over a document whose existing enveloped reference has no XPath filter."
+  ],
+  "done_when": [
+    "firmar xml and the AutoScript FacturaE signature refuse a Facturae that already carries a signature, and firmar xml refuses (or warns about) any enveloped signature that a second one would invalidate; a test signs twice and checks it"
+  ]
+}

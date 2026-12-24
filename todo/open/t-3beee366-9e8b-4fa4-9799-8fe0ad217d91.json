@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-3beee366-9e8b-4fa4-9799-8fe0ad217d91",
+  "title": "firmar pdf writes a backslash before a comma in the signer's name",
+  "state": "pending",
+  "category": "signing",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Reproduced on 2026-12-24 with a throwaway certificate, CN 'EMPRESA EJEMPLO, S.L.': the visible stamp, the /Name entry of the signature and the JSON signer all show 'EMPRESA EJEMPLO\\, S.L.'. The signature itself is valid; the text shown to the reader is wrong, and a signed PDF cannot be corrected without signing again.",
+    "Smallest next step: undo the escapes (backslash plus character) in selectCommonName, and use the same helper in src/cli/commands/aeatPresentar111.ts:17-18, which reads the CN in the same way for its plan.",
+    "src/signing/pades/selectors/selectCommonName.ts:11-12 returns the CN line of Node's X509Certificate.subject as it is. Node escapes the RFC 2253 special characters in that text (src/signing/xades/formatters/formatDistinguishedName.ts:3 already says so), so a comma becomes backslash plus comma. It affects any certificate with a comma in the CN, for example a company name such as 'X, S.L.'."
+  ],
+  "done_when": [
+    "A certificate whose CN has a comma gives the plain name in the stamp, in /Name and in the signer field of the result, with a test that uses such a CN."
+  ]
+}
