@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-0c42b955-d4ff-4f63-affe-a7529e29b6fe",
+  "title": "registradores nota does not say an order exists when a step after the order fails",
+  "state": "pending",
+  "category": "registradores",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Evidence: src/registradores/nota/orderNota.ts:32-47 posts the payment choice, which creates the order, and then waitForOrder, the pago-orden request and the missing-checkout error throw without naming it. A retry creates a second order. Nothing is charged.",
+    "Smallest next step: wrap the steps after the pagar post with that sentence."
+  ],
+  "done_when": [
+    "a failure after the pagar post says an unpaid order may exist; a test covers a failing pago-orden"
+  ]
+}

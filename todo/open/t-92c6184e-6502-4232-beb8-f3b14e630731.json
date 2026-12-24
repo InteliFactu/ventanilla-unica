@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-92c6184e-6502-4232-beb8-f3b14e630731",
+  "title": "STA tabs read an error page as nothing there",
+  "state": "pending",
+  "category": "sta",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Evidence: src/sta/fetchers/fetchStaTab.ts:19-29 passes any answer to extractStaDatasets, which returns {} when there is no ds_ array. A script answering HTTP 500 to the tab request got empty expedientes, notifications and registrations with no error.",
+    "A tab without rows also omits its script, so the output cannot tell an outage from an empty list. Missing a notification costs its deadline.",
+    "Smallest next step: in fetchStaTab require status 200 and a <zones element before extracting."
+  ],
+  "done_when": [
+    "fetchStaTab throws when the answer is not HTTP 200 or is not a zones document; tests cover a 500 answer and an HTML page"
+  ]
+}

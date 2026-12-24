@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-dc7660eb-7e83-47b6-bc2e-56747c64f9c7",
+  "title": "STA datos-contacto says there is nothing to confirm when the certificate login failed",
+  "state": "pending",
+  "category": "sta",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Evidence: src/sta/contact/confirmStaContactData.ts:26-35 returns 'asks for no contact data: nothing to confirm' whenever the landing URL is not the gate, without the CarpetaPrivate/Logout check that openStaSession makes. A script answering a login error page got that message and no error. Affects caceres and oargt datos-contacto.",
+    "Smallest next step: throw when landing.text lacks CarpetaPrivate/Logout and the URL is not the gate."
+  ],
+  "done_when": [
+    "confirmStaContactData throws when the landing page is neither the contact gate nor an open session; a test covers an error page"
+  ]
+}

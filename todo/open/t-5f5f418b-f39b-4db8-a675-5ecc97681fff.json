@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-5f5f418b-f39b-4db8-a675-5ecc97681fff",
+  "title": "tgss deuda reports no debt for any refusal the portal gives",
+  "state": "pending",
+  "category": "tgss",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Evidence: src/tgss/debt/emitDebtReport.ts:23-25 maps every outcome with issued: false to hasDebt: false. src/tgss/prosa/fetchers/driveProsaEmission.ts returns issued: false for an entry screen without tipoEjecucion (lines 41-45), for any ERROR message (57-58) and for any message without a document (59-61). A script with a fake client that answered an ERROR screen got hasDebt: false.",
+    "Effect: a refusal such as a service error reads as a clean debt position; only the message field differs.",
+    "Smallest next step: accept only the known no-debt message (NO SE HA ENCONTRADO DEUDA) as hasDebt: false in emitDebtReport and throw otherwise."
+  ],
+  "done_when": [
+    "emitDebtReport returns hasDebt: false only for the portal's no-debt message and throws with the portal's message for any other refusal; a test covers an error screen"
+  ]
+}

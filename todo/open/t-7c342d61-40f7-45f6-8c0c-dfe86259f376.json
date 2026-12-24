@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-7c342d61-40f7-45f6-8c0c-dfe86259f376",
+  "title": "dehu comparecer reports accepted: false when the acceptance was sent but its answer was lost",
+  "state": "pending",
+  "category": "dehu",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Evidence: src/dehu/appearance/attemptAppearance.ts:19-33 catches every error, including a timeout or dropped connection of the POST in src/dehu/appearance/acceptOneNotification.ts:24-28, and returns accepted: false with the bare error. The POST is the legal act (fetchers/postNotificationAcceptance.ts), so the server may have applied it.",
+    "Effect: the holder reads that the notification was not accepted while its deadlines may be running.",
+    "Smallest next step: catch around postNotificationAcceptance only, and return an outcome that says the acceptance may have been applied."
+  ],
+  "done_when": [
+    "a failure of the acceptance POST after it was sent is reported as unknown, with an instruction to check dehu list --state all; a failure after a 200 keeps accepted: true; tests cover both"
+  ]
+}

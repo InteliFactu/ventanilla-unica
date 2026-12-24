@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-c960e63d-6d68-4f21-809f-b69b1e384229",
+  "title": "junta alta-terceros and carpeta-completar lose the outcome when the signature post or the save after it fails",
+  "state": "pending",
+  "category": "gobex",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Evidence: src/gobex/filing/submitCarpetaApplication.ts:35-45. postCarpetaSignature is the filing; a timeout throws a bare error without the draft number. If writeCarpetaEvidence then fails, the response that holds the registration number is discarded.",
+    "Effect: a retry creates a new draft and files a second application; nothing looks for the first one.",
+    "Smallest next step: catch around the post with 'draft N may have been registered, check junta registros', and report a failed save as a note."
+  ],
+  "done_when": [
+    "a failure of the signature post names the draft and says it may be registered; a failed save still returns the registration number; tests cover both"
+  ]
+}

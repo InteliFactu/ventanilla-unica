@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-251e4d99-d6c9-473d-a4f8-2898fadad7a2",
+  "title": "A failed Carpeta Ciudadana list page silently cuts debts, payments, fees and notifications",
+  "state": "pending",
+  "category": "gobex",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Evidence: src/gobex/fetchers/collectScrollerRows.ts:22-26 treats a page with no new rows as the end, and src/gobex/fetchers/fetchScrollerPage.ts:22-33 returns any answer. A script with page 2 answering 500 got only the rows of page 1 and no error. A page past the end repeats page 1, so a valid answer always carries rows.",
+    "Affects junta deudas and the other paged Carpeta lists; carpeta-notificaciones undercounts pending, and findCarpetaNotification says a notification is not there.",
+    "Smallest next step: check the status in fetchScrollerPage and separate no rows at all from no new rows."
+  ],
+  "done_when": [
+    "fetchScrollerPage throws on a status other than 200 and the walkers throw on a page without grid rows; tests cover a 500 and an expired-session page on page 2"
+  ]
+}

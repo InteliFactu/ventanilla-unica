@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-4bc29416-f6fd-4898-8db9-a76ddccbd568",
+  "title": "Justicia commands read an error page as no expedientes, no documents or a valid PDF",
+  "state": "pending",
+  "category": "justicia",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Evidence: src/justicia/expedientes/listJusticiaExpedientes.ts:13-18 checks only the status, so a 200 maintenance or changed page gives expedientes: []; a script confirmed it. src/justicia/documents/fetchers/fetchDocumentTree.ts:22 turns a 200 JSON answer without tree into an empty list. src/justicia/documents/fetchers/fetchVisorDocument.ts:48-52 checks only the status, so an HTML page is saved as .pdf and reported with its path and size; a script confirmed it.",
+    "Effect: a holder with an open court case is told there is none, or keeps a file that is not the document.",
+    "Not verified: how the visor answers an expired session. The missing checks do not depend on it.",
+    "Smallest next step: add the %PDF- check first, where the per-document error handling already exists."
+  ],
+  "done_when": [
+    "expedientes needs a marker of the list page or its empty notice, the document tree throws without a tree array, and a .pdf download must start with %PDF-; tests cover each"
+  ]
+}

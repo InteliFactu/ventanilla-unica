@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-b08fce2e-d4e2-4ab1-8c54-693b3ae9f665",
+  "title": "reg presentar does not say the entry is filed or may be filed when the signature answer or a later read fails",
+  "state": "pending",
+  "category": "reg",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Evidence: src/reg/filing/fileRegEntry.ts:33-44 calls fetchRegistryReport with no catch after submitRegFiling signed the entry, so a dropped connection or a failed document download ends in a bare transport error. src/reg/filing/submitRegFiling.ts:42-47 lets a timeout of registry/signCertificate through without the uuid. A script with a fake client got 'socket hang up' in both cases after one signed POST.",
+    "Effect: a user who retries files a second entry with legal effect. The command has not run live yet (see the task on the first signAutoScript consumer), so fix this before that run.",
+    "Smallest next step: catch around the signCertificate call with created.uuid, and catch around fetchRegistryReport."
+  ],
+  "done_when": [
+    "a lost answer to signCertificate throws with the uuid and says to check reg registros before a retry; a failure of the read or save after it returns executed: true with the uuid and a note; tests cover both"
+  ]
+}

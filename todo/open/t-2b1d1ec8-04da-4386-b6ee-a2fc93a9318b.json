@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-2b1d1ec8-04da-4386-b6ee-a2fc93a9318b",
+  "title": "junta carpeta-expedientes accepts a reversed or impossible date range",
+  "state": "pending",
+  "category": "gobex",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Evidence: src/gobex/mappers/slashDateWindows.ts:16-18 gives no windows when desde is after hasta, so the command answers an empty list with exit 0. src/gobex/mappers/parseSlashDate.ts:5-7 checks only the day after the rollover, so 15/13/2025 is searched as 15/01/2026 while the output repeats the typed range. Both reproduced with a script.",
+    "Smallest next step: compare the month too, and throw when desde is after hasta."
+  ],
+  "done_when": [
+    "a reversed range and a month above 12 are refused; tests cover both"
+  ]
+}

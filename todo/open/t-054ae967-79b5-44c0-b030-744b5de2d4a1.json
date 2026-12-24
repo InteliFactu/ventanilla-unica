@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-054ae967-79b5-44c0-b030-744b5de2d4a1",
+  "title": "registradores comparecer loses the may-have-been-accepted warning when the connection fails",
+  "state": "pending",
+  "category": "registradores",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Evidence: src/registradores/notifications/acceptNotification.ts:24-34 passes the warning to parseSedeJson, which runs only when an answer arrives; a rejected client.request throws its bare error. Reproduced with a fake client. In src/registradores/notifications/confirmAppearance.ts:13-24 a failure of fetchNotifications or downloadNotificationFiles after the acceptance is also a bare error.",
+    "Smallest next step: wrap the POST, and the steps after it, with the wording the parse error already uses."
+  ],
+  "done_when": [
+    "a timeout or dropped connection of the acceptance POST, or a failure of the listing or download after it, says the notification may be accepted or was accepted; tests cover each"
+  ]
+}

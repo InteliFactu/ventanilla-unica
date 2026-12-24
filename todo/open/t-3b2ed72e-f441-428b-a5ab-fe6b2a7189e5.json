@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-3b2ed72e-f441-428b-a5ab-fe6b2a7189e5",
+  "title": "junta carpeta-completar does not declare three options it needs",
+  "state": "pending",
+  "category": "gobex",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Evidence: src/cli/commands/juntaCarpetaCompletar.ts:13 declares correo, out and telefono as required, but lines 15-26 throw without comunidad, provincia and municipio, and the message names only the options already given. README.md:144 and README.es.md:164 show the three as optional.",
+    "Smallest next step: add the three to required and correct the message and both tables."
+  ],
+  "done_when": [
+    "comunidad, provincia and municipio are in required, in the error text and without brackets in both READMEs"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-2cfbf423-3fb5-4791-a2b5-3598e45d1963",
+  "title": "Re-issued TGSS and SEPE certificates overwrite earlier ones in the same --out",
+  "state": "pending",
+  "category": "certificates",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Evidence: src/tgss/autonomousActivities/readAutonomousActivities.ts:37 always writes the same name (actividades, autonomo), so two holders also share it; src/tgss/certificates/emitUpToDateCertificate.ts:43 uses only the kind and the NIF; src/sepe/certificates/writeSituationCertificatePdf.ts:9-14 always writes sepe-certificado-situacion.pdf.",
+    "Effect: yesterday's certificate, with its own date and verification code, is lost when a new one is requested into the same directory.",
+    "Smallest next step: add the NIF and the day to the names and write with flag wx."
+  ],
+  "done_when": [
+    "a certificate PDF never replaces an existing file: the name carries the date or the write refuses to overwrite; tests cover a second run"
+  ]
+}

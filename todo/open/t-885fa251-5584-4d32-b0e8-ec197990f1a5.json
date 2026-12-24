@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-885fa251-5584-4d32-b0e8-ec197990f1a5",
+  "title": "STA datos-contacto says it saves the new e-mail while it confirms the data already held",
+  "state": "pending",
+  "category": "sta",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Evidence: src/sta/contact/confirmStaContactData.ts:36-39 always plans 'Save contact data ... e-mail X', but src/sta/contact/staContactBody.ts:25-27 sends the e-mail and phone only for the PERSCONTACT_ADD button. When the sede already holds data, the gate offers PERSCONTACT_YES and the run confirms the old data, then returns executed: true with the same plan. The README row of oargt datos-contacto documents the behavior; the plan and the caceres row do not.",
+    "Effect: the holder believes notices will reach the new address.",
+    "Smallest next step: build the plan from parseGateButtons(landing.text), and say that --correo and --telefono are not used when only the yes button is offered."
+  ],
+  "done_when": [
+    "the plan and the result name the action the gate offers: save the given data, or confirm the data the sede already holds; a test covers a gate that offers only the yes button"
+  ]
+}
