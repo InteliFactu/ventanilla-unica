@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-c9a39d55-4a76-4330-92de-b26b6da2d22e",
   "title": "junta and caceres registry filings do not say the entry may exist when the last answer is lost",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Evidence: src/sta/registry/submitRegistryEntry.ts:59-64 sends the registration and lets every failure through. In src/sta/registry/fetchers/saveRegistryRequest.ts:29-35 a timeout is a bare error, a non-JSON 200 a SyntaxError, and an empty body becomes {}, which src/sta/registry/mappers/mapRegistryAnswer.ts:22-24 turns into 'the registry did not register the request', a claim the tool cannot support. src/sta/relec/submitRelecFiling.ts:24 has the same gap for a timeout; its non-200 and missing-CSV errors already say to check caceres registros.",
     "Affects junta presentar, junta aportar, caceres aportar and caceres tramite. A user who retries files twice.",

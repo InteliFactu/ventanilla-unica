@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-4572a23c-3c2e-4cfd-bc4b-cc9a0579df34",
   "title": "registradores alta-abonado reports a refused or failed sign-up as executed",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Evidence: src/registradores/abonado/submitSignup.ts:20-35 returns whatever the sede answers, without a status check, and src/registradores/abonado/requestAbonadoAlta.ts:43-52 always returns executed: true. A script answering HTTP 500 got a receipt with status 500 and no error.",
     "The receipt carries the page text, so a person can see the refusal, but the exit code and executed say it worked.",

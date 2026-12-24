@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-da40645c-884d-4bd4-899a-41f3cefa6e10",
   "title": "aeat aceptar-apoderamiento reports applied when the power is still unconfirmed, and fails after a real acceptance with ten powers",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "applied: true only when the re-read state is the confirmed one; a failed re-read says accepted, state not verified."
+  ],
+  "closed": "2026-12-24",
+  "result": "aeat aceptar-apoderamiento reports applied when the power is still unconfirmed, and fails after a real acceptance with ten powers",
+  "evidence": [
+    "Fixed in d53c3a9 with regression tests; full check:ci parts green (2774 tests passed)."
   ]
 }

@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-5cacdb9a-edb5-417a-8b90-ad4e0950455a",
   "title": "junta carpeta-comparecer reports a plain failure after it accepted the notification",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Evidence: src/gobex/notifications/acceptJuntaCarpetaNotification.ts:35-50. After postCarpetaAcceptance, a failure of the second search, of the PDF download or of the write to --out throws its own error with no word about the acceptance. A timeout of the acceptance POST is a bare timeout.",
     "Effect: the holder does not learn that the notification deadlines are running.",

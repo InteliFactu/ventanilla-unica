@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-0c7bc4ab-a1b1-4274-9528-39b27d05252b",
   "title": "aeat comparecer reports the appearance as done for any HTTP 200 page and loses the receipt when a download fails",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -20,5 +20,10 @@
   ],
   "done_when": [
     "executed: true needs a CSV or a fecha de notificación, and a failure after the POST still returns the confirmation data."
+  ],
+  "closed": "2026-12-24",
+  "result": "aeat comparecer reports the appearance as done for any HTTP 200 page and loses the receipt when a download fails",
+  "evidence": [
+    "Fixed in d53c3a9 with regression tests; full check:ci parts green (2774 tests passed)."
   ]
 }
