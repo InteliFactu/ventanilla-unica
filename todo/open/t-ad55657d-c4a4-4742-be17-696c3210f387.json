@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-ad55657d-c4a4-4742-be17-696c3210f387",
+  "title": "aeat comparecer and presentar232 send names with Ñ or accents in UTF-8 to forms that read ISO-8859-1",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "src/aeat/appearance/fetchers/postAppearance.ts:18-23 passes the holder name through form:, and src/http/performRequest.ts encodes form: with URLSearchParams, always UTF-8. The same function and fetchSignatureScreen.ts read that page as ISO-8859-15.",
+    "Reproduced with a fake client and a synthetic name: the command sends FIRNOMBRE=NU%C3%91EZ, a browser on an ISO-8859-15 page sends NU%D1EZ. What the AEAT stores was not observed. Two sibling commands already avoid this for the same field: informativeWithdrawal/fetchers/postWithdrawal.ts encodes Latin-1 and deferralRequest/mappers/foldToAscii.ts drops accents.",
+    "src/aeat/model232/fetchers/fill232.ts:20-22 and 47-58 type the declarant and operation names through selfAssessmentDraft/fetchers/postDraftEvent.ts:19, which sends JSON.stringify output without a charset. taxAddress/mappers/asciiJson.ts records that the 036 zkau decodes the body as Latin-1. If the 232 one does the same, verify232Dialog refuses every return with such a name.",
+    "Same pattern, page charset not visible in the code: selfAssessmentDraft/fetchers/identifyCensusHolder.ts:19-26 and powers/acceptance/fetchers/postPowerSignature.ts:17-23.",
+    "Smallest next step: post the appearance with encodeLatin1Form and use asciiJson in postDraftEvent."
+  ],
+  "done_when": [
+    "aeat comparecer posts FIRNOMBRE in the page's charset, the 232 events are sent as ASCII-escaped JSON like the 036, and a test with an accented synthetic name covers each."
+  ]
+}
