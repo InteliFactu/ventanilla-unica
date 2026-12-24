@@ -32,7 +32,7 @@ describe('calendarioFiscal', () => {
 
   it('refuses a year that was not verified', async () => {
     await expect(
-      calendarioFiscal.run(client, { ejercicio: '2027' }),
+      calendarioFiscal.run(client, { ejercicio: '2028' }),
     ).rejects.toThrow(/not verified against the AEAT/)
   })
 })

@@ -31,6 +31,9 @@ export const readFiscalCalendar = (
   }
   return {
     ejercicio: calendar.year,
+    ...(calendar.coverage === undefined
+      ? {}
+      : { cobertura: calendar.coverage }),
     aplazamiento: rolloverRule,
     fuentes: calendar.sources,
     plazos,

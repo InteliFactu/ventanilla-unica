@@ -433,9 +433,13 @@ All notable changes to this project are documented here. The format follows
 - `dehu verificar-email` says the code was accepted when the contact cannot be
   read back.
 - The 2026 calendar gives 2 November as the last direct-debit day of modelo 102.
+- `tgss aplazamiento` and `tgss adjuntar` say in their help that they only plan.
 
 ### Added
 
+- `calendario fiscal --ejercicio 2027` answers the fourth quarter of 2026 for
+  modelos 303, 130, 111 and 115; `cobertura` says what a partly verified year
+  covers.
 - `aeat contacto --nif <NIF>`: reads the avisos channels (mobile, e-mail, state)
   from `TOAG-JDIT/Detalle` and the domicilio fiscal and de notificación from
   `BUGC-JDIT/MdcAcceso`, refusing pages that do not name the holder.

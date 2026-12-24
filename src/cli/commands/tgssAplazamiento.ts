@@ -7,7 +7,7 @@ export const tgssAplazamiento: Command = {
   portal: 'tgss',
   action: 'aplazamiento',
   description:
-    'Plan an aplazamiento of Seguridad Social debt (XV207A01) with a guarantee exemption and the SEPA mandate PDF; --confirmar si to submit',
+    'Plan an aplazamiento of Seguridad Social debt (XV207A01) with a guarantee exemption and the SEPA mandate PDF; plan only, --confirmar si is refused',
   options: ['nif', 'plazos', 'garantia', 'documento'],
   effect: 'write',
   nifFromCertificate: true,

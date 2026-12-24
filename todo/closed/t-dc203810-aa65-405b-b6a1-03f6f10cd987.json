@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-dc203810-aa65-405b-b6a1-03f6f10cd987",
   "title": "Roll out test-quality 0.8.0 here once the checkout is clean",
-  "state": "blocked",
+  "state": "done",
   "category": "dependencies",
   "type": "chore",
   "priority": "normal",
@@ -17,5 +17,10 @@
   ],
   "done_when": [
     "@syntopica/test-quality 0.8.0 on origin/main with codeality-test check free of node-project-dom-setup"
+  ],
+  "closed": "2026-12-24",
+  "result": "Roll out test-quality 0.8.0 here once the checkout is clean",
+  "evidence": [
+    "bcf3a6c installs @syntopica/test-quality ^0.9.0, past the 0.8.0 asked for; pnpm test:audit on 2026-12-24 reports no findings."
   ]
 }

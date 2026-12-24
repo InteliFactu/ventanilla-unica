@@ -34,6 +34,29 @@ describe('readFiscalCalendar', () => {
     expect(entry?.domiciliacion?.hasta).toBe('2026-01-27')
   })
 
+  it('says which part of a year is verified', () => {
+    const calendar = readFiscalCalendar({ ejercicio: 2027 })
+    expect(calendar.cobertura).toContain('only the fourth quarter of 2026')
+    expect(
+      calendar.plazos.map((entry) => [
+        entry.modelo,
+        entry.domiciliacion?.hasta,
+        entry.presentacion.hasta,
+      ]),
+    ).toEqual(
+      expect.arrayContaining([
+        ['111', '2027-01-15', '2027-01-20'],
+        ['115', '2027-01-15', '2027-01-20'],
+        ['130', '2027-01-27', '2027-02-01'],
+        ['303', '2027-01-27', '2027-02-01'],
+      ]),
+    )
+    expect(calendar.plazos).toHaveLength(4)
+    expect(readFiscalCalendar({ ejercicio: 2026 })).not.toHaveProperty(
+      'cobertura',
+    )
+  })
+
   it('leaves out the direct debit of a modelo that carries no payment', () => {
     const [entry] = readFiscalCalendar({
       ejercicio: 2026,
@@ -65,7 +88,7 @@ describe('readFiscalCalendar', () => {
 
   it('refuses a year that was not verified', () => {
     expect(() => readFiscalCalendar({ ejercicio: 2024 })).toThrow(
-      'the 2024 calendar is not verified against the AEAT; verified years: 2025, 2026',
+      'the 2024 calendar is not verified against the AEAT; verified years: 2025, 2026, 2027',
     )
   })
 

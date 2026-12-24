@@ -7,7 +7,7 @@ export const tgssAdjuntar: Command = {
   portal: 'tgss',
   action: 'adjuntar',
   description:
-    'Plan attaching a PDF to a Seguridad Social expediente (CEUS, tipo 1006/1010/1008); --confirmar si to submit',
+    'Plan attaching a PDF to a Seguridad Social expediente (CEUS, tipo 1006/1010/1008); plan only, --confirmar si is refused',
   options: ['expediente', 'documento', 'tipo'],
   effect: 'write',
   required: ['documento', 'expediente', 'tipo'],

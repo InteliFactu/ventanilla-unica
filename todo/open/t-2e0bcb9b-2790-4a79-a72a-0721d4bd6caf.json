@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-2e0bcb9b-2790-4a79-a72a-0721d4bd6caf",
   "title": "Add the 2027 deadlines to calendario fiscal",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "feature",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Input: calendario fiscal --ejercicio 2027 --modelo 303. Result: error, the 2027 calendar is not verified against the AEAT. The 2026 calendar does not list the fourth quarter of 2026 either, because it is filed in January 2027, so from now on the command cannot answer the next deadline of any quarterly return.",
     "Evidence: src/tools/calendar/verifiedCalendars.ts lists 2025 and 2026 only. The AEAT 2027 page exists (same address as the 2026 one in calendar2026.ts, with 2027 in place of 2026; read on 2026-12-24). It gives, for the fourth quarter of 2026: 111 and 115 from 1 to 20 January, direct debit until 15 January; 303 and 130 from 1 January to 1 February, direct debit until 27 January.",
