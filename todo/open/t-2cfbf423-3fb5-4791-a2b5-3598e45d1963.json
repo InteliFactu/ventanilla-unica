@@ -3,7 +3,7 @@
   "id": "t-2cfbf423-3fb5-4791-a2b5-3598e45d1963",
   "title": "Re-issued TGSS and SEPE certificates overwrite earlier ones in the same --out",
   "state": "pending",
-  "category": "certificates",
+  "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",

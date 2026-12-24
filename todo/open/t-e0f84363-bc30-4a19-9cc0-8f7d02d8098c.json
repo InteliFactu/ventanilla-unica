@@ -3,7 +3,7 @@
   "id": "t-e0f84363-bc30-4a19-9cc0-8f7d02d8098c",
   "title": "rolece solicitud loses the filing outcome when the signed post fails, and a same-day retry cannot save the acknowledgement page",
   "state": "pending",
-  "category": "rolece",
+  "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",

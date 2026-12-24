@@ -3,7 +3,7 @@
   "id": "t-dcb2951c-f3d4-48ee-a078-0dddcb684e08",
   "title": "DEHU contact e-mail changes do not say the change was sent when the check after it fails, and a removal does not check the other addresses",
   "state": "pending",
-  "category": "dehu",
+  "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",

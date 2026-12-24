@@ -3,7 +3,7 @@
   "id": "t-7c342d61-40f7-45f6-8c0c-dfe86259f376",
   "title": "dehu comparecer reports accepted: false when the acceptance was sent but its answer was lost",
   "state": "pending",
-  "category": "dehu",
+  "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",

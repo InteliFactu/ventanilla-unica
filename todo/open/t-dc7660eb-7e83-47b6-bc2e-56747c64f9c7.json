@@ -3,7 +3,7 @@
   "id": "t-dc7660eb-7e83-47b6-bc2e-56747c64f9c7",
   "title": "STA datos-contacto says there is nothing to confirm when the certificate login failed",
   "state": "pending",
-  "category": "sta",
+  "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",

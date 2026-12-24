@@ -3,7 +3,7 @@
   "id": "t-0c42b955-d4ff-4f63-affe-a7529e29b6fe",
   "title": "registradores nota does not say an order exists when a step after the order fails",
   "state": "pending",
-  "category": "registradores",
+  "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",

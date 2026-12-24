@@ -3,7 +3,7 @@
   "id": "t-b1b2b128-a39f-44c5-873f-eb601ee7b00c",
   "title": "Names with ç, ã, à and similar letters are read and posted as HTML entities",
   "state": "pending",
-  "category": "http",
+  "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",

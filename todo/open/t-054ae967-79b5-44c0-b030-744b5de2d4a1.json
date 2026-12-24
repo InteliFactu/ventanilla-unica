@@ -3,7 +3,7 @@
   "id": "t-054ae967-79b5-44c0-b030-744b5de2d4a1",
   "title": "registradores comparecer loses the may-have-been-accepted warning when the connection fails",
   "state": "pending",
-  "category": "registradores",
+  "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",

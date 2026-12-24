@@ -3,7 +3,7 @@
   "id": "t-8e0b9946-6d0e-44ea-90cc-86980ffaa855",
   "title": "registradores cargar-cartera reads any wallet service error as no wallet",
   "state": "pending",
-  "category": "registradores",
+  "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",

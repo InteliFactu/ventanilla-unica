@@ -3,7 +3,7 @@
   "id": "t-ba741142-08c9-4167-abf6-817863042863",
   "title": "dgt sanciones and vehiculos read an error page as empty details",
   "state": "pending",
-  "category": "dgt",
+  "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",

@@ -3,7 +3,7 @@
   "id": "t-3b2ed72e-f441-428b-a5ab-fe6b2a7189e5",
   "title": "junta carpeta-completar does not declare three options it needs",
   "state": "pending",
-  "category": "gobex",
+  "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",

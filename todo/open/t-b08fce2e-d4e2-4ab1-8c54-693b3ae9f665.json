@@ -3,7 +3,7 @@
   "id": "t-b08fce2e-d4e2-4ab1-8c54-693b3ae9f665",
   "title": "reg presentar does not say the entry is filed or may be filed when the signature answer or a later read fails",
   "state": "pending",
-  "category": "reg",
+  "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",

@@ -3,7 +3,7 @@
   "id": "t-c9a39d55-4a76-4330-92de-b26b6da2d22e",
   "title": "junta and caceres registry filings do not say the entry may exist when the last answer is lost",
   "state": "pending",
-  "category": "sta",
+  "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",

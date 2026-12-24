@@ -3,7 +3,7 @@
   "id": "t-17837dbd-d658-47bc-8245-1415cde57e53",
   "title": "carpeta registros --hasta alone is refused for a date older than 30 days",
   "state": "pending",
-  "category": "carpeta",
+  "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",

@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-d5ae8e81-498f-433e-9232-3dbfbd0f2419",
+  "title": "aeat baja and actividades accept an impossible --fecha and the AEAT form can hold another date",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "src/aeat/deregistration/validators/deregistrationProblems.ts:15 and src/aeat/activities/validators/activitiesProblems.ts:12 only check the DD/MM/YYYY shape. Proved with a one-file script on 2026-12-24: --fecha 31/02/2026 and 12/31/2026 (month and day swapped) give no problem, and src/aeat/deregistration/mappers/zkDateValue.ts:6 sends 2026.2.31.12.0.0.0 and 2026.31.12.12.0.0.0.",
+    "ZK reads that value with a SimpleDateFormat left at its default lenient mode (public source, org.zkoss.json.JSONs j2d), so by the Java documentation it becomes 3 March 2026 and 12 July 2028. The plan and the action text still print the date typed. Not run against the AEAT: its own validation may refuse a far future date, but 3 March looks valid. With --confirmar si the 036 is then filed with a date nobody asked for.",
+    "Smallest next step: share one real-date check between both validators. zkMadridDate.ts in model232 rolls an impossible date the same way, but its dates come from the AEAT file."
+  ],
+  "done_when": [
+    "An impossible calendar date in --fecha is a problem in the plan of both commands and no request is sent; a test covers 31/02/2026 and 12/31/2026"
+  ]
+}

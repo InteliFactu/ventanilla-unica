@@ -3,7 +3,7 @@
   "id": "t-779baae4-ad7a-4a07-b33c-c444228b812e",
   "title": "STA commands say the tool cannot confirm contact data, but caceres and oargt datos-contacto do it",
   "state": "pending",
-  "category": "sta",
+  "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",

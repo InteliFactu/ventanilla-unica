@@ -3,7 +3,7 @@
   "id": "t-316f8dda-b42a-4cf9-97e8-6638ffab14ba",
   "title": "caceres certificado-padron issues the certificate and discards it without --out",
   "state": "pending",
-  "category": "sta",
+  "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",

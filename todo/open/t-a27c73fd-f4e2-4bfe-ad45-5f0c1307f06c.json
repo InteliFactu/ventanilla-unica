@@ -3,7 +3,7 @@
   "id": "t-a27c73fd-f4e2-4bfe-ad45-5f0c1307f06c",
   "title": "DEHU realized notifications and communications read an error answer as none",
   "state": "pending",
-  "category": "dehu",
+  "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",

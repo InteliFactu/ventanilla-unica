@@ -3,7 +3,7 @@
   "id": "t-2b1d1ec8-04da-4386-b6ee-a2fc93a9318b",
   "title": "junta carpeta-expedientes accepts a reversed or impossible date range",
   "state": "pending",
-  "category": "gobex",
+  "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",

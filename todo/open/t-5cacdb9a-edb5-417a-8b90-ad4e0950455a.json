@@ -3,7 +3,7 @@
   "id": "t-5cacdb9a-edb5-417a-8b90-ad4e0950455a",
   "title": "junta carpeta-comparecer reports a plain failure after it accepted the notification",
   "state": "pending",
-  "category": "gobex",
+  "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",

@@ -3,7 +3,7 @@
   "id": "t-4bc29416-f6fd-4898-8db9-a76ddccbd568",
   "title": "Justicia commands read an error page as no expedientes, no documents or a valid PDF",
   "state": "pending",
-  "category": "justicia",
+  "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",

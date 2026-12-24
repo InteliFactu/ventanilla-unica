@@ -3,7 +3,7 @@
   "id": "t-885fa251-5584-4d32-b0e8-ec197990f1a5",
   "title": "STA datos-contacto says it saves the new e-mail while it confirms the data already held",
   "state": "pending",
-  "category": "sta",
+  "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",

@@ -3,7 +3,7 @@
   "id": "t-251e4d99-d6c9-473d-a4f8-2898fadad7a2",
   "title": "A failed Carpeta Ciudadana list page silently cuts debts, payments, fees and notifications",
   "state": "pending",
-  "category": "gobex",
+  "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",

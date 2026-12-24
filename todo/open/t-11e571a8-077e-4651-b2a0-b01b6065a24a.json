@@ -3,7 +3,7 @@
   "id": "t-11e571a8-077e-4651-b2a0-b01b6065a24a",
   "title": "dehu comunicaciones --out ignores --nif and downloads every holder's documents",
   "state": "pending",
-  "category": "dehu",
+  "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",

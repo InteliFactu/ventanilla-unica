@@ -3,7 +3,7 @@
   "id": "t-92c6184e-6502-4232-beb8-f3b14e630731",
   "title": "STA tabs read an error page as nothing there",
   "state": "pending",
-  "category": "sta",
+  "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",
