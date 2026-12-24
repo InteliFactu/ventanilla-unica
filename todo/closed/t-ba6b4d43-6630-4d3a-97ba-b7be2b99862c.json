@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-ba6b4d43-6630-4d3a-97ba-b7be2b99862c",
   "title": "CI fails: baseline-audit reports unwaived advisories in dev dependencies",
-  "state": "pending",
+  "state": "done",
   "category": "tooling",
   "type": "bug",
   "priority": "high",
@@ -10,5 +10,10 @@
   "created": "2026-12-16",
   "notes": [
     "2026-12-16: every finished CI run on main since at least 2026-12-10 failed. The last one stops at baseline-audit: cross-spawn, semver and vite, all through eslint and vitest packages. Next: update the lockfile to cross-spawn 7.1.1, semver 7.8.6 and 6.3.2, and vite 8.3.7, then confirm a green run."
+  ],
+  "closed": "2026-12-24",
+  "result": "CI fails: baseline-audit reports unwaived advisories in dev dependencies",
+  "evidence": [
+    "CI run 51528476743 on main (4afae1b) finished green: bd68ee5 cleared the advisories in the lockfile and 4afae1b fixed the actionlint pin comment that the workflow security step rejected."
   ]
 }
