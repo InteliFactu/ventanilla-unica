@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-f8c44e76-2db4-443f-a799-fdf64a81ca7f",
   "title": "aeat solicitar-aplazamiento reports a refused request as executed",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "src/aeat/deferralRequest/requestAeatDeferral.ts:35-44 and fetchers/postDeferralRequest.ts:19-23 check only for HTTP 200. Reproduced with a fake 200 page 'Errores detectados: la solicitud NO ha sido presentada': executed: true.",
     "The debt then runs into the enforcement period while the user believes a deferral is pending.",

@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-ac895c5f-816f-4cfd-9867-ddeff65578d5",
   "title": "aeat aportar and escrito report a refusal after the signature as filed",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "src/aeat/documentFiling/fileDocumentsWithCsv.ts:45-50 and fileProcedureWriting.ts:49-54 return executed: true with whatever saveFilingReceipt.ts:18 reads, and nothing runs readFilingAlert on the answer to the signature POST.",
     "Reproduced with a fake 200 answer holding <div id='idDivAlertas'>El plazo ... está cerrado</div>: executed: true, receipt {}. parsers/readFilingAlert.ts:3-7 documents that the registry refuses 'always with a 200'.",
