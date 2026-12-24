@@ -9,9 +9,9 @@
   "kind": "task",
   "created": "2026-12-24",
   "notes": [
-    "src/signing/xades/fixtures/hasXmlsec.ts:5 looks for xmlsec1 in two paths and 18 test declarations use it.skipIf(!hasXmlsec) when it is not there. Neither .github/workflows/ci.yml:44 nor .github/workflows/publish.yml installs it before check:ci. The CI run of 2026-12-24 06:43 UTC on main passed with 28 tests skipped, all in the ten files that use hasXmlsec; countersignXadesSignature.test.ts was skipped whole.",
     "Result: a change that makes firmar xml or the FACe requests produce signatures that do not verify can pass CI and be published, unless it was also run on a machine that has xmlsec1. README.md:555 says those examples are verified in the test suite. The skip is only visible in the test summary.",
-    "Smallest next step: install xmlsec1 with apt-get before check:ci in both workflows, and make hasXmlsec throw when the CI variable is set and the binary is missing."
+    "Smallest next step: install xmlsec1 with apt-get before check:ci in both workflows, and make hasXmlsec throw when the CI variable is set and the binary is missing.",
+    "src/signing/xades/fixtures/hasXmlsec.ts:5 looks for xmlsec1 in two paths and 17 test declarations use it.skipIf(!hasXmlsec) when it is not there. Neither .github/workflows/ci.yml:43 nor .github/workflows/publish.yml:40 installs it before check:ci. The CI run of 2026-12-24 06:43 UTC on main passed with 28 tests skipped, all in the ten files that use hasXmlsec; countersignXadesSignature.test.ts was skipped whole."
   ],
   "done_when": [
     "The CI verify job and the publish gate run the xmlsec1 tests with none skipped, and a missing xmlsec1 fails the run in CI"
