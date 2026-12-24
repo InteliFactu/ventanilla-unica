@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-a2941f77-dd05-4b89-93ea-f7e1b950bf19",
   "title": "Add fast-check property tests to the fixed-width tax files",
-  "state": "in_progress",
+  "state": "done",
   "category": "testing",
   "type": "untriaged",
   "priority": "normal",
@@ -17,5 +17,10 @@
   ],
   "done_when": [
     "Property tests prove, over random values, that every built record has the exact length of its schema, that values which do not fit are rejected instead of truncated, and that every built file passes its own validator."
+  ],
+  "closed": "2026-12-24",
+  "result": "Add fast-check property tests to the fixed-width tax files",
+  "evidence": [
+    "Property tests with fast-check cover the fixed-width builder and validator, the name normaliser, the modelo 111 file round trip, modelo 303 page amounts, and modelo 190 amounts and CSV lines. Eight deliberate faults in the production code were each caught. They found one defect, now fixed: modelo 190 read 1.5,00 as 15,00. Full gate: 2978 passed, 29 skipped (no xmlsec1 on that server)."
   ]
 }

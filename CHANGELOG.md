@@ -231,6 +231,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- `aeat modelo190` refuses a CSV amount whose dots do not group the thousands,
+  such as `1.5,00`, instead of reading it as 15,00.
 - `aeat presentar-autoliquidacion`, `aeat presentar-declaracion` and the forms
   of the 111, 200 and 232 reported the declaration as filed whatever the AEAT
   answered to the send, an HTTP 500 included. Now only a justificante number, a
