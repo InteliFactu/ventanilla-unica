@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-73427dd3-eda0-4731-886b-7f003ef80e10",
   "title": "aeat: request a fraccionamiento for an own 303 debt, filed with reconocimiento de deuda",
-  "state": "in_progress",
+  "state": "done",
   "category": "general",
   "type": "feature",
   "priority": "high",
@@ -15,5 +15,10 @@
   "notes": [
     "Needed to file a 303 rectificativa without payment and pay it in instalments: presentar-autoliquidacion with no NRC and forma de pago reconocimiento de deuda, then the deferral request (account, number of instalments, first date, reason, exempt from guarantee). Write act behind --confirmar si. The flow was completed by hand once. First step: dry-run presentar-autoliquidacion and read the forma de pago it offers.",
     "- 2026-12-20: the deferral request half exists (aeat solicitar-aplazamiento, e1e1754): form SolAccionW inialtanr then cclatanr, firma básica, up to 5 debts, monthly, first instalment a 5th or 20th. Left: in presentar-autoliquidacion, choose reconocimiento de deuda con solicitud de aplazamiento in the payment window instead of the NRC; the window could not be read today because A303-FWME/E2026/CONT answered \"Página no habilitada en internet ... Desactivada temporalmente\"."
+  ],
+  "closed": "2026-12-24",
+  "result": "aeat: request a fraccionamiento for an own 303 debt, filed with reconocimiento de deuda",
+  "evidence": [
+    "Both halves exist: e1e1754 adds aeat solicitar-aplazamiento and 62c6bcf adds presentar-autoliquidacion --aplazamiento si, which picks the debt recognition with a deferral request, refuses a form not signed as declaration type A and sends only with --confirmar si. 47 tests of both pass. No live filing was made in this check; the live answers stay in the task about capturing AEAT answers."
   ]
 }
