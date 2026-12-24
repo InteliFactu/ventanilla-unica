@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-b172c877-aa69-4ccd-82f4-f5343066f749",
+  "title": "dgsfp reclamacion loses the registry number when the save or the answer fails after filing",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "src/dgsfp/fileDgsfpComplaint.ts:47-52 awaits saveComplaintReceipt without a catch. With --confirmar si and an --out that is an existing file, an unwritable directory or a full disk, the complaint is registered and the command throws a bare file error; the registry number, date, CSV and both PDFs in the answer are dropped. --out is created only in the unconfirmed branch (line 33). Reproduced with the repository's fake client: 'EEXIST: file already exists, mkdir', with the register call sent once.",
+    "src/dgsfp/fetchers/registerComplaint.ts:15-24 and callDgsfpService.ts:32: a timeout, or a 200 with HTML ('Unexpected token < ... is not valid JSON', reproduced), does not say the complaint may already be registered.",
+    "Impact: the user files a second complaint. dgsfp acuses can recover the number, but nothing says so; sepe/youthGuarantee/downloadYouthGuaranteeReceipt.ts already handles this case.",
+    "Smallest next step: create --out before submitComplaint, catch save errors and return the receipt with a note, and rethrow registerComplaint failures with 'outcome unverified, check dgsfp acuses before filing again'."
+  ],
+  "done_when": [
+    "After submitComplaint the command always returns the registry number and CSV it has, or says the outcome is unverified and points to dgsfp acuses."
+  ]
+}

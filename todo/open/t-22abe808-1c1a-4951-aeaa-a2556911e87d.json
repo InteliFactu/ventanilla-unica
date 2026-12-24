@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-22abe808-1c1a-4951-aeaa-a2556911e87d",
+  "title": "dgsfp reclamacion accepts an impossible --fecha-sac and prints another date in the signed request",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "src/dgsfp/validators/validateComplaintQuery.ts:39 checks only the digits, and formatters/formatSpanishDate.ts:17-18 formats the parsed Date. Reproduced: 2026-02-30 prints '2 de marzo de 2026' and 2026-13-45 prints 'NaN de  de NaN' in the document to be signed, while the plan shows the text as typed.",
+    "Smallest next step: require the parsed date to give back the same ISO text."
+  ],
+  "done_when": [
+    "2026-02-30 and 2026-13-45 are refused."
+  ]
+}
