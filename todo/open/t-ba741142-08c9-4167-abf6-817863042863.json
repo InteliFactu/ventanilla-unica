@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-ba741142-08c9-4167-abf6-817863042863",
   "title": "dgt sanciones and vehiculos read an error page as empty details",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Evidence: src/dgt/sanctions/readSanctions.ts:29-42 parses the detail answer without a check, so a failed request lists the fine with an empty detalle and no error; src/dgt/vehicles/fetchers/fetchVehicleDetail.ts:11-14 does the same for the ITV, insurer and warnings. src/dgt/vehicles/readVehicles.ts:19-23 accepts any page with the text 'Mis vehiculos' (accented in the page) and returns an empty list when the table is missing, while readSanctions requires the table or the notice.",
     "Effect: a fine can appear without its amount or payment status, and the user cannot tell a failure from missing data.",

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-b037f2fb-99d2-4f0d-b058-ad1083c17ab0",
   "title": "calendario fiscal answers an empty list for an unrecognized period",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "A --periodo that matches no entry of the asked modelo is refused."
+  ],
+  "closed": "2026-12-24",
+  "result": "calendario fiscal answers an empty list for an unrecognized period",
+  "evidence": [
+    "f08522e: readFiscalCalendar refuses a period with no deadline and lists the known ones; test; gate check:ci parts green (2875 tests passed, 28 skipped without xmlsec1)"
   ]
 }

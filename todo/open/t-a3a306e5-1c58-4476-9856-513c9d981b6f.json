@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-a3a306e5-1c58-4476-9856-513c9d981b6f",
   "title": "firmar pdf --out replaces an existing file, and can replace the original",
-  "state": "pending",
+  "state": "in_progress",
   "category": "signing",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Evidence: src/signing/pades/signPdfFile.ts writes with writeFile and no flag, while firmar xml uses src/signing/xades/writeSignedFile.ts, which never writes over a file. The guard for the original compares resolve() strings, so on a case-insensitive disk --in Doc.pdf --out doc.pdf replaces the original; a script on macOS did it. A symlink has the same effect by reading.",
     "Same file: visible is options.visible === true, but src/signing/pades/mappers/signatureRequestOf.ts also draws the stamp when --posicion or --texto is given. The script got visible: false for a PDF with a stamp.",

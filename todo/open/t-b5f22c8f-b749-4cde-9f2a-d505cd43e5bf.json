@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-b5f22c8f-b749-4cde-9f2a-d505cd43e5bf",
   "title": "ine encuestas reads an unrecognized page as a single open survey",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "src/ine/readIriaSurveys.ts:16-23 turns any page without list rows into encuestas: [] with the note 'IRIA opened a single survey directly'. session/openIriaSession.ts:22 only rejects a URL containing errorCertificado, and neither the login nor the SAML chain checks a status or a landing marker. Found by reading.",
     "Impact: a 500 or a Cl@ve failure page tells the user that a survey is open and hides the real list. The repository has no fixture of the single-survey page. Smallest next step: require status 200 and the unit header (parseIriaUnit) or the survey page URL before returning the empty list."

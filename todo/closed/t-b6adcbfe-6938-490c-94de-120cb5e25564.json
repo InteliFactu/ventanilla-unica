@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-b6adcbfe-6938-490c-94de-120cb5e25564",
   "title": "Run the identifier check in CI over the whole tree",
-  "state": "in_progress",
+  "state": "done",
   "category": "security",
   "type": "chore",
   "priority": "normal",
@@ -14,5 +14,10 @@
   ],
   "notes": [
     "backlog-private-data runs only in the local pre-commit hook and only over todo/. Next: run the same patterns in CI over src, docs and the READMEs, with an allowlist of the synthetic identifiers the fixtures use."
+  ],
+  "closed": "2026-12-24",
+  "result": "Run the identifier check in CI over the whole tree",
+  "evidence": [
+    "f08522e: src/tooling/publicIdentifiers.test.ts scans every tracked file in check:ci, CI and pre-push, and prints only path and line; gate check:ci parts green (2875 tests passed, 28 skipped without xmlsec1)"
   ]
 }

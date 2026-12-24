@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-d48c12ff-c806-432a-bb88-be6baf1edf29",
   "title": "ine asignar reports confirmed: true whatever IRIA answers",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "src/ine/assignIriaSurvey.ts:28-40 returns confirmed: true after postIriaAjax without reading the status, the shape of the answer or the severity of the messages. A wrong --clave or --orden shows only as free text in messages, and a 500 or an expired view gives messages: [], which looks like success. Found by reading; there is no test of this function.",
     "Impact: the survey is not assigned and an obligatory survey deadline can pass. Smallest next step: throw on those three cases, with the message texts."

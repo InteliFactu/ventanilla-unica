@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-b6a3a924-5b75-4f09-b701-dcd2c087da70",
   "title": "firmar xml breaks the signature of an invoice that is already signed and says nothing",
-  "state": "pending",
+  "state": "in_progress",
   "category": "signing",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Location: src/signing/xades/signXmlFile.ts (the signXml call), src/signing/autoscript/signAutoScriptFacturae.ts. The Facturae profile (src/signing/xades/facturaeProfile.ts, contentC14nTransform: false) signs with the enveloped-signature transform alone, so its digest covers everything except its own ds:Signature. Any second signature added to the root changes that digest.",
     "Failing input: a Facturae already signed with --politica facturae, then 'firmar xml --in signed.xml --out again.xml --politica facturae' (or with no --politica). The command ends well, writes the file and returns no note.",

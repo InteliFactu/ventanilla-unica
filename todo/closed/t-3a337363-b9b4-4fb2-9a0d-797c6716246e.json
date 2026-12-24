@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-3a337363-b9b4-4fb2-9a0d-797c6716246e",
   "title": "aeat deudas reports an unreadable agreement list as no agreements",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "A SRAF listing or detail that does not answer 200 sets agreementsNote or fails instead of giving an empty list or empty fields."
+  ],
+  "closed": "2026-12-24",
+  "result": "aeat deudas reports an unreadable agreement list as no agreements",
+  "evidence": [
+    "f08522e: fetchAgreements refuses error pages and the debt report carries agreementsNote; tests; gate check:ci parts green (2875 tests passed, 28 skipped without xmlsec1)"
   ]
 }

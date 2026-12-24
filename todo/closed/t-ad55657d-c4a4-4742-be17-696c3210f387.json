@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-ad55657d-c4a4-4742-be17-696c3210f387",
   "title": "aeat comparecer and presentar232 send names with Ñ or accents in UTF-8 to forms that read ISO-8859-1",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -21,5 +21,10 @@
   ],
   "done_when": [
     "aeat comparecer posts FIRNOMBRE in the page's charset, the 232 events are sent as ASCII-escaped JSON like the 036, and a test with an accented synthetic name covers each."
+  ],
+  "closed": "2026-12-24",
+  "result": "aeat comparecer and presentar232 send names with Ñ or accents in UTF-8 to forms that read ISO-8859-1",
+  "evidence": [
+    "f08522e: postAppearance posts Latin-1 and postDraftEvent ASCII-escaped JSON; tests with accented synthetic names; gate check:ci parts green (2875 tests passed, 28 skipped without xmlsec1)"
   ]
 }

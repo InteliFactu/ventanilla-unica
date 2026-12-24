@@ -12,6 +12,8 @@
     "The code now reports these outcomes as unknown unless a registry number, a CSV, a withdrawn state or code 00000 proves them. Those markers come from the fixtures: no capture shows a refused send, the deferral acceptance page, the wording of a withdrawn state or the 036 Validar answer.",
     "Next step: when the owner makes one of these filings, save the answer page, redact it into a fixture and tighten confirmFiling, isWithdrawnEstado and isM036Accepted against it.",
     "Also missing: the refusal page of aeat comparecer, the confirmed-state wording of powers of attorney, the registradores sign-up success page, an OARGT receipts page without rows (does it carry DEUDAPENDIENTE?), and the layout of an empty MisPagos history.",
-    "Also capture the Mis expedientes page of the Carpeta Justicia for a holder without expedientes: its wording is unknown, so the command returns an empty list with a note asking to confirm it."
+    "Also capture the Mis expedientes page of the Carpeta Justicia for a holder without expedientes: its wording is unknown, so the command returns an empty list with a note asking to confirm it.",
+    "Also capture: an empty result in SCEJ-MANT (aeat declaraciones) and SCGI-DTRA (aeat informativas), and the SRAF page of a holder without agreements (aeat deudas). Until then an answer without the grid or table is an error that says it does not prove an empty list.",
+    "Also capture the page charset where a holder name is typed in selfAssessmentDraft/fetchers/identifyCensusHolder.ts and powers/acceptance/fetchers/postPowerSignature.ts: both send UTF-8, and the appearance page turned out to be ISO-8859-15."
   ]
 }

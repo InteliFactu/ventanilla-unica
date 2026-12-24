@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-885fa251-5584-4d32-b0e8-ec197990f1a5",
   "title": "STA datos-contacto says it saves the new e-mail while it confirms the data already held",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "the plan and the result name the action the gate offers: save the given data, or confirm the data the sede already holds; a test covers a gate that offers only the yes button"
+  ],
+  "closed": "2026-12-24",
+  "result": "STA datos-contacto says it saves the new e-mail while it confirms the data already held",
+  "evidence": [
+    "f08522e: staContactPlan names the step the gate offers; test with a gate that only offers yes; gate check:ci parts green (2875 tests passed, 28 skipped without xmlsec1)"
   ]
 }

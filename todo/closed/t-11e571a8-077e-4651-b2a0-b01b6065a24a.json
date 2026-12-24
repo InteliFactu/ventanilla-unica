@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-11e571a8-077e-4651-b2a0-b01b6065a24a",
   "title": "dehu comunicaciones --out ignores --nif and downloads every holder's documents",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "dehu comunicaciones with --out applies the same NIF selection as the listing, or refuses --nif with --out; a test covers it"
+  ],
+  "closed": "2026-12-24",
+  "result": "dehu comunicaciones --out ignores --nif and downloads every holder's documents",
+  "evidence": [
+    "f08522e: assertSessionHolder runs in the listing and the download of dehu comunicaciones; tests; gate check:ci parts green (2875 tests passed, 28 skipped without xmlsec1)"
   ]
 }

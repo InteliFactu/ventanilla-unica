@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-b75edfbe-5f8c-41b4-b5e8-e24ee4eb8c22",
   "title": "rayuela responder reports a sent reply as an error when the answer to the send is lost",
-  "state": "pending",
+  "state": "in_progress",
   "category": "rayuela",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Evidence: src/rayuela/messages/reply/fetchers/sendRayuelaReply.ts:27 sends the message and lets a timeout or a parse error through; src/rayuela/messages/reply/replyToRayuelaMessage.ts:41-45 does not catch it. The duplicate check before the send does not recognize long replies, by its own comment, so a retry can send the message twice.",
     "Smallest next step: wrap only that call and rethrow with the sent-box instruction."

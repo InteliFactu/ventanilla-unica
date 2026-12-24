@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-4d174b86-da33-4706-9335-b613c2f56bfc",
   "title": "junta presentar files in the person's name when the certificate represents an entity",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Evidence: src/sta/registry/fileStaRegistryEntry.ts:36-61 never calls selectRepresentedEntity, and buildRegistryContent calls buildRegistryParties(person) without the entity. src/sta/registry/prepareStaContribution.ts:34-35 does both for junta aportar, and selectors/selectRepresentedEntity.ts states that such a certificate can only act for the entity.",
     "Not verified: what the sede answers to a person-only entry from a representative certificate.",

@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-56c6e452-118f-4c46-be79-4f46116e5870",
   "title": "firmar xml --tsa stamps the older signature when the document is already signed",
-  "state": "pending",
+  "state": "in_progress",
   "category": "signing",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Evidence: src/signing/xades/timestampXadesSignature.ts:24-28 takes the first SignatureValue and the first QualifyingProperties in document order. A script signed a document twice and stamped it with the test TSA: with an enveloped second signature the token covers and lands in the older one, and the new signature has no timestamp.",
     "With --modo enveloping the token covers the new SignatureValue but is written inside the older signature, which is part of the content the new signature covers, so that content changes after signing.",

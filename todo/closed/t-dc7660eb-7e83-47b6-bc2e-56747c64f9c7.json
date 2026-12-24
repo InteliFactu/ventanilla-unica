@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-dc7660eb-7e83-47b6-bc2e-56747c64f9c7",
   "title": "STA datos-contacto says there is nothing to confirm when the certificate login failed",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "confirmStaContactData throws when the landing page is neither the contact gate nor an open session; a test covers an error page"
+  ],
+  "closed": "2026-12-24",
+  "result": "STA datos-contacto says there is nothing to confirm when the certificate login failed",
+  "evidence": [
+    "f08522e: assertStaSession refuses a landing without the logout link; test with an error page; gate check:ci parts green (2875 tests passed, 28 skipped without xmlsec1)"
   ]
 }
