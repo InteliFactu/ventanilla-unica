@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-4f8a149f-5069-45e4-8ee7-5afe8a696ca9",
   "title": "AEAT filing commands do not warn that the act may be done when the send or a later step fails",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "No wrapper around the act in: selfAssessmentDraft/presentSelfAssessment.ts:64, declarationFile/presentDeclarationFile.ts:35, bulkFiling/presentBulkFile.ts:45-59, documentFiling/fileDocumentsWithCsv.ts:45-50, documentFiling/fileProcedureWriting.ts:49-54, informativeWithdrawal/withdrawInformative.ts:40-57, deferralRequest/requestAeatDeferral.ts:35-42 (all under src/aeat).",
     "Case 1, the request that files times out: the user reads a bare 'request timed out' and files again. Reproduced with a fake client on the 303.",

@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-7fb433f0-9004-4d54-91b9-341f04520002",
   "title": "Modelos 303 and 390 are reported as filed whatever the AEAT answers to the send",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "urgent",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "src/aeat/selfAssessmentDraft/fetchers/signAndSend.ts:27 returns [accepted] when the answer has no 'onPresenvali', and postDraftEvent.ts never reads the HTTP status. presentSelfAssessment.ts:64-70 and declarationFile/presentDeclarationFile.ts:35-36 then return executed: true with an empty receipt.",
     "Reproduced with a fake client that answers HTTP 500 to the btnAceptarEnvio click: {\"executed\":true, receipt {\"labels\":[],\"urls\":[]}}. A return that was never filed looks filed, so its deadline can pass. The 036 path does check this (validators/isM036Presented.ts), and modelos 111, 200 and 232 fail later because they need the receipt PDF.",
