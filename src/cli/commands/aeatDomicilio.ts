@@ -7,9 +7,10 @@ export const aeatDomicilio: Command = {
   portal: 'aeat',
   action: 'domicilio',
   description:
-    'File a modelo 036 change of address for a legal entity: --domicilio fiscal (casilla 122, the default) or social (casilla 123). Without --confirmar si it validates the options and plans, sending nothing; confirmed, it fills, validates and files the 036, which changes that address at the AEAT',
+    'File a modelo 036 change of address for a legal entity: --domicilio fiscal (casilla 122, the default) or social (casilla 123). Without --confirmar si it validates the options and plans, sending nothing; confirmed, it fills, validates and files the 036, which changes that address at the AEAT, and saves its PDF in --out',
   options: [
     'nif',
+    'out',
     'domicilio',
     'codigo-postal',
     'via',
@@ -40,6 +41,7 @@ export const aeatDomicilio: Command = {
       firmado: options['firmado'] ?? '',
       calidad: options['calidad'] ?? '',
       confirm: isConfirmed(options),
+      out: options['out'],
     })
   },
 }

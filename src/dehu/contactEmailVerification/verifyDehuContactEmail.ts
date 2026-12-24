@@ -1,4 +1,5 @@
 import type { HttpClient } from '../../http/types/HttpClient'
+import { guardAct } from '../../write/guardAct'
 import { fetchDehuContact } from '../contact/fetchers/fetchDehuContact'
 import { isDehuEmailConfirmed } from '../contact/mappers/isDehuEmailConfirmed'
 import { loginWithCertificate } from '../session/loginWithCertificate'
@@ -43,7 +44,10 @@ export const verifyDehuContactEmail = async (
     code,
   })
   const fresh = selectContactSlot(
-    await fetchDehuContact(client, authData, nif),
+    await guardAct(
+      'DEHU: the code was sent and accepted; check dehu contacto before trying again',
+      async () => fetchDehuContact(client, authData, nif),
+    ),
     email,
   )
   return {

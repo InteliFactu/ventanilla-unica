@@ -1,9 +1,9 @@
 import type { CliOptions } from '../../../cli/types/CliOptions'
+import { isSpanishIban } from '../../../iban/isSpanishIban'
 import { read111Cents } from '../../../tools/model111/validators/read111Cents'
 import { read111Period } from '../../../tools/model111/validators/read111Period'
 import { normalizeIban } from '../../accountPayment/mappers/normalizeIban'
 import { hasValidCccDigits } from '../../accountPayment/validators/hasValidCccDigits'
-import { isSpanishIban } from '../../accountPayment/validators/isSpanishIban'
 import type { DebitFields } from '../types/DebitFields'
 
 export const validateDebitFields = (options: CliOptions): DebitFields => {

@@ -71,6 +71,19 @@ describe('issueStaPadronCertificate', () => {
     ).rejects.toThrow('EPOB_VC_0210')
   })
 
+  it('refuses to issue without a directory, before any request', async () => {
+    const request = requestOf()
+    await expect(
+      issueStaPadronCertificate(
+        clientOf(request),
+        'individual',
+        true,
+        undefined,
+      ),
+    ).rejects.toThrow('--confirmar si needs --out')
+    expect(request).not.toHaveBeenCalled()
+  })
+
   it('issues and saves the PDF only when confirmed', async () => {
     const request = requestOf()
     const outDir = mkdtempSync(join(tmpdir(), 'padron-'))

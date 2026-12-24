@@ -4,7 +4,8 @@ import { parseDocumentList } from './parseDocumentList'
 
 /**
  * Check the options before any request: an AÑO/NUMERO expediente, at least
- * one PDF and no more `|`-separated descriptions than documents.
+ * one PDF and no more `|`-separated descriptions than documents. A blank
+ * description keeps its place, so the next ones stay with their documents.
  */
 export const validateContributionQuery = (
   options: CliOptions,
@@ -14,7 +15,6 @@ export const validateContributionQuery = (
   const descriptions = (options['descripciones'] ?? '')
     .split('|')
     .map((text) => text.trim())
-    .filter(Boolean)
   const comment = options['informacion']?.trim() || undefined
   const problems = [
     /^\d{4}\/\w+$/.test(expediente)
@@ -23,7 +23,7 @@ export const validateContributionQuery = (
     documents.length === 0
       ? '--documentos is required: one or more PDFs, comma-separated'
       : '',
-    descriptions.length > documents.length
+    descriptions.slice(documents.length).some(Boolean)
       ? '--descripciones has more entries than --documentos'
       : '',
   ].filter(Boolean)

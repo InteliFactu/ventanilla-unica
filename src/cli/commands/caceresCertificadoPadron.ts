@@ -9,7 +9,7 @@ export const caceresCertificadoPadron: Command = {
   portal: 'caceres',
   action: 'certificado-padron',
   description:
-    "Issue the holder's free padrón certificate at the Ayuntamiento de Cáceres (--tipo individual|historico|colectivo, default individual; colectivo names everyone at the address). Without --confirmar si it logs in, opens the padrón page and prints what it would request; with it, it issues the PDF and saves it with --out. The issuing request is derived from the page script and untested live",
+    "Issue the holder's free padrón certificate at the Ayuntamiento de Cáceres (--tipo individual|historico|colectivo, default individual; colectivo names everyone at the address). Without --confirmar si it logs in, opens the padrón page and prints what it would request; with it, it issues the PDF and saves it in --out, which it requires. The issuing request is derived from the page script and untested live",
   options: ['tipo'],
   effect: 'write',
   run: async (client, options): Promise<unknown> => {

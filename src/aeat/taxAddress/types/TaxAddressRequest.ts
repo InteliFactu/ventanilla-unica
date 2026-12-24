@@ -20,4 +20,6 @@ export type TaxAddressRequest = {
   /** In what capacity the signer acts, e.g. `Representante`. */
   readonly calidad: string
   readonly confirm: boolean
+  /** Directory the filed 036 is saved in. */
+  readonly out?: string | undefined
 }

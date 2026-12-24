@@ -14,4 +14,6 @@ export type DeregistrationRequest = {
   /** Fill the form and press "Validar declaración" at the AEAT; files nothing. */
   readonly validate: boolean
   readonly confirm: boolean
+  /** Directory the filed 036 is saved in. */
+  readonly out?: string | undefined
 }

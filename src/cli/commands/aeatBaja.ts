@@ -8,9 +8,10 @@ export const aeatBaja: Command = {
   portal: 'aeat',
   action: 'baja',
   description:
-    "File a modelo 036 baja en el censo (casillas 150-152) for a legal entity or ESPJ (which also takes it out of the ROI), with the sucesores of page 13 (--sucesores 'NIF;Nombre;%;cuota|...'). Without --confirmar si it plans offline; --validar si fills the 036 and presses Validar at the AEAT, filing nothing; confirmed, it signs and files it, which deregisters the entity with that date",
+    "File a modelo 036 baja en el censo (casillas 150-152) for a legal entity or ESPJ (which also takes it out of the ROI), with the sucesores of page 13 (--sucesores 'NIF;Nombre;%;cuota|...'). Without --confirmar si it plans offline; --validar si fills the 036 and presses Validar at the AEAT, filing nothing; confirmed, it signs and files it, which deregisters the entity with that date, and saves its PDF in --out",
   options: [
     'nif',
+    'out',
     'causa',
     'fecha',
     'sucesores',
@@ -38,6 +39,7 @@ export const aeatBaja: Command = {
       calidad: options['calidad'] ?? '',
       validate: options['validar'] === 'si',
       confirm: isConfirmed(options),
+      out: options['out'],
     })
   },
 }

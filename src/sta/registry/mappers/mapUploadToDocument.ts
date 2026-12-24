@@ -15,6 +15,6 @@ export const mapUploadToDocument = (
   name: upload.name,
   mimeType: upload.mimeType,
   gid: slot.groupId,
-  description: description ?? null,
+  description: description || null,
   sign: false,
 })

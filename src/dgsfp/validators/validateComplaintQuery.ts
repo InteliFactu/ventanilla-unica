@@ -1,4 +1,5 @@
 import type { CliOptions } from '../../cli/types/CliOptions'
+import { isIsoDate } from '../../dates/isIsoDate'
 import { validateNif } from '../../tools/nif/validators/validateNif'
 import type { DgsfpComplaintQuery } from '../types/DgsfpComplaintQuery'
 import { readComplaintOptions } from './readComplaintOptions'
@@ -36,9 +37,9 @@ export const validateComplaintQuery = (
     query.phone === '' || /^\d{9}$/.test(query.phone)
       ? ''
       : '--telefono must be nine digits',
-    query.sacDate === undefined || /^\d{4}-\d{2}-\d{2}$/.test(query.sacDate)
+    query.sacDate === undefined || isIsoDate(query.sacDate)
       ? ''
-      : '--fecha-sac must be YYYY-MM-DD',
+      : '--fecha-sac must be a calendar date, YYYY-MM-DD',
     options['declaro-no-litigio'] === 'si'
       ? ''
       : '--declaro-no-litigio si is required: the form declares the complaint is not pending before a court, an arbitrator or another administrative body',

@@ -6,7 +6,7 @@ import { selectCommonName } from './selectors/selectCommonName'
 import { signPdfStamped } from './signPdfStamped'
 import type { SignPdfFileRequest } from './types/SignPdfFileRequest'
 import type { SignPdfFileResult } from './types/SignPdfFileResult'
-import { drawsStamp } from './validators/drawsStamp'
+import { hasDrawnStamp } from './validators/hasDrawnStamp'
 
 /** Read a PDF, sign it (PAdES-B-B, incremental update) and write the signed copy; never over an existing file. */
 export const signPdfFile = async (
@@ -27,7 +27,7 @@ export const signPdfFile = async (
     output: request.output,
     bytes: signed.length,
     signer: selectCommonName(identity),
-    visible: drawsStamp(request.options),
+    visible: hasDrawnStamp(signed, original.length),
     subFilter: request.options.subFilter ?? 'ETSI.CAdES.detached',
   }
 }

@@ -1,4 +1,6 @@
 import type { HttpClient } from '../../../http/types/HttpClient'
+import { keepAfterAct } from '../../../write/keepAfterAct'
+import { prepareOutDir } from '../../../write/prepareOutDir'
 import { fetchStaPadronCertificate } from './fetchers/fetchStaPadronCertificate'
 import { parseStaFormHiddenFields } from './parsers/parseStaFormHiddenFields'
 import { readStaPadronCertificatePlan } from './readStaPadronCertificatePlan'
@@ -9,7 +11,8 @@ import { writeStaPadronCertificatePdf } from './writers/writeStaPadronCertificat
 /**
  * Plan, or with `confirmed` issue, one padrón certificate at the Ayuntamiento
  * de Cáceres. The plan only reads the padrón page and prints what it would
- * request; only `confirmed` sends the request that issues the PDF.
+ * request; only `confirmed` sends the request that issues the PDF, and it
+ * needs `outDir`, or the certificate would be issued and lost.
  */
 export const issueStaPadronCertificate = async (
   client: HttpClient,
@@ -17,11 +20,14 @@ export const issueStaPadronCertificate = async (
   confirmed: boolean,
   outDir: string | undefined,
 ): Promise<StaPadronCertificateResult> => {
+  if (confirmed && !outDir)
+    throw new Error('--confirmar si needs --out, where the PDF is saved')
+  if (confirmed) await prepareOutDir(outDir)
   const { html, origin, ...plan } = await readStaPadronCertificatePlan(
     client,
     type,
   )
-  if (!confirmed)
+  if (!confirmed || !outDir)
     return {
       ...plan,
       confirmed,
@@ -39,10 +45,9 @@ export const issueStaPadronCertificate = async (
   return {
     ...plan,
     confirmed,
-    pdfPath:
-      outDir === undefined
-        ? undefined
-        : await writeStaPadronCertificatePdf(outDir, type, pdf),
+    ...(await keepAfterAct(async () => ({
+      pdfPath: await writeStaPadronCertificatePdf(outDir, type, pdf),
+    }))),
     bytes: pdf.length,
     notes: [
       'issued with --confirmar si; the request is derived from the page script',

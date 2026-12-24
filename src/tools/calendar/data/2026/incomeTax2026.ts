@@ -35,13 +35,13 @@ export const incomeTax2026: readonly DeadlineGroup[] = [
     modelos: ['102'],
     descripcion: 'Second instalment of the personal income tax return',
     regla:
-      'Until 5 November; the direct debit of the second instalment can be set up, revoked or restored until 30 September.',
+      'Until 5 November; those who paid the first instalment by direct debit can set up that of the second until 2 November.',
     periodos: [
       {
         periodo: '0A',
         ejercicioDevengo: 2025,
         presentacion: { hasta: '2026-11-05' },
-        domiciliacion: { hasta: '2026-09-30' },
+        domiciliacion: { hasta: '2026-11-02' },
       },
     ],
   },

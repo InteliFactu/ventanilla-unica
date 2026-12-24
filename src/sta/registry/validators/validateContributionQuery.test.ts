@@ -19,6 +19,15 @@ describe('validateContributionQuery', () => {
     })
   })
 
+  it('keeps the place of a blank description', () => {
+    const { descriptions } = validateContributionQuery({
+      expediente: '2099/00002D',
+      documentos: 'a.pdf,b.pdf,c.pdf',
+      descripciones: 'Uno||Tres|',
+    })
+    expect(descriptions.slice(0, 3)).toEqual(['Uno', '', 'Tres'])
+  })
+
   it('refuses a bad number, no documents and surplus descriptions', () => {
     expect(() =>
       validateContributionQuery({ expediente: '25777D', descripciones: 'x' }),

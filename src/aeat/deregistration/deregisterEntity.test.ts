@@ -1,3 +1,5 @@
+import { tmpdir } from 'node:os'
+
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { HttpClient } from '../../http/types/HttpClient'
@@ -65,12 +67,19 @@ describe('deregisterEntity', () => {
   })
 
   it('files only when confirmed', async () => {
-    const result = await deregisterEntity(client, { ...request, confirm: true })
+    const result = await deregisterEntity(client, {
+      ...request,
+      confirm: true,
+      out: tmpdir(),
+    })
     expect(openM036Form).toHaveBeenCalledWith(client, 'E00000000')
     expect(submitM036).toHaveBeenCalledOnce()
     expect(result).toMatchObject({
       executed: true,
-      receipt: { labels: ['ok'] },
+      receipt: {
+        labels: ['ok'],
+        saveError: expect.stringContaining('links to no CSV') as string,
+      },
     })
   })
 })

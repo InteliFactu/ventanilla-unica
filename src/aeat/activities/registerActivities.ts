@@ -1,8 +1,10 @@
 import type { HttpClient } from '../../http/types/HttpClient'
+import { prepareOutDir } from '../../write/prepareOutDir'
 import type { WriteResult } from '../../write/types/WriteResult'
 import { openAeatSession } from '../session/openAeatSession'
 import { openM036Form } from '../taxAddress/openM036Form'
 import { pressM036Validation } from '../taxAddress/pressM036Validation'
+import { saveFiledM036 } from '../taxAddress/saveFiledM036'
 import { submitM036 } from '../taxAddress/submitM036'
 import type { TaxAddressReceipt } from '../taxAddress/types/TaxAddressReceipt'
 import { fillActivities } from './fillActivities'
@@ -25,6 +27,7 @@ export const registerActivities = async (
   const live = request.validate || request.confirm
   if (!live || problems.length > 0)
     return { action, executed: false, plan, notes: problems }
+  if (request.confirm) await prepareOutDir(request.out)
   await openAeatSession(client)
   const session = await openM036Form(client, request.nif)
   await fillActivities(session, request)
@@ -36,6 +39,11 @@ export const registerActivities = async (
       plan,
       notes: ['validated at the AEAT without errors; nothing was filed'],
     }
-  const receipt = await submitM036(session)
+  const receipt = await saveFiledM036(
+    client,
+    request.nif,
+    await submitM036(session),
+    request.out,
+  )
   return { action, executed: true, plan, receipt, notes: [] }
 }

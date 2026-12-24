@@ -15,6 +15,8 @@ export type StaPadronCertificateResult = {
   readonly cohabitantsOnRecord: number
   readonly request: string
   readonly pdfPath?: string | undefined
+  /** Why the issued PDF could not be saved. */
+  readonly saveError?: string | undefined
   readonly bytes?: number | undefined
   readonly notes: readonly string[]
 }

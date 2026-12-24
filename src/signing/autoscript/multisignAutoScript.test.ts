@@ -76,6 +76,24 @@ describe('multisignAutoScript', () => {
     ).toHaveLength(2)
   })
 
+  it.each(['CAdES', 'XAdES'])(
+    'refuses a timestamp it would not add on %s',
+    async (format) => {
+      for (const operation of ['cosign', 'countersign'] as const)
+        await expect(
+          signAutoScript(second, {
+            ...request,
+            format,
+            operation,
+            signature: 'AA==',
+            extraParams: 'tsaURL=https://tsa.example.test/tsr',
+          }),
+        ).rejects.toThrow(
+          `${operation} on ${format} does not add a timestamp (tsaURL)`,
+        )
+    },
+  )
+
   it('refuses PAdES countersignatures, FacturaE and a missing signature', async () => {
     for (const format of ['PAdES', 'FacturaE'])
       await expect(

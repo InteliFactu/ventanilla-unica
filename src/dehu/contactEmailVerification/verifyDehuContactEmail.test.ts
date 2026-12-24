@@ -53,6 +53,15 @@ describe('verifyDehuContactEmail', () => {
     })
   })
 
+  it('says the code was accepted when the contact cannot be read back', async () => {
+    vi.mocked(loginWithCertificate).mockResolvedValue(jwt)
+    const client = scriptedClient(record(0), htmlResponse(contactUrl, ''))
+    client.request.mockRejectedValue(new Error('socket hang up'))
+    await expect(
+      verifyDehuContactEmail(client, email, '123456', true),
+    ).rejects.toThrow(/the code was sent and accepted.*socket hang up/)
+  })
+
   it('fails on a refused code', async () => {
     vi.mocked(loginWithCertificate).mockResolvedValue(jwt)
     const client = scriptedClient(record(0), {

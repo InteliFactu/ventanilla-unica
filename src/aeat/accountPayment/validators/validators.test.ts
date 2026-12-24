@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
 import { parseFirstForm } from '../../../html/parsers/parseFirstForm'
+import { isSpanishIban } from '../../../iban/isSpanishIban'
 import { accountPaymentFixture as fx } from '../fixtures/accountPaymentFixture'
 import { accountPaymentSummaryHtml } from '../fixtures/accountPaymentSummaryHtml'
 import { accountPaymentBlockers } from './accountPaymentBlockers'
 import { hasValidCccDigits } from './hasValidCccDigits'
 import { isJustificanteText } from './isJustificanteText'
 import { isPasarelaModelo } from './isPasarelaModelo'
-import { isSpanishIban } from './isSpanishIban'
 import { validateAccountPaymentRequest } from './validateAccountPaymentRequest'
 
 const options = {

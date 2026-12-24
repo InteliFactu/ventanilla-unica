@@ -1,3 +1,5 @@
+import { tmpdir } from 'node:os'
+
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { HttpClient } from '../../http/types/HttpClient'
@@ -77,9 +79,11 @@ describe('registerActivities', () => {
     const result = await registerActivities(client, {
       ...request,
       confirm: true,
+      out: tmpdir(),
     })
     expect(openM036Form).toHaveBeenCalledWith(client, '00000000T')
     expect(submitM036).toHaveBeenCalledOnce()
     expect(result.executed).toBe(true)
+    expect(result.receipt?.saveError).toContain('links to no CSV')
   })
 })

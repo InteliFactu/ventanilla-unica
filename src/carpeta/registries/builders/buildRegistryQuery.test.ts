@@ -13,6 +13,12 @@ describe('buildRegistryQuery', () => {
     })
   })
 
+  it('counts the 30 days back from --hasta when only that is given', () => {
+    const { from, to } = buildRegistryQuery({ hasta: '15/06/2024' }, now)
+    expect(to).toEqual(new Date('2024-06-15T21:59:59.999Z'))
+    expect(from).toEqual(new Date('2024-05-16T21:59:59.999Z'))
+  })
+
   it('takes a whole-day range and a registry number', () => {
     expect(
       buildRegistryQuery(

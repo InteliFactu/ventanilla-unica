@@ -32,14 +32,19 @@ describe('openStaSession', () => {
     )
   })
 
-  it('stops at the contact-data gate without saving it', async () => {
+  it.each([
+    [origin, '`caceres datos-contacto` does it'],
+    ['https://sede.oargt.es', '`oargt datos-contacto` does it'],
+    ['https://tramites.juntaex.es', 'do it on the sede'],
+  ])('stops at the contact-data gate of %s', async (sede, advice) => {
     const request = answering(
-      `${origin}/sta/CarpetaPrivate/doEvent?PAGE_CODE=CONFIRMACION_DATOS_PERSONALES`,
+      `${sede}/sta/CarpetaPrivate/doEvent?PAGE_CODE=CONFIRMACION_DATOS_PERSONALES`,
       '<a href="/sta/CarpetaPrivate/Logout?EXIT=true">Salir</a>',
     )
-    await expect(openStaSession(clientOf(request), origin)).rejects.toThrow(
-      'sede.caceres.es: the sede asks the holder to confirm contact data first',
+    await expect(openStaSession(clientOf(request), sede)).rejects.toThrow(
+      `${new URL(sede).hostname}: the sede asks the holder to confirm contact data first; ${advice}`,
     )
+    expect(request).toHaveBeenCalledOnce()
   })
 
   it('refuses a page without a session', async () => {

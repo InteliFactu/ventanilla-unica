@@ -9,7 +9,8 @@ import type { WalletMinimum } from '../types/WalletMinimum'
 /**
  * `client/service/amount`: the minimum load of the holder's wallet. The
  * Cartera Virtual is its own SAML service provider, so the call walks the
- * relay once; a holder without an active wallet gets `E0013`.
+ * relay once; a holder without an active wallet gets `E0013`, and only that
+ * answer means so.
  */
 export const fetchWalletMinimum = async (
   client: HttpClient,
@@ -30,14 +31,16 @@ export const fetchWalletMinimum = async (
       `registradores: the wallet service did not answer JSON (HTTP ${String(response.status)} at ${response.url.split('?')[0] ?? ''})`,
     )
   }
-  const minimum = Number(answer.amountMinimum)
-  return response.status === 200 && Number.isFinite(minimum)
-    ? { active: true, minimumEur: minimum, sedeAnswer: 'active wallet' }
-    : {
-        active: false,
-        sedeAnswer:
-          typeof answer.message === 'string'
-            ? answer.message
-            : `HTTP ${String(response.status)}`,
-      }
+  const minimum = Number(answer.amountMinimum ?? Number.NaN)
+  if (response.status === 200 && Number.isFinite(minimum))
+    return { active: true, minimumEur: minimum, sedeAnswer: 'active wallet' }
+  const sedeAnswer =
+    typeof answer.message === 'string'
+      ? answer.message
+      : `HTTP ${String(response.status)}`
+  if (!/\bE0013\b/.test(response.text))
+    throw new Error(
+      `registradores: the wallet service did not say whether there is a wallet (${sedeAnswer})`,
+    )
+  return { active: false, sedeAnswer }
 }

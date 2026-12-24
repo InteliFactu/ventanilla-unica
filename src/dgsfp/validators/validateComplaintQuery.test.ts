@@ -25,6 +25,15 @@ describe('validateComplaintQuery', () => {
     expect(query.files.condiciones).toBeUndefined()
   })
 
+  it('refuses a claim date that does not exist', () => {
+    expect(() =>
+      validateComplaintQuery({ ...valid, 'fecha-sac': '2026-02-31' }),
+    ).toThrow('--fecha-sac must be a calendar date')
+    expect(
+      validateComplaintQuery({ ...valid, 'fecha-sac': '2026-02-28' }).sacDate,
+    ).toBe('2026-02-28')
+  })
+
   it('lists every problem at once', () => {
     expect(() =>
       validateComplaintQuery({

@@ -4,17 +4,20 @@ import { parseSlashDate } from './parseSlashDate'
 
 /**
  * `desde`..`hasta` (both `dd/mm/aaaa`, inclusive) cut into consecutive
- * windows of at most `days` days, oldest first.
+ * windows of at most `days` days, oldest first. An inverted range is refused:
+ * no window would read as an empty list.
  */
 export const slashDateWindows = (
   desde: string,
   hasta: string,
   days: number,
 ): GobexDateRange[] => {
+  const first = parseSlashDate(desde)
   const end = parseSlashDate(hasta)
+  if (first > end) throw new Error('Junta: --desde must not be after --hasta')
   const windows: GobexDateRange[] = []
   for (
-    let start = parseSlashDate(desde);
+    let start = first;
     start <= end;
     start = new Date(
       start.getFullYear(),

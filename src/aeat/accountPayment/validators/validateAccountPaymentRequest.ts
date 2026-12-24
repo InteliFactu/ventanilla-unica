@@ -1,4 +1,5 @@
 import type { CliOptions } from '../../../cli/types/CliOptions'
+import { isSpanishIban } from '../../../iban/isSpanishIban'
 import { validateNif } from '../../../tools/nif/validators/validateNif'
 import { isConfirmed } from '../../../write/isConfirmed'
 import { euroTextToCents } from '../../paymentLetter/mappers/euroTextToCents'
@@ -8,7 +9,6 @@ import type { AccountPaymentRequest } from '../types/AccountPaymentRequest'
 import { hasValidCccDigits } from './hasValidCccDigits'
 import { isJustificanteText } from './isJustificanteText'
 import { isPasarelaModelo } from './isPasarelaModelo'
-import { isSpanishIban } from './isSpanishIban'
 
 /** The `aeat pagar` options checked offline, before any request, as a typed request. */
 export const validateAccountPaymentRequest = (

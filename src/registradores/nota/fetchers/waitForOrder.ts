@@ -22,7 +22,5 @@ export const waitForOrder = async (
     })
     if (answer.text.trim() === 'true') return
   }
-  throw new Error(
-    'registradores: the order was not complete after the sede\'s processing wait; it may still appear in "Mis pedidos"',
-  )
+  throw new Error("the order was not complete after the sede's processing wait")
 }

@@ -407,6 +407,32 @@ All notable changes to this project are documented here. The format follows
 - HTML entities of every Latin-1 letter and symbol (`&ccedil;`, `&atilde;`,
   `&agrave;`, `&deg;`) are decoded, so names that carry them are read and posted
   as written.
+- `firmar pdf` reports `visible` by what it drew: a position or a text alone
+  counts, and a field without area does not.
+- `firmar pdf --campo` finds a field however the PDF encodes its name (octal
+  escapes, PDFDocEncoding, UTF-16, lower-case hexadecimal).
+- PDFs whose `/DecodeParms` is an array are read with their predictor.
+- The signer's name keeps a comma as it is written, without a backslash.
+- AutoScript cosign and countersign on CAdES and XAdES refuse `tsaURL` instead
+  of leaving the timestamp out without saying so.
+- `aeat domicilio`, `aeat baja` and `aeat actividades` save the filed 036 with
+  `--out`; a failed download is reported beside the receipt.
+- `caceres certificado-padron --confirmar si` requires `--out` before it asks
+  for the certificate, and a failed save no longer hides that it was issued.
+- The contact-data gate of an STA sede names the command that answers it.
+- `carpeta registros` and `junta carpeta-expedientes` count their default range
+  back from `--hasta` when only that is given.
+- Junta date ranges refuse an impossible date or an inverted range instead of
+  answering an empty list, and `dgsfp` refuses an impossible `--fecha-sac`.
+- `junta aportar` keeps each description with its document when one is blank.
+- `junta carpeta-completar` declares `--comunidad`, `--provincia` and
+  `--municipio` as required.
+- `registradores` reports no wallet only on the sede's `E0013`; any other
+  failure is an error. A failed nota order says an unpaid order may already
+  exist.
+- `dehu verificar-email` says the code was accepted when the contact cannot be
+  read back.
+- The 2026 calendar gives 2 November as the last direct-debit day of modelo 102.
 
 ### Added
 

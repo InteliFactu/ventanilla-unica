@@ -11,7 +11,9 @@ describe('slashDateWindows', () => {
     ])
   })
 
-  it('answers no window for an inverted range', () => {
-    expect(slashDateWindows('02/01/2026', '01/01/2026', 30)).toEqual([])
+  it('refuses an inverted range', () => {
+    expect(() => slashDateWindows('02/01/2026', '01/01/2026', 30)).toThrow(
+      '--desde must not be after --hasta',
+    )
   })
 })

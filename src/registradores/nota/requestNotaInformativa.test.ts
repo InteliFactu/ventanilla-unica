@@ -95,6 +95,17 @@ describe('requestNotaInformativa', () => {
     )
     await expect(
       requestNotaInformativa(client, query, true, noSleep),
-    ).rejects.toThrow('no checkout form')
+    ).rejects.toThrow(/an unpaid order may exist already.*no checkout form/)
+  })
+
+  it('says an order may exist when the connection drops after it', async () => {
+    const client = scriptedClient(
+      ...registradoresPlanPages(),
+      ...registradoresOrderPages().slice(0, 1),
+    )
+    client.request.mockRejectedValue(new Error('socket hang up'))
+    await expect(
+      requestNotaInformativa(client, query, true, noSleep),
+    ).rejects.toThrow(/an unpaid order may exist already.*socket hang up/)
   })
 })

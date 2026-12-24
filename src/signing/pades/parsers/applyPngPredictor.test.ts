@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import { pdfArray } from '../objects/pdfArray'
 import { pdfDict } from '../objects/pdfDict'
 import { pdfRaw } from '../objects/pdfRaw'
 import { applyPngPredictor } from './applyPngPredictor'
@@ -19,6 +20,21 @@ describe('applyPngPredictor', () => {
 
   it('undoes a PNG predictor', () => {
     expect([...applyPngPredictor(parms('12'), data)]).toEqual([1, 2, 2, 3])
+  })
+
+  it('reads the parameters from a one-item array', () => {
+    const inArray = pdfDict([
+      [
+        'DecodeParms',
+        pdfArray([
+          pdfDict([
+            ['Predictor', pdfRaw('12')],
+            ['Columns', pdfRaw('2')],
+          ]),
+        ]),
+      ],
+    ])
+    expect([...applyPngPredictor(inArray, data)]).toEqual([1, 2, 2, 3])
   })
 
   it('leaves data alone without PNG parameters', () => {

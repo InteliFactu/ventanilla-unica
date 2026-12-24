@@ -43,6 +43,17 @@ describe('readFiscalCalendar', () => {
     expect(entry?.presentacion).toEqual({ hasta: '2026-03-02' })
   })
 
+  it.each([
+    [2025, '2025-09-30'],
+    [2026, '2026-11-02'],
+  ])('gives the last direct-debit day of modelo 102 in %i', (year, day) => {
+    const [entry] = readFiscalCalendar({
+      ejercicio: year,
+      modelo: '102',
+    }).plazos
+    expect(entry?.domiciliacion?.hasta).toBe(day)
+  })
+
   it('lists every deadline of a year in date order', () => {
     const plazos = readFiscalCalendar({ ejercicio: 2025 }).plazos
     const days = plazos.map((entry) => entry.presentacion.hasta)
