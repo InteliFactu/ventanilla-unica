@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-b75edfbe-5f8c-41b4-b5e8-e24ee4eb8c22",
   "title": "rayuela responder reports a sent reply as an error when the answer to the send is lost",
-  "state": "in_progress",
+  "state": "done",
   "category": "rayuela",
   "type": "bug",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "a failure of the send call says the reply may have been sent and names rayuela mensajes --bandeja ENV; a test covers a timeout and an HTML answer"
+  ],
+  "closed": "2026-12-24",
+  "result": "rayuela responder reports a sent reply as an error when the answer to the send is lost",
+  "evidence": [
+    "A lost or unreadable answer to the send now says the reply may have been sent and to check the sent box; sendRayuelaReply.test.ts (f75b6f3; pnpm check:ci parts green, 2897 tests)"
   ]
 }

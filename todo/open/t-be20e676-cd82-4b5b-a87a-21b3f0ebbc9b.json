@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-be20e676-cd82-4b5b-a87a-21b3f0ebbc9b",
   "title": "AEAT signature screens cut the signer's name at an apostrophe",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "src/aeat/appearance/parsers/parseSignatureIdentity.ts:6 reads the value with [\"']([^\"']*)[\"'], which stops at either quote. Proved with a one-file script on 2026-12-24: a synthetic screen with _fbNombre=\"O'DONNELL GARCIA ANA\" gives the name O. The two sibling readers, parseDeferralForm.ts:27 and parseWithdrawalPage.ts:23, read up to the closing double quote.",
     "That name is posted as FIRNOMBRE by aeat comparecer (appearance/fetchers/postAppearance.ts:21), aeat aportar and escrito (documentFiling/fetchers/postFilingSignature.ts:24) and aeat certificado-corriente (compliance/mappers/holderSigner.ts). No screen of a holder with an apostrophe has been captured, so how the AEAT prints such a name and what it does with a cut one are not known.",

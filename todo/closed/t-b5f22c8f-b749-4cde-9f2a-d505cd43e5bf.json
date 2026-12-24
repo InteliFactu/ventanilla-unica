@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-b5f22c8f-b749-4cde-9f2a-d505cd43e5bf",
   "title": "ine encuestas reads an unrecognized page as a single open survey",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "An IRIA landing page that is neither the survey list nor a survey makes the command fail."
+  ],
+  "closed": "2026-12-24",
+  "result": "ine encuestas reads an unrecognized page as a single open survey",
+  "evidence": [
+    "A page that is neither the list nor a survey, or a failed login answer, is an error; readIriaSurveys.test.ts (f75b6f3; pnpm check:ci parts green, 2897 tests)"
   ]
 }

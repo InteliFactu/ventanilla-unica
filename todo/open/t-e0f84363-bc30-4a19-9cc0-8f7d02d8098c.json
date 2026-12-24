@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-e0f84363-bc30-4a19-9cc0-8f7d02d8098c",
   "title": "rolece solicitud loses the filing outcome when the signed post fails, and a same-day retry cannot save the acknowledgement page",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Evidence: src/rolece/filing/fileSignedApplication.ts:23 posts before anything is saved, so a timeout gives a bare error with no warning and the signed XML is lost. The warning at lines 36-40 needs an answer.",
     "Second case: the stem in src/rolece/application/planRoleceRegistration.ts:49 is NIF plus day, and writeFilingFiles never overwrites. After a refused first try, the accepted second one reports 'Not saved' for the acknowledgement page and the signed document. Reproduced with a script.",

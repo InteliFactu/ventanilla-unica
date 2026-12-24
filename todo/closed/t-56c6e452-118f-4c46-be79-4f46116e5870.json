@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-56c6e452-118f-4c46-be79-4f46116e5870",
   "title": "firmar xml --tsa stamps the older signature when the document is already signed",
-  "state": "in_progress",
+  "state": "done",
   "category": "signing",
   "type": "bug",
   "priority": "normal",
@@ -20,5 +20,10 @@
   ],
   "done_when": [
     "the timestamp goes to the signature the run just made, found by its Id; tests cover enveloped and enveloping over a signed document"
+  ],
+  "closed": "2026-12-24",
+  "result": "firmar xml --tsa stamps the older signature when the document is already signed",
+  "evidence": [
+    "The timestamp finds the signature by its Id; tests over an already stamped document, both signatures checked with xmlsec1 locally (f75b6f3; pnpm check:ci parts green, 2897 tests)"
   ]
 }

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-d48c12ff-c806-432a-bb88-be6baf1edf29",
   "title": "ine asignar reports confirmed: true whatever IRIA answers",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "A non-200 answer, an answer that is not a partial-response or an error message makes the command fail."
+  ],
+  "closed": "2026-12-24",
+  "result": "ine asignar reports confirmed: true whatever IRIA answers",
+  "evidence": [
+    "Only an info message of IRIA confirms; an error message is a refusal, anything else is unknown; assignIriaSurvey.test.ts (f75b6f3; pnpm check:ci parts green, 2897 tests)"
   ]
 }

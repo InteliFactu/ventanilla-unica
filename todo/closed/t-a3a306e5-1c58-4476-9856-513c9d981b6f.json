@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-a3a306e5-1c58-4476-9856-513c9d981b6f",
   "title": "firmar pdf --out replaces an existing file, and can replace the original",
-  "state": "in_progress",
+  "state": "done",
   "category": "signing",
   "type": "bug",
   "priority": "normal",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "firmar pdf refuses an --out that exists, as firmar xml does; the result reports visible: true when a stamp was drawn; tests cover both"
+  ],
+  "closed": "2026-12-24",
+  "result": "firmar pdf --out replaces an existing file, and can replace the original",
+  "evidence": [
+    "firmar pdf writes with the exclusive flag shared with firmar xml; the visible flag uses the same rule as the drawing; signPdfFile.test.ts (f75b6f3; pnpm check:ci parts green, 2897 tests)"
   ]
 }

@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-dcb2951c-f3d4-48ee-a078-0dddcb684e08",
   "title": "DEHU contact e-mail changes do not say the change was sent when the check after it fails, and a removal does not check the other addresses",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Evidence: src/dehu/contactEmailRemoval/removeDehuContactEmail.ts:36-45. The re-login and re-read after the update throw a bare error, and the final check only looks for the removed address, while the addition in src/dehu/contactEmailAddition/addDehuContactEmail.ts also runs lostContactChannels.",
     "Related difference: mappers/contactWithoutEmail.ts sends the raw emailN_confirmacion status for the remaining addresses, while the addition sends the front's boolean (mappers/frontConfirmationFlag.ts). What the server does with the raw status is not known, so check the remaining addresses after a removal.",

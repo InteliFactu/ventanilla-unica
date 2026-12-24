@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-b6a3a924-5b75-4f09-b701-dcd2c087da70",
   "title": "firmar xml breaks the signature of an invoice that is already signed and says nothing",
-  "state": "in_progress",
+  "state": "done",
   "category": "signing",
   "type": "bug",
   "priority": "normal",
@@ -21,5 +21,10 @@
   ],
   "done_when": [
     "firmar xml and the AutoScript FacturaE signature refuse a Facturae that already carries a signature, and firmar xml refuses (or warns about) any enveloped signature that a second one would invalidate; a test signs twice and checks it"
+  ],
+  "closed": "2026-12-24",
+  "result": "firmar xml breaks the signature of an invoice that is already signed and says nothing",
+  "evidence": [
+    "A second signature on a Facturae is refused by firmar xml and AutoScript, and any enveloped signature that would break an existing one; signXmlFile.test.ts (f75b6f3; pnpm check:ci parts green, 2897 tests)"
   ]
 }
