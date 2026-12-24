@@ -1,0 +1,3 @@
+# Fingerprints of reviewed false positives (commit:file:rule:line), one per line.
+# A made-up password the sign-up test sets; compared with the stored accounts on 2026-12-24.
+6fd17b9deed9710cacee986ab529e094a5839201:src/registradores/abonado/requestAbonadoAlta.test.ts:generic-api-key:91
