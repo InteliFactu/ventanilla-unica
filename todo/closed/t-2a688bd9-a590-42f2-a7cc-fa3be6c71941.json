@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-2a688bd9-a590-42f2-a7cc-fa3be6c71941",
   "title": "aeat modelo190 blanks or corrupts perceptor names and still writes the file",
-  "state": "pending",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "src/tools/model190/writeModel190File.ts:19 decodes the CSV as UTF-8 with replacement characters, and src/tools/boeFixedWidth/mappers/plainUpperText.ts:12 turns every character outside A-Z, 0-9, Ñ and Ç into a space, after requireColumn already accepted the value (parsers/parsePerceptorRow.ts:20).",
     "Reproduced: 'PEÑA MUÑOZ JOSÉ' saved as Windows-1252, which spreadsheet exports often use, is written as 'PE A MU OZ JOS'; 'WAŁĘSA LECH' as 'WA ESA LECH'; a Cyrillic name as 40 blanks. validar fichero-boe called all three valid. --nombre and --contacto take the same path (validators/validateModel190Options.ts:26-28).",
@@ -15,5 +19,10 @@
   ],
   "done_when": [
     "A CSV that is not UTF-8, or a name that loses letters, is refused."
+  ],
+  "closed": "2026-12-24",
+  "result": "aeat modelo190 blanks or corrupts perceptor names and still writes the file",
+  "evidence": [
+    "Fixed in e3b4997 with unit tests; pnpm check:ci green (2829 tests passed)."
   ]
 }

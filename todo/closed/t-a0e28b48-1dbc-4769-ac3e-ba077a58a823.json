@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-a0e28b48-1dbc-4769-ac3e-ba077a58a823",
   "title": "aeat modelo190 writes wrong amounts when a CSV row does not match its header",
-  "state": "pending",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "src/tools/model190/parsers/readCsvRows.ts:12-19 never compares values.length with columns.length. A row of clave L with unquoted decimal commas (percepcion 1500,50 and retencion 200,00) is written with percepcion 1500.00, retencion 50.00 and gastos 200, and validar fichero-boe calls the file valid. Under clave A the shift usually fails in nacimiento or contrato; under L and G those columns are not read.",
     "parsers/parsePerceptorRow.ts:24-26 uses row[...] ?? '' and parseAmountCents reads '' as 0, so the header 'retenciones' instead of 'retencion' writes retenciones 0.00 for everyone without an error. Both reproduced with a script.",
@@ -15,5 +19,10 @@
   ],
   "done_when": [
     "A row with a different number of values than the header, or a missing or unknown column name, is refused with its line number."
+  ],
+  "closed": "2026-12-24",
+  "result": "aeat modelo190 writes wrong amounts when a CSV row does not match its header",
+  "evidence": [
+    "Fixed in e3b4997 with unit tests; pnpm check:ci green (2829 tests passed)."
   ]
 }

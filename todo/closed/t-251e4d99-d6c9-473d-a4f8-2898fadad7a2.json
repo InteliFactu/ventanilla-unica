@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-251e4d99-d6c9-473d-a4f8-2898fadad7a2",
   "title": "A failed Carpeta Ciudadana list page silently cuts debts, payments, fees and notifications",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "fetchScrollerPage throws on a status other than 200 and the walkers throw on a page without grid rows; tests cover a 500 and an expired-session page on page 2"
+  ],
+  "closed": "2026-12-24",
+  "result": "A failed Carpeta Ciudadana list page silently cuts debts, payments, fees and notifications",
+  "evidence": [
+    "Fixed in 99f7f8b with unit tests on synthetic answers; pnpm check:ci green (2818 tests passed)."
   ]
 }

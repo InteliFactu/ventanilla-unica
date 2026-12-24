@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-d8b3d0f7-68fb-4ab1-b33f-cc8ef4e05146",
   "title": "aeat pagos reads an error page as no payments and drops paid rows without a receipt link",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -20,5 +20,10 @@
   ],
   "done_when": [
     "An answer without the MisPagos table or a verified empty text makes the command fail, and a row without a Descargar link is listed."
+  ],
+  "closed": "2026-12-24",
+  "result": "aeat pagos reads an error page as no payments and drops paid rows without a receipt link",
+  "evidence": [
+    "Fixed in 99f7f8b with unit tests on synthetic answers; pnpm check:ci green (2818 tests passed)."
   ]
 }

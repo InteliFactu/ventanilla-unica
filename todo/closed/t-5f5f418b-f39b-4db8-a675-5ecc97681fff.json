@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-5f5f418b-f39b-4db8-a675-5ecc97681fff",
   "title": "tgss deuda reports no debt for any refusal the portal gives",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "emitDebtReport returns hasDebt: false only for the portal's no-debt message and throws with the portal's message for any other refusal; a test covers an error screen"
+  ],
+  "closed": "2026-12-24",
+  "result": "tgss deuda reports no debt for any refusal the portal gives",
+  "evidence": [
+    "Fixed in 99f7f8b with unit tests on synthetic answers; pnpm check:ci green (2818 tests passed)."
   ]
 }

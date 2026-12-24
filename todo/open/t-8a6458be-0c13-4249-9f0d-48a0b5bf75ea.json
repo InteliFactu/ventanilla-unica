@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-8a6458be-0c13-4249-9f0d-48a0b5bf75ea",
   "title": "Compare --nif with the session holder in aeat certificado-censal",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-08",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "discovered_from": "t-573aa634-a9b9-4955-8452-7b1f74287faf",
   "notes": [
     "emitCensalCertificate (src/aeat/census/emitCensalCertificate.ts:25-35) signs with the --nif and --nombre of the request (withSignatureFields.ts:13-14 sets FIRNIF and FIRNOMBRE) and compares nothing with the signature screen, unlike holderSigner (src/aeat/compliance/mappers/holderSigner.ts:12-18) in certificado-corriente. Whether the sede refuses a mismatch is unknown. Smallest next step: reuse the holderSigner pattern."

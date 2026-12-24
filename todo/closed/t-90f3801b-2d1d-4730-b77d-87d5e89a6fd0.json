@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-90f3801b-2d1d-4730-b77d-87d5e89a6fd0",
   "title": "OARGT reads an error page as no debts",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "An answer that is not the RECIBOS page or a zones document makes oargt recibos fail."
+  ],
+  "closed": "2026-12-24",
+  "result": "OARGT reads an error page as no debts",
+  "evidence": [
+    "Fixed in 99f7f8b with unit tests on synthetic answers; pnpm check:ci green (2818 tests passed)."
   ]
 }

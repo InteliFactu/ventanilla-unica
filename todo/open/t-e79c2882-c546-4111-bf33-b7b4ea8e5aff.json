@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-e79c2882-c546-4111-bf33-b7b4ea8e5aff",
   "title": "CI and the publish gate skip every xmlsec1 check of the XAdES and FACe signatures",
-  "state": "pending",
+  "state": "in_progress",
   "category": "testing",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Result: a change that makes firmar xml or the FACe requests produce signatures that do not verify can pass CI and be published, unless it was also run on a machine that has xmlsec1. README.md:555 says those examples are verified in the test suite. The skip is only visible in the test summary.",
     "Smallest next step: install xmlsec1 with apt-get before check:ci in both workflows, and make hasXmlsec throw when the CI variable is set and the binary is missing.",
