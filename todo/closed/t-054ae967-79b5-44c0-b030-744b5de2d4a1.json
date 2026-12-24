@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-054ae967-79b5-44c0-b030-744b5de2d4a1",
   "title": "registradores comparecer loses the may-have-been-accepted warning when the connection fails",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "a timeout or dropped connection of the acceptance POST, or a failure of the listing or download after it, says the notification may be accepted or was accepted; tests cover each"
+  ],
+  "closed": "2026-12-24",
+  "result": "registradores comparecer loses the may-have-been-accepted warning when the connection fails",
+  "evidence": [
+    "Fixed in 2fea43c with tests; full gate green (2913 passed, 29 skipped for the missing xmlsec1 on the gate host): a lost acceptance answer and a failed listing after it both say what to check."
   ]
 }

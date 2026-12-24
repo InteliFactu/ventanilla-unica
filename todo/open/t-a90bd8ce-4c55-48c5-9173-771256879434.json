@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-a90bd8ce-4c55-48c5-9173-771256879434",
   "title": "firmar pdf fails on a PDF whose cross-reference stream gives DecodeParms as an array",
-  "state": "pending",
+  "state": "in_progress",
   "category": "signing",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Evidence: src/signing/pades/parsers/applyPngPredictor.ts:8-9 ignores a DecodeParms that is not a dictionary, while the Filter array form is accepted by selectSingleFilter. A script changed the object-stream fixture to /Filter [/FlateDecode] /DecodeParms [<< /Columns 4 /Predictor 12 >>] and signPdf threw 'no indirect object at offset'; the dictionary form signs.",
     "Smallest next step: take the first item when DecodeParms is an array."

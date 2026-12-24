@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-17837dbd-d658-47bc-8245-1415cde57e53",
   "title": "carpeta registros --hasta alone is refused for a date older than 30 days",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Evidence: src/carpeta/registries/builders/buildRegistryQuery.ts:24-28 takes the default start from now, not from --hasta, so --hasta with an older date throws '--desde must not be after --hasta' although no --desde was given.",
     "Smallest next step: compute to first and derive the default from it."

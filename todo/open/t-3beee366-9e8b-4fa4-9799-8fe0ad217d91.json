@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-3beee366-9e8b-4fa4-9799-8fe0ad217d91",
   "title": "firmar pdf writes a backslash before a comma in the signer's name",
-  "state": "pending",
+  "state": "in_progress",
   "category": "signing",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Reproduced on 2026-12-24 with a throwaway certificate, CN 'EMPRESA EJEMPLO, S.L.': the visible stamp, the /Name entry of the signature and the JSON signer all show 'EMPRESA EJEMPLO\\, S.L.'. The signature itself is valid; the text shown to the reader is wrong, and a signed PDF cannot be corrected without signing again.",
     "Smallest next step: undo the escapes (backslash plus character) in selectCommonName, and use the same helper in src/cli/commands/aeatPresentar111.ts:17-18, which reads the CN in the same way for its plan.",

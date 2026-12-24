@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-68cba7fe-b763-4f66-a972-bab3dbc98ea0",
   "title": "firmar pdf reports visible: false for a signature it drew, and visible: true when nothing was drawn",
-  "state": "pending",
+  "state": "in_progress",
   "category": "signing",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Input: firmar pdf --in a.pdf --out b.pdf --posicion 36,36,336,86 (or --texto t) without --visible si. src/signing/pades/mappers/signatureRequestOf.ts:25-28 draws the stamp when visible, rect or text is given, but src/signing/pades/signPdfFile.ts:36 reports only options.visible === true. Result: the PDF has a stamp and the JSON says visible: false.",
     "The opposite case: --visible si --campo F on an existing field with /Rect [0 0 0 0] draws nothing (src/signing/pades/update/planExistingField.ts:29-33) and the JSON says visible: true.",

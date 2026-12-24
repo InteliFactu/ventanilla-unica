@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-32d2b2c7-209c-45b8-8c1c-a873165ede68",
   "title": "calendario fiscal gives a direct-debit date for modelo 102 that the AEAT page no longer shows",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Input: calendario fiscal --ejercicio 2026 --modelo 102. Result: domiciliacion.hasta 2026-09-30, with a rule text that says the direct debit can be set up until 30 September.",
     "Source: src/tools/calendar/data/2026/incomeTax2026.ts:38 and :44. The first page listed in calendar2026.ts, read on 2026-12-24, gives for modelo 102 of 2026: direct debit until 2 November, for those who debited the first instalment. The page for 2027 gives 2 November too. The 2025 page still says 30 September, so calendar 2025 is right.",

@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-4e8fd59f-5e9e-48bf-ab7a-dd6a42683b1d",
   "title": "README says nothing pays except aeat pagar, but aeat pagar-autoliquidacion also charges the account",
-  "state": "pending",
+  "state": "in_progress",
   "category": "documentation",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "README.md:738 and README.es.md:306 say the tool never pays except through aeat pagar. aeat pagar-autoliquidacion --confirmar si debits the account and returns the NRC (src/cli/commands/aeatPagarAutoliquidacion.ts:9-16), so a reader who relies on that line expects no charge from it. Smallest next step: name both commands on that line.",
     "The same command, aeat presentar111, presentar200 and presentar232 are listed under 'Offline tools' (README.md:554-581, closed by 'No certificate needed') and 'Utilidades sin certificado' (README.es.md:212-221), though they need the certificate and contact the AEAT. Smallest next step: move the four rows to the Writing table."

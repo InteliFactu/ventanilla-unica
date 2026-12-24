@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-e0f84363-bc30-4a19-9cc0-8f7d02d8098c",
   "title": "rolece solicitud loses the filing outcome when the signed post fails, and a same-day retry cannot save the acknowledgement page",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "a connection failure of the signed post says the application may be filed and names rolece estado; the signed XML is saved before the post; a second run on the same day saves its own files; tests cover both"
+  ],
+  "closed": "2026-12-24",
+  "result": "rolece solicitud loses the filing outcome when the signed post fails, and a same-day retry cannot save the acknowledgement page",
+  "evidence": [
+    "Fixed in 2fea43c with tests; full gate green (2913 passed, 29 skipped for the missing xmlsec1 on the gate host): signed XML written before the post, post guarded, time in the file stem."
   ]
 }

@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-779baae4-ad7a-4a07-b33c-c444228b812e",
   "title": "STA commands say the tool cannot confirm contact data, but caceres and oargt datos-contacto do it",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Evidence: src/sta/session/openStaSession.ts:16-19 stops with \"the sede asks the holder to confirm contact data first; that is a write this tool does not make\", for every STA sede. src/cli/commands/caceresDatosContacto.ts and oargtDatosContacto.ts make exactly that write with --confirmar si.",
     "Effect: a holder who meets the gate in, for example, caceres notificaciones is told to leave the tool instead of being given the command that opens the session.",

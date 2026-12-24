@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-316f8dda-b42a-4cf9-97e8-6638ffab14ba",
   "title": "caceres certificado-padron issues the certificate and discards it without --out",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Evidence: src/sta/padron/certificate/issueStaPadronCertificate.ts:33-46 requests the PDF and, with no outDir, returns pdfPath undefined and the byte count only.",
     "Smallest next step: require --out when --confirmar si is given."

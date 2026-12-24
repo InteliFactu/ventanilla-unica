@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-8e0b9946-6d0e-44ea-90cc-86980ffaa855",
   "title": "registradores cargar-cartera reads any wallet service error as no wallet",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Evidence: src/registradores/abonado/wallet/fetchWalletMinimum.ts:33-42 returns active: false for every answer that is not a 200 with a number, and src/registradores/abonado/wallet/requestWalletLoad.ts:30-37 then says the wallet is not created yet. The comment names E0013 as the no-wallet answer. A script with a 500 JSON answer got active: false.",
     "Smallest next step: check the answer's code before returning active: false."

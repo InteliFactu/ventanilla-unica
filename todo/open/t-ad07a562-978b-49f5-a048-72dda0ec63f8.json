@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-ad07a562-978b-49f5-a048-72dda0ec63f8",
   "title": "signAutoScript ignores tsaURL on CAdES and XAdES cosign and countersign",
-  "state": "pending",
+  "state": "in_progress",
   "category": "signing",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Evidence: src/signing/autoscript/multisignAutoScriptCades.ts and multisignAutoScriptXades.ts never read tsaURL or the post function they receive, while signAutoScriptCades.ts and signAutoScriptFamily.ts stamp a first signature and multisignAutoScript.ts stamps a PAdES cosignature. The README describes the operations without this limit.",
     "Effect: a page that asks for a timestamped cosignature gets one without it and no error.",

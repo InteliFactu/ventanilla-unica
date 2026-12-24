@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-38be3295-7309-417c-a5ec-f63c018ad1c7",
   "title": "firmar pdf --campo says a signature field does not exist when its name has an accent or is stored in another encoding",
-  "state": "pending",
+  "state": "in_progress",
   "category": "signing",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "src/signing/pades/selectors/selectFieldByName.ts:14-17 compares the raw text of /T with the one form pdfTextString writes: a plain literal for ASCII, or upper-case UTF-16BE hexadecimal otherwise. A PDF may store the same name in other valid ways (ISO 32000-1, 7.3.4 and 7.9.2.2), and PDFDocEncoding is the usual one for a name such as 'Firma técnico'.",
     "Reproduced on 2026-12-24 with synthetic PDFs: --campo 'Firma técnico' fails with 'no signature field named Firma técnico' when /T is a PDFDocEncoding literal or lower-case hexadecimal; --campo Firma fails when /T is the same word as UTF-16BE hexadecimal. It works only when /T has exactly the form this code writes. Nothing wrong is signed: the command refuses.",

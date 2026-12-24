@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-be20e676-cd82-4b5b-a87a-21b3f0ebbc9b",
   "title": "AEAT signature screens cut the signer's name at an apostrophe",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "parseSignatureIdentity returns the whole name for _fbNombre=\"O'DONNELL GARCIA ANA\", with a test"
+  ],
+  "closed": "2026-12-24",
+  "result": "AEAT signature screens cut the signer's name at an apostrophe",
+  "evidence": [
+    "Fixed in 2fea43c with tests; full gate green (2913 passed, 29 skipped for the missing xmlsec1 on the gate host): O'DONNELL is kept with either quote and when escaped."
   ]
 }

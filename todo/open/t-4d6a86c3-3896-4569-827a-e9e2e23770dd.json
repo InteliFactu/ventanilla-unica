@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-4d6a86c3-3896-4569-827a-e9e2e23770dd",
   "title": "junta and caceres aportar shift the descriptions when one entry is blank",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Evidence: src/sta/registry/validators/validateContributionQuery.ts:14-17 removes blank entries with filter(Boolean), so --descripciones 'a||c' gives document 2 the text of document 3. src/sta/registry/submitRegistryEntry.ts:38 assigns them by position.",
     "Smallest next step: keep blank entries as undefined."

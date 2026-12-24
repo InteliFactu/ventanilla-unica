@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-b1b2b128-a39f-44c5-873f-eb601ee7b00c",
   "title": "Names with ç, ã, à and similar letters are read and posted as HTML entities",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "unescapeHtml decodes every Latin-1 named entity (or the full HTML set) and leaves unknown names as they are; tests cover ccedil, atilde, agrave, deg and middot"
+  ],
+  "closed": "2026-12-24",
+  "result": "Names with ç, ã, à and similar letters are read and posted as HTML entities",
+  "evidence": [
+    "Fixed in 2fea43c with tests; full gate green (2913 passed, 29 skipped for the missing xmlsec1 on the gate host): every Latin-1 named entity decoded, names with digits included."
   ]
 }

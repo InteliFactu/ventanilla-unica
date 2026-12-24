@@ -15,6 +15,7 @@
     "Also capture the Mis expedientes page of the Carpeta Justicia for a holder without expedientes: its wording is unknown, so the command returns an empty list with a note asking to confirm it.",
     "Also capture: an empty result in SCEJ-MANT (aeat declaraciones) and SCGI-DTRA (aeat informativas), and the SRAF page of a holder without agreements (aeat deudas). Until then an answer without the grid or table is an error that says it does not prove an empty list.",
     "Also capture the page charset where a holder name is typed in selfAssessmentDraft/fetchers/identifyCensusHolder.ts and powers/acceptance/fetchers/postPowerSignature.ts: both send UTF-8, and the appearance page turned out to be ISO-8859-15.",
-    "Also capture the DGT page Mis vehiculos of a holder without vehicles: dgt vehiculos fails on a page without its table because that wording is unknown."
+    "Also capture the DGT page Mis vehiculos of a holder without vehicles: dgt vehiculos fails on a page without its table because that wording is unknown.",
+    "The 036 page 13 limit of 12 sucesores in deregistrationProblems.ts has no source: capture the form with the largest list it accepts, or cite an AEAT document."
   ]
 }

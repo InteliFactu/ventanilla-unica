@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-7623a9a6-6b37-4963-b98a-87f1d02331a8",
   "title": "Save the filed 036 PDF when aeat domicilio gets --out",
-  "state": "pending",
+  "state": "in_progress",
   "category": "general",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-22",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "aeat domicilio accepts --out without error but never uses it (src/cli/commands/aeatDomicilio.ts does not pass it to changeTaxAddress), so the filed 036 has to be fetched afterwards with aeat cotejo --csv. The CSV is in receipt.urls. A download failure after filing must not look like a failed filing, since a retry files another 036."
   ],
