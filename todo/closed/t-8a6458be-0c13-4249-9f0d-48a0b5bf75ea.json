@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-8a6458be-0c13-4249-9f0d-48a0b5bf75ea",
   "title": "Compare --nif with the session holder in aeat certificado-censal",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "a --nif that differs from the signature screen holder is refused before the emission, with a test"
+  ],
+  "closed": "2026-12-24",
+  "result": "Compare --nif with the session holder in aeat certificado-censal",
+  "evidence": [
+    "db10413: another --nif is refused before any request (certificate holder) and before the emission (signature screen holder); tests. pnpm check:ci parts on the Linux server: 2846 passed, 28 skipped for want of xmlsec1 there"
   ]
 }

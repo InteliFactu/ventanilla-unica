@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-11e571a8-077e-4651-b2a0-b01b6065a24a",
   "title": "dehu comunicaciones --out ignores --nif and downloads every holder's documents",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Evidence: src/cli/commands/dehuComunicaciones.ts:27-45. Without --out the command passes selectDehuListingNif(options.nif, identity); with --out it calls downloadNotificationDocuments with only year, ids and collection, so --nif is read by nothing and no warning is given.",
     "Smallest next step: pass the selected NIF to the download selection, or throw when both options are given."

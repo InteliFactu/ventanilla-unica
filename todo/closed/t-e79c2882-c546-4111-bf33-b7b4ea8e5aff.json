@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-e79c2882-c546-4111-bf33-b7b4ea8e5aff",
   "title": "CI and the publish gate skip every xmlsec1 check of the XAdES and FACe signatures",
-  "state": "in_progress",
+  "state": "done",
   "category": "testing",
   "type": "bug",
   "priority": "normal",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "The CI verify job and the publish gate run the xmlsec1 tests with none skipped, and a missing xmlsec1 fails the run in CI"
+  ],
+  "closed": "2026-12-24",
+  "result": "CI and the publish gate skip every xmlsec1 check of the XAdES and FACe signatures",
+  "evidence": [
+    "db10413: ci.yml and publish.yml install xmlsec1, hasXmlsec throws under GITHUB_ACTIONS without it; the ten files pass with Ubuntu 24.04's xmlsec1 1.2.39 and none skipped (137 passed). pnpm check:ci parts on the Linux server: 2846 passed, 28 skipped for want of xmlsec1 there"
   ]
 }

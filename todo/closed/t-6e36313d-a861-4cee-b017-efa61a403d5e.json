@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-6e36313d-a861-4cee-b017-efa61a403d5e",
   "title": "CIRBE report request is reported as failed when the follow-up list fails",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "A failure of listRiskRequests after the submit still returns registered: true with a note."
+  ],
+  "closed": "2026-12-24",
+  "result": "CIRBE report request is reported as failed when the follow-up list fails",
+  "evidence": [
+    "db10413: requestRiskReport returns registered with a note when the list fails, and a lost submit answer says the request may be registered; tests. pnpm check:ci parts on the Linux server: 2846 passed, 28 skipped for want of xmlsec1 there"
   ]
 }

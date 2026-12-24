@@ -2,17 +2,26 @@
   "tadu": 2,
   "id": "t-ec4f880a-927a-4575-85b0-230d5ca4d392",
   "title": "Declare the emit effect on the report and certificate emitters",
-  "state": "pending",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-08",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "discovered_from": "t-782cd0cf-3e66-4401-a729-b02321012598",
   "notes": [
     "CommandEffect.ts:4 defines emit as asking the portal to generate a document that may count against a daily cap, and README.md 'What it will not do' says those commands say so in --help. Only aeatBorradorAutoliquidacion, aeatCertificadoCorriente and cirbeInforme declare effect: 'emit'. tgssDeuda, tgssCorriente, tgssVidaLaboral, tgssSituacion, tgssNss, tgssDatos, tgssAlta, tgssEmpresario, tgssBases, aeatCertificadoCensal and sepeCertificado declare no effect, so their help prints 'Reads only.' (commandEffectNotes.ts:3). TGSS refuses around the third request per holder and day. Smallest next step: add the effect to each after confirming it emits, and assert it in commandRegistry.test.ts."
   ],
   "done_when": [
     "the help of every emitting command prints the emit note"
+  ],
+  "closed": "2026-12-24",
+  "result": "Declare the emit effect on the report and certificate emitters",
+  "evidence": [
+    "The eleven emitting commands declare effect emit; commandRegistry.test.ts checks that every Emit command says in its help that it may count against a daily limit. pnpm check:ci parts on a clean Linux checkout: 2857 tests passed, 28 xmlsec1 tests skipped there."
   ]
 }

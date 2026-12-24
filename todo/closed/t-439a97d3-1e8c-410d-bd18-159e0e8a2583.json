@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-439a97d3-1e8c-410d-bd18-159e0e8a2583",
   "title": "Add command and fill-step tests for aeat actividades",
-  "state": "in_progress",
+  "state": "done",
   "category": "testing",
   "type": "test",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "a command test proves nothing is filed without --confirmar si, and a fake-client test records the events fillActivities sends"
+  ],
+  "closed": "2026-12-24",
+  "result": "Add command and fill-step tests for aeat actividades",
+  "evidence": [
+    "db10413: aeatActividades.test.ts and fillActivities.test.ts. pnpm check:ci parts on the Linux server: 2846 passed, 28 skipped for want of xmlsec1 there"
   ]
 }

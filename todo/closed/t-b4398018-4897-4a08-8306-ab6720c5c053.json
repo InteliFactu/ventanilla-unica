@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-b4398018-4897-4a08-8306-ab6720c5c053",
   "title": "Check calendar dates and the NIF control character in the modelo 036 offline checks",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "an impossible date and a NIF with a wrong control character are reported in the plan notes without a request"
+  ],
+  "closed": "2026-12-24",
+  "result": "Check calendar dates and the NIF control character in the modelo 036 offline checks",
+  "evidence": [
+    "db10413: calendar date and NIF control character checked offline for activities, deregistration and successors; tests. pnpm check:ci parts on the Linux server: 2846 passed, 28 skipped for want of xmlsec1 there"
   ]
 }
