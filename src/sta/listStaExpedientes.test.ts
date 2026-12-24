@@ -19,7 +19,7 @@ const fakeClient = (): HttpClient => ({
       const text = url.includes('submitAjax')
         ? archived
           ? `<zones><![CDATA[var ds_EXPEDIENTES_FULL_ARCHIVADOS = [${archivedRow}];]]></zones>`
-          : ''
+          : '<zones></zones>'
         : `${session}<script>var ds_EXPEDIENTES_FULL_ENCURSO = [${openRow}];</script>`
       return Promise.resolve({
         status: 200,

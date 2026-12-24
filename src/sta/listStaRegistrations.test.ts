@@ -8,7 +8,7 @@ const session = '<a href="/sta/CarpetaPrivate/Logout?EXIT=true">Salir</a>'
 const fakeClient = (): HttpClient => ({
   request: vi.fn<HttpClient['request']>().mockImplementation(async (url) => {
     const text = url.includes('submitAjax')
-      ? 'var ds_ANOTACION_REPRESENTANTE = [{"ANNOTNUMBER":"2","ANNOTTS":"21/11/2025 12:51:30","ANNOTGROUPDESC":"Licencias","ABSTRACT":"Subsanación"}];'
+      ? '<zones><![CDATA[var ds_ANOTACION_REPRESENTANTE = [{"ANNOTNUMBER":"2","ANNOTTS":"21/11/2025 12:51:30","ANNOTGROUPDESC":"Licencias","ABSTRACT":"Subsanación"}];]]></zones>'
       : `${session}<script>var ds_ANOTACION_INTERESADO = [{"ANNOTNUMBER":"1","ANNOTTS":"08/10/2024 12:26:45","ANNOTGROUPDESC":"Intervención","ABSTRACT":"Factura"}];</script>`
     return Promise.resolve({
       status: 200,

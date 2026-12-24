@@ -11,10 +11,10 @@ export const findPaidNrc = async (
   const reference = justificante.toUpperCase()
   const payment = parsePaymentRows(table).find(
     (row) =>
-      row.nrc.toUpperCase().startsWith(reference) ||
+      row.nrc?.toUpperCase().startsWith(reference) ||
       row.justificante.toUpperCase() === reference,
   )
-  if (payment) return payment.nrc
+  if (payment?.nrc) return payment.nrc
   if (rows.some((row) => row[2]?.toUpperCase() === reference))
     throw new Error(
       `AEAT: MisPagos lists justificante ${justificante} without an NRC; debit blocked`,

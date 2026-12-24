@@ -258,6 +258,13 @@ All notable changes to this project are documented here. The format follows
   and which command lists it, when the last answer is lost or proves nothing.
   When a download or a save fails after the filing, the registry number and the
   CSV are still returned, with `saveError`.
+- An error page, an expired session or a list cut short is no longer read as
+  "nothing there" by `junta deudas` and the other Carpeta Ciudadana lists,
+  `dehu list`, `dehu comunicaciones`, `dehu documentos`, `oargt recibos`, the
+  `junta` and `caceres` lists of expedientes, notifications and registry
+  entries, `aeat pagos` and `tgss deuda`: the command fails and says so.
+  `aeat pagos` also lists the payments without a receipt link, and the DEHU
+  lists count the items they could not read as `skipped`.
 - `junta carpeta-comparecer` says that the notification is accepted, and how to
   get its PDF, when a step after the acceptance fails.
 - `registradores alta-abonado` reports the sign-up as executed only when the

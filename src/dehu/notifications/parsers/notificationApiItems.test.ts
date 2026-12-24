@@ -18,9 +18,12 @@ describe('notificationApiItems', () => {
     expect(result[0]).toMatchObject({ identifier: 'X1' })
   })
 
-  it('returns an empty list when items is missing or not an array', () => {
-    expect(notificationApiItems({})).toEqual([])
-    expect(notificationApiItems({ items: 'nope' })).toEqual([])
-    expect(notificationApiItems('nope')).toEqual([])
-  })
+  it.each([{}, { items: 'nope' }, 'nope'])(
+    'refuses an answer without an items array: %j',
+    (json) => {
+      expect(() => notificationApiItems(json)).toThrow(
+        'DEHU: the notifications answer has no items array',
+      )
+    },
+  )
 })

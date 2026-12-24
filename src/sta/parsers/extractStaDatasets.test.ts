@@ -12,12 +12,18 @@ describe('extractStaDatasets', () => {
     })
   })
 
-  it('skips unclosed arrays and non-object rows', () => {
+  it('skips non-object rows and variables that are not arrays', () => {
     expect(
-      extractStaDatasets('var ds_A = [1, {"k":2}, null]; var ds_B = ['),
+      extractStaDatasets('var ds_A = [1, {"k":2}, null]; var ds_B = null;'),
     ).toEqual({
       A: [{ k: 2 }],
     })
+  })
+
+  it('refuses an array cut short', () => {
+    expect(() => extractStaDatasets('var ds_B = [{"k":1}')).toThrow(
+      'STA: the list B arrived incomplete',
+    )
   })
 
   it('answers nothing for a page without datasets', () => {

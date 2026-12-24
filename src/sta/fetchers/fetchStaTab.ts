@@ -8,7 +8,8 @@ import { staTabBody } from './staTabBody'
 /**
  * Select one tab of an STA page: open the page, then post the TABSEL the
  * page's own radio sends. The answer is an XML `<zones>` document whose
- * scripts carry the tab's `ds_*` rows.
+ * scripts carry the tab's `ds_*` rows. A tab without rows omits its script,
+ * so any other answer is refused rather than read as an empty tab.
  */
 export const fetchStaTab = async (
   client: HttpClient,
@@ -26,5 +27,9 @@ export const fetchStaTab = async (
       headers: { 'X-Requested-With': 'XMLHttpRequest' },
     },
   )
+  if (response.status !== 200 || !response.text.includes('<zones'))
+    throw new Error(
+      `${new URL(origin).hostname}: the tab ${tab.tab} of ${tab.pageCode} answered HTTP ${String(response.status)} without its list; what it holds is unknown`,
+    )
   return extractStaDatasets(response.text)
 }

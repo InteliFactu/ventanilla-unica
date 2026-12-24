@@ -37,6 +37,10 @@ export const downloadNotificationDocuments = async (
   const notes = [
     'reads realized notifications or communications only; none is opened',
   ]
+  if (realized.skipped !== undefined)
+    notes.push(
+      `${String(realized.skipped)} item(s) of the year's list could not be read and were not downloaded`,
+    )
   const downloaded: DownloadedDocument[] = []
   for (const [index, notification] of selected.entries()) {
     const reference = notification.reference

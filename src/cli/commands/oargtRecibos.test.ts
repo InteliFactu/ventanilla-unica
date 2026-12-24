@@ -13,6 +13,7 @@ const page = (url: string, text: string): HttpResponse => ({
 })
 
 const url = 'https://sede.oargt.es/x'
+const noRows = '<zones><zone id="DEUDAPENDIENTE"></zone></zones>'
 
 describe('oargtRecibos', () => {
   it('declares its shape', () => {
@@ -24,7 +25,7 @@ describe('oargtRecibos', () => {
   it('only fetches the pagados tab when --include paid is given', async () => {
     const request = vi
       .fn<HttpClient['request']>()
-      .mockResolvedValue(page(url, '<p>no rows</p>'))
+      .mockResolvedValue(page(url, noRows))
     const client: HttpClient = { request, cookie: () => undefined }
     await oargtRecibos.run(client, { include: undefined })
     expect(request).toHaveBeenCalledTimes(3)
@@ -42,7 +43,7 @@ describe('oargtRecibos', () => {
   it('fetches the pagados tab too when asked', async () => {
     const request = vi
       .fn<HttpClient['request']>()
-      .mockResolvedValue(page(url, '<p>no rows</p>'))
+      .mockResolvedValue(page(url, noRows))
     const client: HttpClient = { request, cookie: () => undefined }
     await oargtRecibos.run(client, { include: 'paid' })
     expect(request).toHaveBeenCalledTimes(4)
@@ -52,7 +53,7 @@ describe('oargtRecibos', () => {
     const request = vi
       .fn<HttpClient['request']>()
       .mockResolvedValueOnce(page(url, '<p>ok</p>'))
-      .mockResolvedValueOnce(page(url, '<p>no rows</p>'))
+      .mockResolvedValueOnce(page(url, noRows))
       .mockResolvedValueOnce(
         page(
           url,

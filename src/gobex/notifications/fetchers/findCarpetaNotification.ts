@@ -30,7 +30,10 @@ export const findCarpetaNotification = async (
       .filter((number) => !seen.has(number))
     if (!scroller || fresh.length === 0 || next > 50) break
     for (const number of fresh) seen.add(number)
-    page = await fetchScrollerPage(client, results, scroller, next)
+    page = await fetchScrollerPage(client, results, scroller, {
+      page: next,
+      gridId: grid.id,
+    })
   }
   throw new Error(
     `Junta: notification ${id} is not in the Carpeta Ciudadana (junta carpeta-notificaciones lists them)`,

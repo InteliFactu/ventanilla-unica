@@ -36,9 +36,9 @@ describe('extractReceiptJson', () => {
     expect(extractReceiptJson('<div>no receipts here</div>')).toEqual([])
   })
 
-  it('answers an empty array when the array never closes', () => {
-    expect(extractReceiptJson('var dataset_DEUDAPENDIENTE = [{"a":1}')).toEqual(
-      [],
-    )
+  it('refuses an array that never closes', () => {
+    expect(() =>
+      extractReceiptJson('var dataset_DEUDAPENDIENTE = [{"a":1}'),
+    ).toThrow('OARGT: the list of receipts arrived incomplete')
   })
 })

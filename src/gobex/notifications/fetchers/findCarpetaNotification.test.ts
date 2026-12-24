@@ -56,6 +56,17 @@ describe('findCarpetaNotification', () => {
     expect(client.request).toHaveBeenCalledTimes(3)
   })
 
+  it('does not say a notification is missing when page 2 has no rows', async () => {
+    const client = fakeCarpetaClient(
+      search,
+      carpetaAnswer(carpetaListPage([first], { scroller: true })),
+      carpetaAnswer('<p>Acceder</p>'),
+    )
+    await expect(findCarpetaNotification(client, 'NOT-3')).rejects.toThrow(
+      'the list is incomplete',
+    )
+  })
+
   it('refuses a row without a link and a page without the grid', async () => {
     await expect(
       findCarpetaNotification(

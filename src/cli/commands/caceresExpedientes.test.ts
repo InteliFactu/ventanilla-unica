@@ -12,7 +12,7 @@ describe('caceresExpedientes', () => {
       url: 'https://sede.example.es/',
       headers: {},
       body: Buffer.alloc(0),
-      text: 'CarpetaPrivate/Logout',
+      text: 'CarpetaPrivate/Logout <zones></zones>',
     })
     const result = await caceresExpedientes.run(
       { request, cookie: () => undefined },

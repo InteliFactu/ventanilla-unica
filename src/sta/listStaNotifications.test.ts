@@ -16,8 +16,8 @@ const fakeRequest = () =>
       const name = `${form?.['eventObject'] === 'REP_TABBER' ? 'REP_' : ''}${(form?.['eventArguments'] ?? '').replace('SELECTED=', '')}`
       text =
         name === 'REP_ACEPTADA'
-          ? `var ds_NOTIFICACIONES_${name} = [${row('R1')}];`
-          : ''
+          ? `<zones><![CDATA[var ds_NOTIFICACIONES_${name} = [${row('R1')}];]]></zones>`
+          : '<zones></zones>'
     }
     return Promise.resolve({
       status: 200,

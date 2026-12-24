@@ -14,18 +14,21 @@ const page = (text: string): HttpResponse => ({
   text,
 })
 
+const rows =
+  '<table class="rich-table" id="f:grid"><tbody><tr class="rich-table-row "><td>a</td></tr></tbody></table>'
+
 const scroller = { scrollerId: 'f:pages', formId: 'f' }
 
 describe('fetchScrollerPage', () => {
   it('posts the A4J page request with the form fields', async () => {
-    const request = vi.fn<HttpClient['request']>().mockResolvedValue(page(''))
+    const request = vi.fn<HttpClient['request']>().mockResolvedValue(page(rows))
     await fetchScrollerPage(
       { request, cookie: () => undefined },
       page(
         '<form id="f" action="x.jsf"><input type="hidden" name="f" value="f"/></form>',
       ),
       scroller,
-      3,
+      { page: 3, gridId: 'f:grid' },
     )
     expect(request).toHaveBeenCalledWith(url, {
       timeoutMs: 180_000,
@@ -48,7 +51,7 @@ describe('fetchScrollerPage', () => {
         { request, cookie: () => undefined },
         page('<p/>'),
         scroller,
-        2,
+        { page: 2, gridId: 'f:grid' },
       ),
     ).rejects.toThrow('Junta: no form f to page with')
   })

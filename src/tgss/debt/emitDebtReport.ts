@@ -8,7 +8,8 @@ import type { EmitDebtReportOutcome } from './types/EmitDebtReportOutcome'
 /**
  * Emit the "informe de deuda" of the holder (AECPSED1 option 7, or 6 for
  * the total-only report). The portal answers a message instead of a
- * document when it finds no debt, which is the `hasDebt: false` branch.
+ * document when it finds no debt, which is the `hasDebt: false` branch; any
+ * other message is a refusal that proves nothing about the debt.
  */
 export const emitDebtReport = async (
   client: HttpClient,
@@ -20,7 +21,10 @@ export const emitDebtReport = async (
     session,
     debtReportCertificado[kind],
   )
-  return outcome.issued
-    ? { hasDebt: true, xml: outcome.xml }
-    : { hasDebt: false, message: outcome.message }
+  if (outcome.issued) return { hasDebt: true, xml: outcome.xml }
+  if (!/NO SE HA ENCONTRADO DEUDA/i.test(outcome.message))
+    throw new Error(
+      `TGSS: the debt report was refused, so the debt is unknown: ${outcome.message}`,
+    )
+  return { hasDebt: false, message: outcome.message }
 }

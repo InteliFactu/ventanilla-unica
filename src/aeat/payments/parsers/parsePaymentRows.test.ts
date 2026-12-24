@@ -37,6 +37,16 @@ describe('parsePaymentRows', () => {
     expect(rows[2]?.importe).toEqual({ text: '55,70', amount: 55.7 })
   })
 
+  it('lists a payment whose row has no Descargar link, without NRC', () => {
+    const rows = parsePaymentRows(
+      '<table><tr><td>Tasa</td><td>791</td><td>7915000000003</td><td>55,70 €</td><td>0049</td><td>10/06/2026</td><td></td></tr></table>',
+    )
+
+    expect(rows).toHaveLength(1)
+    expect(rows[0]?.nrc).toBeUndefined()
+    expect(rows[0]?.justificante).toBe('7915000000003')
+  })
+
   it('answers an empty list on a page without payments', () => {
     expect(parsePaymentRows('<table><tr><td>Nada</td></tr></table>')).toEqual(
       [],

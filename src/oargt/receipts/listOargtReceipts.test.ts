@@ -18,6 +18,8 @@ const ajaxUrl = 'https://sede.oargt.es/sta/CarpetaPrivate/submitAjax.aa'
 const recibosUrl =
   'https://sede.oargt.es/sta/CarpetaPrivate/doEvent?PAGE_CODE=RECIBOS'
 
+const emptyRecibos = '<div id="DEUDAPENDIENTE">no rows</div>'
+
 const voluntariaRow =
   '{"referen":"117","render_situacion":"Voluntaria","intypename":"Tasas","entityname":"AYUNTAMIENTO DE EJEMPLO","importePrincipal":158.24,"importePendiente":"158.24","isDomiciliado":true,"isCobrado":false}'
 
@@ -50,6 +52,33 @@ describe('listOargtReceipts', () => {
       ],
     })
     expect(request).toHaveBeenCalledTimes(2)
+  })
+
+  it.each([
+    ['an HTTP 500', { ...page(recibosUrl, emptyRecibos), status: 500 }],
+    ['a login page', page(recibosUrl, '<p>Acceder</p>')],
+  ])('refuses %s instead of reporting no debts', async (_reason, answer) => {
+    const request = vi
+      .fn<HttpClient['request']>()
+      .mockResolvedValueOnce(page(publicUrl, '<p>ok</p>'))
+      .mockResolvedValueOnce(answer)
+    const client: HttpClient = { request, cookie: () => undefined }
+    await expect(
+      listOargtReceipts(client, { includePaid: false }),
+    ).rejects.toThrow('unknown, not zero')
+    expect(request).toHaveBeenCalledTimes(2)
+  })
+
+  it('refuses an expired session on the ejecutiva tab', async () => {
+    const request = vi
+      .fn<HttpClient['request']>()
+      .mockResolvedValueOnce(page(publicUrl, '<p>ok</p>'))
+      .mockResolvedValueOnce(page(recibosUrl, emptyRecibos))
+      .mockResolvedValueOnce(page(ajaxUrl, '<p>Acceder</p>'))
+    const client: HttpClient = { request, cookie: () => undefined }
+    await expect(
+      listOargtReceipts(client, { includePaid: false }),
+    ).rejects.toThrow('the ejecutiva tab answered HTTP 200 without its list')
   })
 
   it('lists voluntaria and ejecutiva by default, without the pagados tab', async () => {
@@ -87,7 +116,7 @@ describe('listOargtReceipts', () => {
     const request = vi
       .fn<HttpClient['request']>()
       .mockResolvedValueOnce(page(publicUrl, '<p>ok</p>'))
-      .mockResolvedValueOnce(page(recibosUrl, '<p>no rows</p>'))
+      .mockResolvedValueOnce(page(recibosUrl, emptyRecibos))
       .mockResolvedValueOnce(
         page(
           ajaxUrl,
@@ -123,7 +152,7 @@ describe('listOargtReceipts', () => {
     const request = vi
       .fn<HttpClient['request']>()
       .mockResolvedValueOnce(page(publicUrl, '<p>ok</p>'))
-      .mockResolvedValueOnce(page(recibosUrl, '<p>no rows</p>'))
+      .mockResolvedValueOnce(page(recibosUrl, emptyRecibos))
       .mockResolvedValueOnce(
         page(
           ajaxUrl,
@@ -146,7 +175,7 @@ describe('listOargtReceipts', () => {
     const request = vi
       .fn<HttpClient['request']>()
       .mockResolvedValueOnce(page(publicUrl, '<p>ok</p>'))
-      .mockResolvedValueOnce(page(recibosUrl, '<p>no rows</p>'))
+      .mockResolvedValueOnce(page(recibosUrl, emptyRecibos))
       .mockResolvedValueOnce(
         page(
           ajaxUrl,

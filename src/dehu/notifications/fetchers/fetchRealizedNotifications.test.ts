@@ -5,10 +5,10 @@ import type { HttpResponse } from '../../../http/types/HttpResponse'
 import { communicationsCollection } from '../../api/communicationsCollection'
 import { fetchRealizedNotifications } from './fetchRealizedNotifications'
 
-const jsonPage = (body: unknown): HttpResponse => {
+const jsonPage = (body: unknown, status = 200): HttpResponse => {
   const text = JSON.stringify(body)
   return {
-    status: 200,
+    status,
     url: 'https://dehu.redsara.es/api/v1/realized_notifications',
     headers: {},
     body: Buffer.from(text),
@@ -57,6 +57,36 @@ describe('fetchRealizedNotifications', () => {
 
     expect(result.notifications).toHaveLength(101)
     expect(result.pages).toBe(13)
+  })
+
+  it.each([
+    [jsonPage({ error: 'unauthorized' }, 401), 'answered HTTP 401'],
+    [jsonPage({ error: 'try later' }), 'has no items array'],
+  ])('refuses an error answer instead of none', async (answer, message) => {
+    const request = vi.fn<HttpClient['request']>().mockResolvedValue(answer)
+    const client: HttpClient = { request, cookie: () => undefined }
+
+    await expect(
+      fetchRealizedNotifications(client, 'TOKEN', 2026),
+    ).rejects.toThrow(message)
+  })
+
+  it('reads on after a full page with an unreadable item, and counts it', async () => {
+    const page = Array.from({ length: 100 }, (_unused, index) =>
+      index === 0 ? { identifier: 'incomplete' } : item,
+    )
+    const request = vi
+      .fn<HttpClient['request']>()
+      .mockResolvedValueOnce(jsonPage({ items: page }))
+      .mockResolvedValueOnce(jsonPage({ items: [item] }))
+      .mockResolvedValue(jsonPage({ items: [] }))
+    const client: HttpClient = { request, cookie: () => undefined }
+
+    const result = await fetchRealizedNotifications(client, 'TOKEN', 2026)
+
+    expect(result.notifications).toHaveLength(100)
+    expect(result.pages).toBe(13)
+    expect(result.skipped).toBe(1)
   })
 
   it('sweeps communications by their availability date when asked', async () => {

@@ -36,5 +36,6 @@ export const listCommunications = async (
     communications,
     count: communications.length,
     pages: sweep.pages,
+    ...(sweep.skipped !== undefined && { skipped: sweep.skipped }),
   }
 }

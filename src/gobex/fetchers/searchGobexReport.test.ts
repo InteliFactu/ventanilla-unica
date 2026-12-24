@@ -48,6 +48,18 @@ describe('searchGobexReport', () => {
     })
   })
 
+  it.each([
+    ['a server error', answer('', 500)],
+    ['an expired session', answer('<form id="login"></form>')],
+  ])('refuses a list cut on page 2 by %s', async (_reason, reply) => {
+    await expect(
+      searchGobexReport(
+        clientAnswering(answer(searchPage), answer(results), reply),
+        url,
+      ),
+    ).rejects.toThrow('the list is incomplete')
+  })
+
   it('refuses a page without a search form', async () => {
     await expect(
       searchGobexReport(clientAnswering(answer('<p/>')), url),

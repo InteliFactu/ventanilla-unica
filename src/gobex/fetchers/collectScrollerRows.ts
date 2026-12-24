@@ -19,7 +19,10 @@ export const collectScrollerRows = async (
   const rows = [...grid.rows]
   const seen = new Set(rows.map((cells) => cells.join('|')))
   for (let next = 2; next <= 50; next += 1) {
-    const reply = await fetchScrollerPage(client, results, scroller, next)
+    const reply = await fetchScrollerPage(client, results, scroller, {
+      page: next,
+      gridId: grid.id,
+    })
     const fresh = parseTableRows(reply.text, grid.id).filter(
       (cells) => !seen.has(cells.join('|')),
     )

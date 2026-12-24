@@ -41,6 +41,26 @@ describe('emitDebtReport', () => {
     expect(request).toHaveBeenCalledTimes(1)
   })
 
+  it.each([
+    [
+      'SERVICIO NO DISPONIBLE',
+      '<MESSAGES><MESSAGE><TIPO>ERROR</TIPO><TEXTO><![CDATA[SERVICIO NO DISPONIBLE]]></TEXTO></MESSAGE></MESSAGES>',
+    ],
+    ['TGSS returned no message', '<ProsaXMLData/>'],
+  ])(
+    'refuses the answer "%s" instead of reporting no debt',
+    async (message, xml) => {
+      const request = vi
+        .fn<HttpClient['request']>()
+        .mockResolvedValueOnce(page(prosaPage('t1', xml)))
+      const client: HttpClient = { request, cookie: () => undefined }
+
+      await expect(emitDebtReport(client, session)).rejects.toThrow(
+        `the debt is unknown: ${message}`,
+      )
+    },
+  )
+
   it('prints directly when tipoEjecucion is O', async () => {
     const continuarXml =
       '<ProsaXMLData><tipoEjecucion>O</tipoEjecucion>' +

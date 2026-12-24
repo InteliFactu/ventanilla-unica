@@ -4,4 +4,6 @@ import type { Notification } from './Notification'
 export type NotificationSweep = {
   readonly notifications: readonly Notification[]
   readonly pages: number
+  /** Items DEHU listed that could not be read; absent when there are none. */
+  readonly skipped?: number
 }

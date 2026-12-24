@@ -3,16 +3,13 @@ import { isEuroAmountText } from '../../paymentLetter/validators/isEuroAmountTex
 import type { AeatPayment } from '../types/AeatPayment'
 import { isMisPagosCalendarDate } from '../validators/isMisPagosCalendarDate'
 import { isoDateFromSpanish } from './isoDateFromSpanish'
+import { justificanteFromCell } from './justificanteFromCell'
 import { splitModeloField } from './splitModeloField'
 
-/**
- * One MisPagos row from its six data cells and the NRC of its Descargar link.
- * An autoliquidación prints `-` as justificante; the receipt number is then
- * the first 13 characters of the NRC, which is what the other rows print.
- */
+/** One MisPagos row from its six data cells and the NRC of its Descargar link, when it has one. */
 export const paymentFromCells = (
   cells: readonly string[],
-  nrc: string,
+  nrc: string | undefined,
 ): AeatPayment => {
   const [
     tipo = '',
@@ -28,13 +25,10 @@ export const paymentFromCells = (
     throw new Error(
       'AEAT: MisPagos returned a payment with an invalid amount or date',
     )
-  const justificanteLength = 13
   return {
     tipo,
     ...splitModeloField(modeloCell),
-    justificante: /^\w{13}$/.test(justificante)
-      ? justificante
-      : nrc.slice(0, justificanteLength),
+    justificante: justificanteFromCell(justificante, nrc),
     nrc,
     importe: toMoneyAmount(amountText),
     entidad,
