@@ -3,6 +3,7 @@ import { fetchRealizedNotifications } from '../notifications/fetchers/fetchReali
 import { loginWithCertificate } from '../session/loginWithCertificate'
 import { defaultSleep } from './defaultSleep'
 import { downloadOneNotification } from './downloadOneNotification'
+import { failedDocumentHint } from './mappers/failedDocumentHint'
 import type { DocumentsQuery } from './types/DocumentsQuery'
 import type { DocumentsResult } from './types/DocumentsResult'
 import type { DownloadedDocument } from './types/DownloadedDocument'
@@ -50,14 +51,15 @@ export const downloadNotificationDocuments = async (
     }
     if (index > 0) await sleep(pacingMs)
     const item = { id: notification.id, reference }
-    downloaded.push(
-      await downloadOneNotification(
-        { client, authData, collection: query.collection },
-        item,
-        outDir,
-        sleep,
-      ),
+    const result = await downloadOneNotification(
+      { client, authData, collection: query.collection },
+      item,
+      outDir,
+      sleep,
     )
+    downloaded.push(result)
+    const hint = failedDocumentHint(notification.issuer, result.files)
+    if (hint !== undefined) notes.push(`${notification.id}: ${hint}`)
   }
   if (wanted !== undefined && selected.length < wanted.size)
     notes.push(

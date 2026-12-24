@@ -7,6 +7,7 @@ export const tgssDatos: Command = {
   description:
     "Emit and download the holder's 'informe de datos identificativos y de domicilio' at the Seguridad Social",
   options: [],
+  effect: 'emit',
   run: async (client, options): Promise<unknown> =>
     emitIdentityData(client, options['out']),
 }

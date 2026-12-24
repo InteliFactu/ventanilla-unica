@@ -37,7 +37,9 @@ export const sweepAeatDebts = async (
     )
   // The identification form and error pages can show the holder's name.
   if (rows.length === 0 && hint === undefined)
-    throw new Error('AEAT: unexpected page instead of the debt list')
+    throw new Error(
+      'AEAT: unexpected page instead of the debt list. A notification still pending at the AEAT can cause it, even one accepted at DEHU: `aeat comparecer` without --confirmar lists them',
+    )
   const debts: Debt[] = []
   for (const row of rows) {
     const detailHtml = await fetchDebtDetail(client, nif, row.clave)

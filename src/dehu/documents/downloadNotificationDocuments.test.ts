@@ -15,6 +15,8 @@ vi.mock('../session/loginWithCertificate', () => ({
     .mockResolvedValue('TOKEN'),
 }))
 
+const outputPrefix = join(tmpdir(), 'ventanilla-unica-dehu-')
+
 const json = (status: number, body: unknown, url: string): HttpResponse => {
   const text = JSON.stringify(body)
   return { status, url, headers: {}, body: Buffer.from(text), text }
@@ -48,7 +50,7 @@ const noSleep = () => vi.fn<Sleep>().mockResolvedValue(undefined)
 
 describe('downloadNotificationDocuments', () => {
   it('downloads document and voucher of every realized notification, pacing between them', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'ventanilla-unica-dehu-'))
+    const dir = await mkdtemp(outputPrefix)
     const request = stubRequest([
       realizedItem('N1', 'R1'),
       realizedItem('N2', 'R2'),
@@ -79,7 +81,7 @@ describe('downloadNotificationDocuments', () => {
   })
 
   it('narrows to the requested identifiers and notes the ones not found', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'ventanilla-unica-dehu-'))
+    const dir = await mkdtemp(outputPrefix)
     const request = stubRequest([
       realizedItem('N1', 'R1'),
       realizedItem('N2', 'R2'),
@@ -115,8 +117,32 @@ describe('downloadNotificationDocuments', () => {
     expect(result.notes).toContain('N3: no sent reference, skipped')
   })
 
+  it('points to the AEAT when DEHU does not serve the act', async () => {
+    const dir = await mkdtemp(outputPrefix)
+    const request = vi
+      .fn<HttpClient['request']>()
+      .mockImplementation(async (url) =>
+        Promise.resolve(
+          url.endsWith('/document')
+            ? json(404, {}, url)
+            : answerFor([realizedItem('N1', 'R1')], url),
+        ),
+      )
+
+    const result = await downloadNotificationDocuments(
+      { request, cookie: () => undefined },
+      { year: 2026 },
+      dir,
+      noSleep(),
+    )
+
+    expect(result.notes).toContainEqual(
+      expect.stringMatching(/^N1: .*`aeat comparecer`/),
+    )
+  })
+
   it('never requests anything under the pending notifications resource', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'ventanilla-unica-dehu-'))
+    const dir = await mkdtemp(outputPrefix)
     const request = stubRequest([realizedItem('N1', 'R1')])
     const client: HttpClient = { request, cookie: () => undefined }
 

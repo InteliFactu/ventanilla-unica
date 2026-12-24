@@ -7,6 +7,7 @@ export const tgssEmpresario: Command = {
   description:
     "Emit and download the holder's 'informe negativo de inscripción de empresario' at the Seguridad Social",
   options: [],
+  effect: 'emit',
   run: async (client, options): Promise<unknown> =>
     emitNegativeEmployerReport(client, options['out']),
 }

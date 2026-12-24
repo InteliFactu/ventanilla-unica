@@ -9,6 +9,7 @@ export const tgssCorriente: Command = {
   description:
     "Emit and download a TGSS 'certificado de estar al corriente' (dated kinds need --fecha DD/MM/YYYY; both tender kinds need --entidad <NIF>; each emission counts against the daily cap)",
   options: ['nif', 'tipo', 'entidad', 'fecha'],
+  effect: 'emit',
   nifFromCertificate: true,
   holderOnly: true,
   required: ['tipo'],

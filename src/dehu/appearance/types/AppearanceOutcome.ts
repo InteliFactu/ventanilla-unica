@@ -6,7 +6,8 @@ import type { DownloadedFile } from '../../documents/types/DownloadedFile'
  * and `'unknown'` when it was sent and no answer proves either;
  * `notPending` marks an identifier that is not among the pending ones;
  * `error` carries why the attempt failed, or what to check when unknown;
- * `downloadError` why saving the files failed after an acceptance that stands.
+ * `downloadError` why saving the files failed after an acceptance that stands;
+ * `hint` where else to get an act DEHU did not serve.
  */
 export type AppearanceOutcome = {
   readonly id: string
@@ -20,4 +21,5 @@ export type AppearanceOutcome = {
   readonly files?: readonly DownloadedFile[] | undefined
   readonly error?: string | undefined
   readonly downloadError?: string | undefined
+  readonly hint?: string | undefined
 }

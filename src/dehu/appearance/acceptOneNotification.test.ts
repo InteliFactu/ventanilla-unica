@@ -57,6 +57,26 @@ describe('acceptOneNotification', () => {
     expect(outcome.files).toHaveLength(1)
   })
 
+  it('points to the AEAT when DEHU accepts but does not serve its act', async () => {
+    vi.mocked(postNotificationAcceptance).mockResolvedValueOnce(200)
+    vi.mocked(downloadOneNotification).mockResolvedValueOnce({
+      id: 'N1',
+      reference: 'REF1',
+      files: [{ kind: 'document', status: 'failed' }],
+    })
+    const outcome = await acceptOneNotification(
+      session,
+      {
+        ...notification,
+        issuer: 'Agencia Estatal de Administracion Tributaria',
+      },
+      '/o',
+      sleep,
+    )
+    expect(outcome.accepted).toBe(true)
+    expect(outcome.hint).toContain('`aeat comparecer`')
+  })
+
   it('skips the download without --out', async () => {
     vi.mocked(postNotificationAcceptance).mockResolvedValueOnce(200)
     vi.mocked(downloadOneNotification).mockClear()

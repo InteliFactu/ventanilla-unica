@@ -110,7 +110,7 @@ describe('sweepAeatDebts', () => {
     })
     const client: HttpClient = { request, cookie: () => undefined }
     await expect(sweepAeatDebts(client, 'B12345678')).rejects.toThrow(
-      'unexpected page instead of the debt list',
+      /unexpected page instead of the debt list.*`aeat comparecer`/,
     )
   })
 

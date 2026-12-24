@@ -348,6 +348,14 @@ All notable changes to this project are documented here. The format follows
   with a wrong control character in the plan, before any request.
 - `aeat certificado-censal` refuses a `--nif` that is not the certificate's
   holder; it used to sign the request with whatever NIF it was given.
+- The help of the TGSS reports and certificates, `sepe certificado` and
+  `aeat certificado-censal` said "Reads only."; it now says that they emit a
+  document and may count against a daily limit.
+- `dehu comparecer` and `dehu documentos` point to `aeat comparecer` when DEHU
+  does not serve the act of an AEAT notification, and `aeat deudas` names a
+  notification pending at the AEAT as a possible cause of an unexpected page.
+- `justicia expedientes` and `justicia documentos` refuse an error page instead
+  of listing nothing, and a page that is not a PDF is no longer saved as one.
 
 ### Added
 

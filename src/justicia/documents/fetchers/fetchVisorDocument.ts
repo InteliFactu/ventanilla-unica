@@ -49,5 +49,12 @@ export const fetchVisorDocument = async (
     throw new Error(
       `Justicia: document ${document.numero} answered ${String(file.status)}`,
     )
+  if (
+    extension === '.pdf' &&
+    !file.body.subarray(0, 5).equals(Buffer.from('%PDF-'))
+  )
+    throw new Error(
+      `Justicia: document ${document.numero} came back as something that is not a PDF`,
+    )
   return { extension, bytes: file.body }
 }

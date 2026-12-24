@@ -67,6 +67,30 @@ describe('commandRegistry', () => {
     expect(failures).toEqual([])
   })
 
+  it('says in the help that an emitting command may count against a daily limit', () => {
+    const emitting = commandRegistry.filter((command) =>
+      command.description.startsWith('Emit '),
+    )
+    expect(emitting.map((command) => label(command))).toEqual(
+      expect.arrayContaining([
+        'aeat certificado-censal',
+        'aeat certificado-corriente',
+        'sepe certificado',
+        'tgss alta',
+        'tgss bases',
+        'tgss corriente',
+        'tgss datos',
+        'tgss deuda',
+        'tgss empresario',
+        'tgss nss',
+        'tgss situacion',
+        'tgss vida-laboral',
+      ]),
+    )
+    for (const command of emitting)
+      expect(commandHelpText(command)).toContain('against a daily limit')
+  })
+
   it('refuses another --nif where the portal answers only for the holder', () => {
     expect(
       commandRegistry

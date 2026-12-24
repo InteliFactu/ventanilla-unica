@@ -8,15 +8,27 @@ import type { JusticiaExpedientesResult } from './types/JusticiaExpedientesResul
 export const listJusticiaExpedientes = async (
   client: HttpClient,
 ): Promise<JusticiaExpedientesResult> => {
+  // The portlet that lists them; the links of its cards carry the same name.
+  const listModule = 'carjusmisprocedimientosmodule'
   await loginWithCertificate(client)
   const page = await client.request(justiciaUrls.expedientes)
   if (page.status !== 200)
     throw new Error(
       `Justicia: the expedientes page answered ${String(page.status)}`,
     )
+  const expedientes = parseExpedienteCards(page.text)
+  if (expedientes.length === 0 && !page.text.includes(listModule))
+    throw new Error(
+      'Justicia: unexpected page instead of the expedientes list; this does not mean there are none',
+    )
   return {
-    expedientes: parseExpedienteCards(page.text),
+    expedientes,
     notes: [
+      ...(expedientes.length === 0
+        ? [
+            'the list page shows no expediente this command can read, and the wording of an empty list has not been captured: confirm it at carpeta.justicia.es',
+          ]
+        : []),
       'index is the position the Carpeta gives each expediente; the detail and documents commands take it',
     ],
   }

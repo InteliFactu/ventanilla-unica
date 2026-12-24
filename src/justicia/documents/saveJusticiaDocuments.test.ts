@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -95,6 +95,26 @@ describe('saveJusticiaDocuments', () => {
     await expect(
       saveJusticiaDocuments(client, session, [saved], file),
     ).rejects.toThrow()
+  })
+
+  it('reports an HTML page served as a PDF and saves nothing', async () => {
+    const dir = mkdtempSync(outputPrefix)
+    const [result] = await saveJusticiaDocuments(
+      scriptedClient(
+        accepted,
+        htmlResponse(
+          justiciaUrls.visorDocument,
+          '<html>Sesión caducada</html>',
+        ),
+      ),
+      session,
+      [saved],
+      dir,
+    )
+    expect(result?.path).toBeUndefined()
+    expect(result?.error).toMatch(/document 32 .*not a PDF/)
+    // eslint-disable-next-line security/detect-non-literal-fs-filename
+    expect(readdirSync(dir)).toEqual([])
   })
 
   it('keeps repeated event numbers in separate files across tree branches and retries', async () => {

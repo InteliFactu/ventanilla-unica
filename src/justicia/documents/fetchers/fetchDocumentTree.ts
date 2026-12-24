@@ -18,6 +18,10 @@ export const fetchDocumentTree = async (
     codExpediente: session.codExpediente,
     orden: 'asc',
   })
-  const answer = JSON.parse(response.text) as VisorTreeAnswer
-  return answer.tree ?? []
+  const { tree } = JSON.parse(response.text) as VisorTreeAnswer
+  if (!Array.isArray(tree))
+    throw new Error(
+      'Justicia: the visor answered without a document tree; this does not mean the expediente has no documents',
+    )
+  return tree as readonly VisorTreeNode[]
 }

@@ -1,3 +1,4 @@
+import { failedDocumentHint } from '../documents/mappers/failedDocumentHint'
 import type { Sleep } from '../documents/types/Sleep'
 import { downloadAcceptedNotification } from './downloadAcceptedNotification'
 import { reauthenticateForAppearance } from './reauthenticateForAppearance'
@@ -29,5 +30,6 @@ export const acceptOneNotification = async (
     outDir,
     sleep,
   )
-  return { ...base, ...sent, ...saved }
+  const hint = failedDocumentHint(issuer, saved.files ?? [])
+  return { ...base, ...sent, ...saved, hint }
 }
