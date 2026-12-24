@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process'
 import { mkdtemp, readFile } from 'node:fs/promises'
 import { createServer, type Server } from 'node:https'
-import type { AddressInfo } from 'node:net'
+import { createServer as createTcpServer, type AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { TLSSocket } from 'node:tls'
@@ -94,12 +94,22 @@ describe('performRequest', () => {
   })
 
   it('fails on a timeout instead of hanging', async () => {
-    const jar = new CookieJar()
-    await expect(
-      performRequest('https://10.255.255.1/', identity, jar, {
-        timeoutMs: 100,
-      }),
-    ).rejects.toThrow(/timeout|EHOSTUNREACH|ENETUNREACH|ECONNREFUSED/)
+    // Accepts the connection and never answers the TLS handshake.
+    const silent = createTcpServer()
+    await new Promise<void>((resolve) => {
+      silent.listen(0, '127.0.0.1', resolve)
+    })
+    const { port } = silent.address() as AddressInfo
+    const silentOrigin = `https://127.0.0.1:${String(port)}`
+    try {
+      await expect(
+        performRequest(`${silentOrigin}/`, identity, new CookieJar(), {
+          timeoutMs: 100,
+        }),
+      ).rejects.toThrow(`timeout: ${silentOrigin}/`)
+    } finally {
+      silent.close()
+    }
   })
 
   it('rejects when the body stalls, without the query string', async () => {

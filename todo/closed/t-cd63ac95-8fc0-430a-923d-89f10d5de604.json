@@ -1,0 +1,25 @@
+{
+  "tadu": 2,
+  "id": "t-cd63ac95-8fc0-430a-923d-89f10d5de604",
+  "title": "Test the request timeout without reaching the network",
+  "state": "done",
+  "category": "bugs",
+  "type": "test",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "performRequest.test.ts dials 10.255.255.1 and expects a timeout or an unreachable error. Behind an HTTPS proxy that answers for private addresses the request resolves with HTTP 403 and the test fails. Use a local listener that accepts the connection and never answers."
+  ],
+  "done_when": [
+    "The timeout test passes with and without a proxy, and reaches only 127.0.0.1."
+  ],
+  "closed": "2026-12-24",
+  "result": "Test the request timeout without reaching the network",
+  "evidence": [
+    "The test now uses a local listener that never answers TLS and expects 'timeout: <origin>/'; vitest on src/http passes behind the proxy that made the old one fail."
+  ]
+}
