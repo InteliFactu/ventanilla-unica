@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-d5ae8e81-498f-433e-9232-3dbfbd0f2419",
   "title": "aeat baja and actividades accept an impossible --fecha and the AEAT form can hold another date",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "An impossible calendar date in --fecha is a problem in the plan of both commands and no request is sent; a test covers 31/02/2026 and 12/31/2026"
+  ],
+  "closed": "2026-12-24",
+  "result": "aeat baja and actividades accept an impossible --fecha and the AEAT form can hold another date",
+  "evidence": [
+    "c35773d: already fixed by isSpanishDate, which rejects 31/02/2026 in both validators; its tests cover it. pnpm check:ci parts all green (2963 tests passed, 29 xmlsec1 tests skipped on the gate host)."
   ]
 }

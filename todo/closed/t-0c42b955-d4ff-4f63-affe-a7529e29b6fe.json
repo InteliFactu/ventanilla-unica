@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-0c42b955-d4ff-4f63-affe-a7529e29b6fe",
   "title": "registradores nota does not say an order exists when a step after the order fails",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "a failure after the pagar post says an unpaid order may exist; a test covers a failing pago-orden"
+  ],
+  "closed": "2026-12-24",
+  "result": "registradores nota does not say an order exists when a step after the order fails",
+  "evidence": [
+    "c35773d: from the identification on, every failure says an unpaid order may exist and where to check; tested with a dropped connection. pnpm check:ci parts all green (2963 tests passed, 29 xmlsec1 tests skipped on the gate host)."
   ]
 }

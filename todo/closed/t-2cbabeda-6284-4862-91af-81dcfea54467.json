@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-2cbabeda-6284-4862-91af-81dcfea54467",
   "title": "README table rows for aeat pagar-autoliquidacion, presentar200 and presentar232 have three cells and lose their description",
-  "state": "in_progress",
+  "state": "done",
   "category": "documentation",
   "type": "bug",
   "priority": "low",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "The table rows render with two cells and their description in both READMEs."
+  ],
+  "closed": "2026-12-24",
+  "result": "README table rows for aeat pagar-autoliquidacion, presentar200 and presentar232 have three cells and lose their description",
+  "evidence": [
+    "c35773d: the rows of pagar-autoliquidacion, presentar111, presentar200 and presentar232 sit in the write tables with their three cells, the pipe escaped, in both READMEs. pnpm check:ci parts all green (2963 tests passed, 29 xmlsec1 tests skipped on the gate host)."
   ]
 }

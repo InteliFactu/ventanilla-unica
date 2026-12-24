@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-ad07a562-978b-49f5-a048-72dda0ec63f8",
   "title": "signAutoScript ignores tsaURL on CAdES and XAdES cosign and countersign",
-  "state": "in_progress",
+  "state": "done",
   "category": "signing",
   "type": "bug",
   "priority": "low",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "cosign and countersign with tsaURL add the timestamp or refuse the request; tests cover both families"
+  ],
+  "closed": "2026-12-24",
+  "result": "signAutoScript ignores tsaURL on CAdES and XAdES cosign and countersign",
+  "evidence": [
+    "c35773d: cosign and countersign on CAdES and XAdES refuse tsaURL; tested in the four combinations. pnpm check:ci parts all green (2963 tests passed, 29 xmlsec1 tests skipped on the gate host)."
   ]
 }

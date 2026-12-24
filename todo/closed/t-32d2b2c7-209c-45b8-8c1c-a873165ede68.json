@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-32d2b2c7-209c-45b8-8c1c-a873165ede68",
   "title": "calendario fiscal gives a direct-debit date for modelo 102 that the AEAT page no longer shows",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -20,5 +20,10 @@
   ],
   "done_when": [
     "calendario fiscal --ejercicio 2026 --modelo 102 gives 2026-11-02 as the last direct-debit day, or the entry says why it differs from the cited page, and the rule text matches."
+  ],
+  "closed": "2026-12-24",
+  "result": "calendario fiscal gives a direct-debit date for modelo 102 that the AEAT page no longer shows",
+  "evidence": [
+    "c35773d: modelo 102 of 2026 gives 2026-11-02; 2025 keeps its date; both tested. pnpm check:ci parts all green (2963 tests passed, 29 xmlsec1 tests skipped on the gate host)."
   ]
 }

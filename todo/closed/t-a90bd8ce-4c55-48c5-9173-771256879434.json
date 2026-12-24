@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-a90bd8ce-4c55-48c5-9173-771256879434",
   "title": "firmar pdf fails on a PDF whose cross-reference stream gives DecodeParms as an array",
-  "state": "in_progress",
+  "state": "done",
   "category": "signing",
   "type": "bug",
   "priority": "low",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "applyPngPredictor accepts DecodeParms as a one-item array, as the filter already is; a test covers it"
+  ],
+  "closed": "2026-12-24",
+  "result": "firmar pdf fails on a PDF whose cross-reference stream gives DecodeParms as an array",
+  "evidence": [
+    "c35773d: applyPngPredictor takes the first item of an array; tested. pnpm check:ci parts all green (2963 tests passed, 29 xmlsec1 tests skipped on the gate host)."
   ]
 }

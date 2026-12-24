@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-68cba7fe-b763-4f66-a972-bab3dbc98ea0",
   "title": "firmar pdf reports visible: false for a signature it drew, and visible: true when nothing was drawn",
-  "state": "in_progress",
+  "state": "done",
   "category": "signing",
   "type": "bug",
   "priority": "low",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "The visible value in the result comes from what was written in the PDF, with tests for --posicion alone, --texto alone, and --visible si on a field without area."
+  ],
+  "closed": "2026-12-24",
+  "result": "firmar pdf reports visible: false for a signature it drew, and visible: true when nothing was drawn",
+  "evidence": [
+    "c35773d: visible is read from the bytes the signature appended; tested with a position alone, no stamp and a field without area. pnpm check:ci parts all green (2963 tests passed, 29 xmlsec1 tests skipped on the gate host)."
   ]
 }

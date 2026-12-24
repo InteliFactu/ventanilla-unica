@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-17837dbd-d658-47bc-8245-1415cde57e53",
   "title": "carpeta registros --hasta alone is refused for a date older than 30 days",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "without --desde the range starts 30 days before --hasta; a test covers it"
+  ],
+  "closed": "2026-12-24",
+  "result": "carpeta registros --hasta alone is refused for a date older than 30 days",
+  "evidence": [
+    "c35773d: the default start counts back from --hasta; junta carpeta-expedientes had the same fault and got the same fix. pnpm check:ci parts all green (2963 tests passed, 29 xmlsec1 tests skipped on the gate host)."
   ]
 }

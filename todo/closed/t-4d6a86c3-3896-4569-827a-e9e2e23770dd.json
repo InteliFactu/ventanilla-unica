@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-4d6a86c3-3896-4569-827a-e9e2e23770dd",
   "title": "junta and caceres aportar shift the descriptions when one entry is blank",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "a blank entry keeps its position or is refused; a test covers 'a||c' with three documents"
+  ],
+  "closed": "2026-12-24",
+  "result": "junta and caceres aportar shift the descriptions when one entry is blank",
+  "evidence": [
+    "c35773d: blank descriptions keep their position in junta aportar and are sent as null; caceres aportar already kept them and refuses blanks. pnpm check:ci parts all green (2963 tests passed, 29 xmlsec1 tests skipped on the gate host)."
   ]
 }

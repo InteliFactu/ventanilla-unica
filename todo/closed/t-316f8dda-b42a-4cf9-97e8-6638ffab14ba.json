@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-316f8dda-b42a-4cf9-97e8-6638ffab14ba",
   "title": "caceres certificado-padron issues the certificate and discards it without --out",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "--confirmar si without --out is refused before the request; a test covers it"
+  ],
+  "closed": "2026-12-24",
+  "result": "caceres certificado-padron issues the certificate and discards it without --out",
+  "evidence": [
+    "c35773d: --confirmar si without --out is refused before any request, the directory is prepared first and a failed save is reported as saveError. pnpm check:ci parts all green (2963 tests passed, 29 xmlsec1 tests skipped on the gate host)."
   ]
 }

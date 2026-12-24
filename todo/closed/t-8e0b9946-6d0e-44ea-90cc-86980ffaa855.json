@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-8e0b9946-6d0e-44ea-90cc-86980ffaa855",
   "title": "registradores cargar-cartera reads any wallet service error as no wallet",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "only the E0013 answer means no active wallet; any other error throws with the sede's message; tests cover both"
+  ],
+  "closed": "2026-12-24",
+  "result": "registradores cargar-cartera reads any wallet service error as no wallet",
+  "evidence": [
+    "c35773d: only E0013 reads as no wallet; any other failure throws with the service's message; tested. pnpm check:ci parts all green (2963 tests passed, 29 xmlsec1 tests skipped on the gate host)."
   ]
 }
