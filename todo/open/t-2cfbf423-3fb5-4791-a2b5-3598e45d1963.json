@@ -11,7 +11,8 @@
   "notes": [
     "Evidence: src/tgss/autonomousActivities/readAutonomousActivities.ts:37 always writes the same name (actividades, autonomo), so two holders also share it; src/tgss/certificates/emitUpToDateCertificate.ts:43 uses only the kind and the NIF; src/sepe/certificates/writeSituationCertificatePdf.ts:9-14 always writes sepe-certificado-situacion.pdf.",
     "Effect: yesterday's certificate, with its own date and verification code, is lost when a new one is requested into the same directory.",
-    "Smallest next step: add the NIF and the day to the names and write with flag wx."
+    "Smallest next step: add the NIF and the day to the names and write with flag wx.",
+    "Same behaviour in the padrón certificate: src/sta/padron/certificate/writers/writeStaPadronCertificatePdf.ts:10 always writes caceres-padron-<type>.pdf, so a later issue, or one for another holder, replaces it."
   ],
   "done_when": [
     "a certificate PDF never replaces an existing file: the name carries the date or the write refuses to overwrite; tests cover a second run"

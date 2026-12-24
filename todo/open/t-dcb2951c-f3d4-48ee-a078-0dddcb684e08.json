@@ -11,7 +11,8 @@
   "notes": [
     "Evidence: src/dehu/contactEmailRemoval/removeDehuContactEmail.ts:36-45. The re-login and re-read after the update throw a bare error, and the final check only looks for the removed address, while the addition in src/dehu/contactEmailAddition/addDehuContactEmail.ts also runs lostContactChannels.",
     "Related difference: mappers/contactWithoutEmail.ts sends the raw emailN_confirmacion status for the remaining addresses, while the addition sends the front's boolean (mappers/frontConfirmationFlag.ts). What the server does with the raw status is not known, so check the remaining addresses after a removal.",
-    "Smallest next step: reuse lostContactChannels in the removal and wrap the steps after the update."
+    "Smallest next step: reuse lostContactChannels in the removal and wrap the steps after the update.",
+    "Other contact changes have the same gap: src/tgss/personalData/updateContactData.ts:40-41 gives only the connection error or a no-edit-forms parse error after the form was posted; src/dgt/contact/updateDgtContact.ts:42-43 ignores the status of the submit and a failing re-read throws a plain error; src/nic/contactEmail/parsers/readRequestOutcome.ts:12-24 reports any page without the success sentence as a refusal, although the request may have been filed. Reading the contact data again shows the real state."
   ],
   "done_when": [
     "after the update was sent, a failed re-login or re-read says so; quitar-email also reports any other contact channel that disappeared or changed status; tests cover both"

@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-b1b2b128-a39f-44c5-873f-eb601ee7b00c",
+  "title": "Names with ç, ã, à and similar letters are read and posted as HTML entities",
+  "state": "pending",
+  "category": "http",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Evidence: src/html/namedHtmlEntities.ts:2-28 lists only the Spanish letters and a few symbols, and src/html/unescapeHtml.ts:13 returns any other named entity unchanged. A synthetic TramitaForm page (the relecFormHtml fixture with the names changed) with nombre CONCEI&Ccedil;&Atilde;O and apellido1 GON&Ccedil;ALVES gives a holder name with the entities in it, and src/sta/relec/builders/buildHolderPairs.ts puts them in the filing body as they are; MU&Ntilde;OZ on the same page is decoded.",
+    "Not observed: no capture in the repository shows a portal writing these letters as named entities. The relec page does write accented letters that way in hidden values, and src/justicia/antecedentes/parsers/parseAntecedentesForm.ts:17 already replaces &deg; by hand, so entities outside the table do arrive.",
+    "Smallest next step: add the missing Latin-1 names to namedHtmlEntities and drop the hand-made &deg; replacement."
+  ],
+  "done_when": [
+    "unescapeHtml decodes every Latin-1 named entity (or the full HTML set) and leaves unknown names as they are; tests cover ccedil, atilde, agrave, deg and middot"
+  ]
+}
