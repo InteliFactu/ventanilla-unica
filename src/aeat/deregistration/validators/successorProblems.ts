@@ -1,3 +1,4 @@
+import { isExactNif } from '../../../tools/nif/validators/isExactNif'
 import type { Successor } from '../types/Successor'
 
 /** Why one `--sucesores` entry cannot be typed into the 036 as given. */
@@ -8,8 +9,8 @@ export const successorProblems = (
   const where = `--sucesores entry ${String(index + 1)}`
   const checks: readonly (readonly [boolean, string])[] = [
     [
-      /^[0-9A-Z]{9}$/.test(successor.nif),
-      `${where}: NIF must be 9 characters.`,
+      isExactNif(successor.nif),
+      `${where}: the NIF is not valid (9 characters and a matching control character).`,
     ],
     [successor.nombre !== '', `${where}: the name is required.`],
     [

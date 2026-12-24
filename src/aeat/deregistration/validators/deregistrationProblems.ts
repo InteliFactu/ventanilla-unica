@@ -1,3 +1,5 @@
+import { isSpanishDate } from '../../../dates/isSpanishDate'
+import { isExactNif } from '../../../tools/nif/validators/isExactNif'
 import { isLegalEntityNif } from '../../taxAddress/validators/isLegalEntityNif'
 import type { DeregistrationRequest } from '../types/DeregistrationRequest'
 import { successorProblems } from './successorProblems'
@@ -12,8 +14,12 @@ export const deregistrationProblems = (
       `--nif ${request.nif} is not a legal entity or ESPJ: only the persona jurídica 036 has been captured.`,
     ],
     [
-      /^\d{2}\/\d{2}\/\d{4}$/.test(request.fecha),
-      '--fecha must be DD/MM/YYYY (fecha efectiva de la baja, casilla 152).',
+      isExactNif(request.nif),
+      `--nif ${request.nif} is not a valid NIF (9 characters and a matching control character).`,
+    ],
+    [
+      isSpanishDate(request.fecha),
+      '--fecha must be a calendar date DD/MM/YYYY (fecha efectiva de la baja, casilla 152).',
     ],
     [
       request.causa !== 'disolucion' || request.sucesores.length > 0,

@@ -23,6 +23,9 @@ const start =
   '<IdUnico>11</IdUnico><Dato Nombre="Periodo"></Dato><Dato Nombre="Periodo">2026-07</Dato>'
 const list =
   '<IdUnico>12</IdUnico><DatoRegistro Nombre="RegistrosSolicitudesRiesgos"><Dato Nombre="REFERENCIA">R9</Dato><Dato Nombre="ESTADO">Registrada</Dato></DatoRegistro>'
+const registeredScreen =
+  '<EstadoPresentacion>PeticionInformeRiesgo#Informacion</EstadoPresentacion>'
+const noWait = async (): Promise<void> => Promise.resolve()
 const query = { birthDate: '01-02-1990', email: 'a@b.es' }
 
 const clientAnswering = (
@@ -42,9 +45,7 @@ const clientAnswering = (
 
 describe('requestRiskReport', () => {
   it('registers the request and lists it', async () => {
-    const { client, request } = clientAnswering(
-      '<EstadoPresentacion>PeticionInformeRiesgo#Informacion</EstadoPresentacion>',
-    )
+    const { client, request } = clientAnswering(registeredScreen)
     const sleep = vi.fn<(ms: number) => Promise<void>>().mockResolvedValue()
 
     const result = await requestRiskReport(client, query, sleep)
@@ -67,12 +68,43 @@ describe('requestRiskReport', () => {
       '<EstadoPresentacion>Final_Operacion</EstadoPresentacion><Dato Nombre="mostrarErrorFecha">true</Dato>',
     )
 
-    const result = await requestRiskReport(client, query, async () => {
-      await Promise.resolve()
-    })
+    const result = await requestRiskReport(client, query, noWait)
 
     expect(result.registered).toBe(false)
     expect(result.errors).toEqual(['mostrarErrorFecha'])
+    expect(result.notes[0]).toMatch(/did not confirm/)
+  })
+
+  it('keeps a registered request when the list afterwards fails', async () => {
+    const request = vi
+      .fn<HttpClient['request']>()
+      .mockResolvedValueOnce(page('https://aps.bde.es/s', start))
+      .mockResolvedValueOnce(page('https://aps.bde.es/p', ''))
+      .mockResolvedValueOnce(page('https://aps.bde.es/a', registeredScreen))
+      .mockRejectedValue(new Error('socket hang up'))
+
+    const result = await requestRiskReport(
+      { request, cookie: () => undefined },
+      query,
+      noWait,
+    )
+
+    expect(result.registered).toBe(true)
+    expect(result.requests).toEqual([])
+    expect(result.notes[0]).toMatch(/socket hang up.*cirbe estado/)
+  })
+
+  it('says the request may be registered when the answer is lost', async () => {
+    const request = vi
+      .fn<HttpClient['request']>()
+      .mockResolvedValueOnce(page('https://aps.bde.es/s', start))
+      .mockResolvedValueOnce(page('https://aps.bde.es/p', ''))
+      .mockRejectedValueOnce(new Error('socket hang up'))
+
+    await expect(
+      requestRiskReport({ request, cookie: () => undefined }, query, noWait),
+    ).rejects.toThrow(/may or may not be registered.*cirbe estado/)
+    expect(request).toHaveBeenCalledTimes(3)
   })
 
   it('refuses an invalid query before any request', async () => {

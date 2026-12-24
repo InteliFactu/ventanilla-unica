@@ -1,6 +1,7 @@
 import type { HttpClient } from '../../http/types/HttpClient'
 import { openAeatSession } from '../session/openAeatSession'
 import { fetchEmceCertificate } from './fetchers/fetchEmceCertificate'
+import { censalSigner } from './mappers/censalSigner'
 import { validationFields } from './mappers/validationFields'
 import type { CensalCertificateRequest } from './types/CensalCertificateRequest'
 import type { CensalCertificateResult } from './types/CensalCertificateResult'
@@ -26,7 +27,7 @@ export const emitCensalCertificate = async (
     client,
     'ServletSitCenInternet',
     validationFields,
-    () => request,
+    censalSigner(request),
   )
   const pdfPath =
     outDir === undefined

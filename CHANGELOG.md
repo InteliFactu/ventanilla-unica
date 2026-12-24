@@ -341,6 +341,13 @@ All notable changes to this project are documented here. The format follows
 - `tgss deuda`: an ERROR message ("NO SE HA ENCONTRADO DEUDA...") is a refusal
   even when Prosa keeps the request's `DOCDocumento` in the audit block; it used
   to be taken for an issued report and end in `no PDF returned (status 500)`.
+- `cirbe informe` keeps a registered request when the list it reads afterwards
+  fails, and says the request may be registered when the answer to the submit is
+  lost or does not confirm it.
+- `aeat actividades` and `aeat baja` report an impossible date (31/02) or a NIF
+  with a wrong control character in the plan, before any request.
+- `aeat certificado-censal` refuses a `--nif` that is not the certificate's
+  holder; it used to sign the request with whatever NIF it was given.
 
 ### Added
 

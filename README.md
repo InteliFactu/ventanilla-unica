@@ -722,8 +722,9 @@ ventanilla-unica aeat deudas
 A `[--nif]` in the help is optional: it defaults to the NIF the certificate acts
 for, which is the entity's on a representative's certificate and the person's on
 a personal one. Pass `--nif` only to act for someone else, as an apoderado.
-`aeat pagos`, `aeat comparecer`, `tgss deuda` and `tgss corriente` answer only
-for the certificate's holder, so they refuse another NIF before any request.
+`aeat pagos`, `aeat comparecer`, `aeat certificado-censal`, `tgss deuda` and
+`tgss corriente` answer only for the certificate's holder, so they refuse
+another NIF before any request.
 
 `VENTANILLA_UNICA_KEY_PASSPHRASE` unlocks an encrypted key. Prefer the
 environment variables on a shared machine: command-line arguments show up in the

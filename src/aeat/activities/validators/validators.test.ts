@@ -42,6 +42,15 @@ describe('activitiesProblems', () => {
     expect(problems.join('\n')).toContain('--actividades entry 1')
   })
 
+  it('refuses an impossible date and a wrong control character', () => {
+    expect(
+      activitiesProblems({ ...request, nif: '00000000A', fecha: '31/02/2026' }),
+    ).toEqual([
+      expect.stringContaining('--nif 00000000A is not a valid NIF'),
+      expect.stringContaining('--fecha must be a calendar date'),
+    ])
+  })
+
   it('needs at least one activity', () => {
     expect(activitiesProblems({ ...request, actividades: [] })).toEqual([
       '--actividades is required.',

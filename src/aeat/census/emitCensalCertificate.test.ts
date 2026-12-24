@@ -69,6 +69,30 @@ describe('emitCensalCertificate', () => {
     expect(result.notes).toHaveLength(2)
   })
 
+  it('refuses a confirmation page of another holder before the emission', async () => {
+    let posts = 0
+    const client: HttpClient = {
+      request: async (url, options) => {
+        if (options?.method !== 'POST')
+          return Promise.resolve(
+            page(url.endsWith('/MdcAcceso') ? '' : entryHtml),
+          )
+        posts += 1
+        return Promise.resolve(
+          page(
+            `${confirmationHtml}<script>var _fbNif = "A00000000"; var _fbNombre = "OTHER SA";</script>`,
+          ),
+        )
+      },
+      cookie: () => undefined,
+    }
+
+    await expect(
+      emitCensalCertificate(client, request, undefined),
+    ).rejects.toThrow(/acts for A00000000, not for --nif B00000000/)
+    expect(posts).toBe(1)
+  })
+
   it('writes the PDF when --out is given', async () => {
     dir = await mkdtemp(join(tmpdir(), 'censal-'))
     const client: HttpClient = {

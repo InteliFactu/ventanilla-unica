@@ -39,6 +39,11 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - name: Install xmlsec1
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends xmlsec1
+
       - name: check:ci
         run: pnpm run check:ci
 

@@ -73,7 +73,13 @@ describe('commandRegistry', () => {
         .filter((command) => command.holderOnly)
         .map((command) => label(command))
         .sort(),
-    ).toEqual(['aeat comparecer', 'aeat pagos', 'tgss corriente', 'tgss deuda'])
+    ).toEqual([
+      'aeat certificado-censal',
+      'aeat comparecer',
+      'aeat pagos',
+      'tgss corriente',
+      'tgss deuda',
+    ])
     for (const command of commandRegistry.filter((one) => one.holderOnly))
       expect(commandHelpText(command)).toContain('another NIF is refused')
   })
