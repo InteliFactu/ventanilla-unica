@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-b08fce2e-d4e2-4ab1-8c54-693b3ae9f665",
   "title": "reg presentar does not say the entry is filed or may be filed when the signature answer or a later read fails",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "a lost answer to signCertificate throws with the uuid and says to check reg registros before a retry; a failure of the read or save after it returns executed: true with the uuid and a note; tests cover both"
+  ],
+  "closed": "2026-12-24",
+  "result": "reg presentar does not say the entry is filed or may be filed when the signature answer or a later read fails",
+  "evidence": [
+    "Fixed in 6fd17b9 with unit tests for an unproven answer and a failed save; pnpm check:ci green (2794 tests)."
   ]
 }

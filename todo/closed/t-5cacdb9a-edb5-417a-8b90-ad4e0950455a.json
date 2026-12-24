@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-5cacdb9a-edb5-417a-8b90-ad4e0950455a",
   "title": "junta carpeta-comparecer reports a plain failure after it accepted the notification",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "every error after the acceptance says the notification is accepted and names junta carpeta-descargar --id; a lost answer to the acceptance says the outcome is unknown; tests cover both"
+  ],
+  "closed": "2026-12-24",
+  "result": "junta carpeta-comparecer reports a plain failure after it accepted the notification",
+  "evidence": [
+    "Fixed in 6fd17b9 with unit tests for an unproven answer and a failed save; pnpm check:ci green (2794 tests)."
   ]
 }

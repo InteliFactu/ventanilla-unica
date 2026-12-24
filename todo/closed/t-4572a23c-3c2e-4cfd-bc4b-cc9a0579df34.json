@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-4572a23c-3c2e-4cfd-bc4b-cc9a0579df34",
   "title": "registradores alta-abonado reports a refused or failed sign-up as executed",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "requestAbonadoAlta returns executed: true only for the sede's known success answer and throws or reports refused otherwise; tests cover an HTTP 500 and a page with a form error"
+  ],
+  "closed": "2026-12-24",
+  "result": "registradores alta-abonado reports a refused or failed sign-up as executed",
+  "evidence": [
+    "Fixed in 6fd17b9 with unit tests for an unproven answer and a failed save; pnpm check:ci green (2794 tests)."
   ]
 }

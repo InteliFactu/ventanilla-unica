@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-b172c877-aa69-4ccd-82f4-f5343066f749",
   "title": "dgsfp reclamacion loses the registry number when the save or the answer fails after filing",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -20,5 +20,10 @@
   ],
   "done_when": [
     "After submitComplaint the command always returns the registry number and CSV it has, or says the outcome is unverified and points to dgsfp acuses."
+  ],
+  "closed": "2026-12-24",
+  "result": "dgsfp reclamacion loses the registry number when the save or the answer fails after filing",
+  "evidence": [
+    "Fixed in 6fd17b9 with unit tests for an unproven answer and a failed save; pnpm check:ci green (2794 tests)."
   ]
 }

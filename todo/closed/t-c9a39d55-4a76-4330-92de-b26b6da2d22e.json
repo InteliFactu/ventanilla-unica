@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-c9a39d55-4a76-4330-92de-b26b6da2d22e",
   "title": "junta and caceres registry filings do not say the entry may exist when the last answer is lost",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "a timeout, dropped connection, empty or unreadable answer of the final request throws an error that says the entry may be registered and names junta registros or caceres registros; tests cover each"
+  ],
+  "closed": "2026-12-24",
+  "result": "junta and caceres registry filings do not say the entry may exist when the last answer is lost",
+  "evidence": [
+    "Fixed in 6fd17b9 with unit tests for an unproven answer and a failed save; pnpm check:ci green (2794 tests)."
   ]
 }

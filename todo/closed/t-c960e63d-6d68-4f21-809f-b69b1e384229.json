@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-c960e63d-6d68-4f21-809f-b69b1e384229",
   "title": "junta alta-terceros and carpeta-completar lose the outcome when the signature post or the save after it fails",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "a failure of the signature post names the draft and says it may be registered; a failed save still returns the registration number; tests cover both"
+  ],
+  "closed": "2026-12-24",
+  "result": "junta alta-terceros and carpeta-completar lose the outcome when the signature post or the save after it fails",
+  "evidence": [
+    "Fixed in 6fd17b9 with unit tests for an unproven answer and a failed save; pnpm check:ci green (2794 tests)."
   ]
 }

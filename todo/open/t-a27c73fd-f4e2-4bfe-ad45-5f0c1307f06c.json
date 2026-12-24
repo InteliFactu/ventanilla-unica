@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-a27c73fd-f4e2-4bfe-ad45-5f0c1307f06c",
   "title": "DEHU realized notifications and communications read an error answer as none",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Evidence: src/dehu/notifications/fetchers/fetchRealizedNotifications.ts:35-44 never checks response.status, and src/dehu/notifications/parsers/notificationApiItems.ts:9-10 turns a body without an items array into an empty list. A script answering 401 with a JSON error for all twelve months got 0 notifications and 12 pages, with no error. Affects dehu list --state realized|all, dehu comunicaciones and dehu documentos.",
     "Same file, line 44: the short-page test uses the length after malformed items were dropped, so a full page of 100 with one bad item ends the month early. Reproduced with the same script.",
