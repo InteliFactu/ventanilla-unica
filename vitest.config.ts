@@ -1,7 +1,11 @@
-import { defineConfig } from 'vitest/config'
+import { configDefaults, defineConfig } from 'vitest/config'
 
 export default defineConfig({
   test: {
+    reporters: [
+      ...configDefaults.reporters,
+      '@syntopica/test-quality/slow-tests',
+    ],
     environment: 'node',
     globals: true,
     include: ['src/**/*.{test,spec}.ts'],
