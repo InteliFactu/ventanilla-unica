@@ -11,7 +11,7 @@ pre-commit:
         tadu doctor .
     # The repository is public and task notes keep leaking holder identifiers.
     backlog-private-data:
-      glob: 'todo/**/*.json'
+      glob: '.tadu/**/*.json'
       run: |
         # The first pattern has no word boundary: in raw JSON an identifier can follow \n or _
         grep -lE '[0-9]{8}[A-Z]|[XYZ][0-9]{7}[A-Z]|ES[0-9]{22}' {staged_files}
@@ -37,8 +37,7 @@ pre-commit:
       exclude:
         - '*.md'
         - 'docs/**'
-        - 'todo/**'
-        - 'TODO_HISTORY_INDEX.jsonl'
+        - '.tadu/**'
       run: pnpm test:affected
 
 # The release tooling reads the commit type to pick the semver bump and to
@@ -66,6 +65,6 @@ pre-push:
     gate:
       # A push that touches only the backlog needs no more than `tadu doctor`.
       skip:
-        - run: git diff --name-only --no-renames '@{upstream}...HEAD' | awk '!/^(todo\/.*\.json|TODO_HISTORY_INDEX\.jsonl)$/ {code = 1} END {exit code || !NR}'
+        - run: git diff --name-only --no-renames '@{upstream}...HEAD' | awk '!/^(\.tadu\/.*\.jsonl?)$/ {code = 1} END {exit code || !NR}'
       files: echo lefthook.yml
       run: ': {files} && pnpm check:ci'
