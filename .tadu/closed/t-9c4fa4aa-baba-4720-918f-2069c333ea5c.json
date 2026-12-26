@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-9c4fa4aa-baba-4720-918f-2069c333ea5c",
   "title": "Add a read command for the corporate-tax datos fiscales of an entity (aeat datos-fiscales)",
-  "state": "pending",
+  "state": "done",
   "category": "integrations",
   "type": "feature",
   "priority": "normal",
@@ -10,5 +10,10 @@
   "created": "2026-12-16",
   "notes": [
     "GET /wlpl/IIIC-DFIS/VisuSocDF25Net (VisuSocDF<yy>Net) after MdcAcceso answers 200 with an entity certificate and is read-only. It lists income imputed by third parties (SII and 347), the holder's own 190 and 390, and earlier 200s; it does not list what suppliers declared. Next: fetcher, parser of the imputed-income tables and a fixture with invented data."
+  ],
+  "closed": "2026-12-26",
+  "result": "Add a read command for the corporate-tax datos fiscales of an entity (aeat datos-fiscales)",
+  "evidence": [
+    "aeat datos-fiscales reads VisuSocDF<yy>Net, refuses a missing page or another holder's page, parses every titled table and saves the page with --out. Verified live for four ejercicios on 2026-12-26; 2026 answers 404 and is refused. Full suite green (3024 tests)."
   ]
 }

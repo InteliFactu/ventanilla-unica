@@ -13,6 +13,7 @@ import { aeatClaveContacto } from './commands/aeatClaveContacto'
 import { aeatComparecer } from './commands/aeatComparecer'
 import { aeatContacto } from './commands/aeatContacto'
 import { aeatCotejo } from './commands/aeatCotejo'
+import { aeatDatosFiscales } from './commands/aeatDatosFiscales'
 import { aeatDeclaraciones } from './commands/aeatDeclaraciones'
 import { aeatDeudas } from './commands/aeatDeudas'
 import { aeatDomicilio } from './commands/aeatDomicilio'
@@ -53,6 +54,7 @@ export const aeatCommands: readonly Command[] = [
   aeatComparecer,
   aeatContacto,
   aeatCotejo,
+  aeatDatosFiscales,
   aeatDeclaraciones,
   aeatDeudas,
   aeatDomicilio,

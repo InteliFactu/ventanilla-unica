@@ -15,6 +15,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `aeat datos-fiscales` reads the corporate-tax fiscal data of an entity for one
+  ejercicio: what customers declared (347 and SII), subsidies, and its own 190
+  and 390. `--out` saves the page.
 - `aeat presentar200` files a zero-result modelo 200 of 2025, ordinary or
   rectifying, from its `.200` file. It plans without `--confirmar si`.
 - `registradores notificaciones` lists the registries' notifications and
