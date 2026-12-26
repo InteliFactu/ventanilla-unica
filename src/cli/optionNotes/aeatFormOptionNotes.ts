@@ -29,6 +29,12 @@ export const aeatFormOptionNotes: Readonly<Record<string, string>> = {
   'aeat domicilio tipo-numero': 'kind of number, NUMERO by default',
   'aeat domicilio via':
     'street name; it must match only one street of the postcode',
+  'aeat inactividad calidad':
+    'capacity of who signs: Representante (default), Apoderado, Interesado or Sucesor',
+  'aeat inactividad fecha': 'date all the activities stopped, DD/MM/YYYY',
+  'aeat inactividad firmado': 'name of the representative who signs',
+  'aeat inactividad validar':
+    'si to fill the 036 and press Validar at the AEAT, filing nothing',
   'aeat informativa fichero': 'path of the BOE file of the return',
   'aeat informativa periodo': '0A for the year (default), 1T to 4T or 01 to 12',
   'aeat modelo111 actividades':
