@@ -4,9 +4,12 @@
   "title": "STA: \"Modificar\" contact data and the padrón certificates",
   "state": "blocked",
   "category": "future-ideas",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "low",
   "kind": "waiting",
+  "labels": [
+    "external-input"
+  ],
   "blocker": "The contact and padrón readers exist. The contact update and certificate controls have no verified request and response.",
   "unblock": "Provide a sanitized capture from the next required certificate download or separately authorized contact update.",
   "notes": [
@@ -17,6 +20,10 @@
     "    body) if ever needed, and the padrón page's certificate buttons",
     "    (`IMPRIMIR` `EPOB_VC_0010` individual, `EPOB_VC_0030` histórico, through",
     "    `/sta/docs/GetDocumentServlet`), which emit a document. Next: capture one",
-    "    certificate download when the owner needs one."
+    "    certificate download when the owner needs one.",
+    "2026-12-26: Resolve the recorded dependency before verifying the outcome: The contact and padrón readers exist. The contact update and certificate controls have no verified request and response."
+  ],
+  "done_when": [
+    "Record the dated reply or delivery and check that it satisfies the outstanding request before releasing dependent work."
   ]
 }

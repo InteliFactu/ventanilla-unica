@@ -4,13 +4,20 @@
   "title": "Verify modelo 111 debit, NRC dialog and filing receipt against authorized responses",
   "state": "blocked",
   "category": "testing",
-  "type": "untriaged",
+  "type": "test",
   "priority": "normal",
   "kind": "waiting",
+  "labels": [
+    "external-input"
+  ],
   "created": "2026-12-15",
   "blocker": "The remaining steps require a real payment and a signed filing.",
   "unblock": "Use redacted evidence from the next owner-authorized transaction.",
   "notes": [
-    "Live validation reached the AutoliquidacionesCuenta final summary and the OV17-M111 NRC panel. The debit result, signature dialog and receipt are synthetic fixtures only. Compare redacted responses from the next owner-authorized payment and filing with the fixtures. Do not initiate a payment or filing for this test."
+    "Live validation reached the AutoliquidacionesCuenta final summary and the OV17-M111 NRC panel. The debit result, signature dialog and receipt are synthetic fixtures only. Compare redacted responses from the next owner-authorized payment and filing with the fixtures. Do not initiate a payment or filing for this test.",
+    "2026-12-26: Resolve the recorded dependency before verifying the outcome: The remaining steps require a real payment and a signed filing."
+  ],
+  "done_when": [
+    "Record the dated reply or delivery and check that it satisfies the outstanding request before releasing dependent work."
   ]
 }

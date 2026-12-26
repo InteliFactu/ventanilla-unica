@@ -4,14 +4,21 @@
   "title": "`oargt fraccionar` (write, `--confirmar si`)",
   "state": "blocked",
   "category": "owner-requests",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
   "kind": "decision",
+  "labels": [
+    "decision-record"
+  ],
   "blocker": "The holder deferred requesting payment by instalments through OARGT.",
   "unblock": "Wait for the holder to decide to request an instalment plan, then capture the live form without submitting it.",
   "notes": [
     "fraccionamiento in ejecutiva (ordinance: up to 6 months from 100,01 to 600, no",
     "guarantee below 30.000). The owner wants it once he has a job; blocked until",
-    "then. Next step: capture the OARGT form when the first request is made."
+    "then. Next step: capture the OARGT form when the first request is made.",
+    "2026-12-26: Resolve the recorded dependency before verifying the outcome: The holder deferred requesting payment by instalments through OARGT."
+  ],
+  "done_when": [
+    "Record the chosen option, who approved it and which follow-up it enables."
   ]
 }

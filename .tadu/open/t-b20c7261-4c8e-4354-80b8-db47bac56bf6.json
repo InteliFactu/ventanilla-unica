@@ -7,8 +7,15 @@
   "type": "bug",
   "priority": "high",
   "kind": "task",
+  "labels": [
+    "regression-test"
+  ],
   "created": "2026-12-16",
   "notes": [
-    "2026-12-16: 'npx -y ventanilla-unica aeat domicilio --confirmar si' ran the npm 0.3.0 published 2026-09-26, which predates 83bde81 (2026-11-02, desktop-level onPresenvali echo). The 036 failed after 'Aceptar envío' with 'Se ha producido un error inesperado' and the CLI still printed executed:true, rc=0. The same flow from the repo source (jiti src/cli/main.ts) filed it. The npm 0.3.0 also lacks 'aeat contacto'. package.json is still 0.3.0, so nothing marks the published build as older. 'ventanilla-unica' is not on PATH and dist/ is not built, so npx is what agents reach for. Smallest step: put the repo build on PATH (pnpm build && pnpm link --global, or a wrapper running src/cli/main.ts), and bump + republish to npm only with owner approval."
+    "2026-12-16: 'npx -y ventanilla-unica aeat domicilio --confirmar si' ran the npm 0.3.0 published 2026-09-26, which predates 83bde81 (2026-11-02, desktop-level onPresenvali echo). The 036 failed after 'Aceptar envío' with 'Se ha producido un error inesperado' and the CLI still printed executed:true, rc=0. The same flow from the repo source (jiti src/cli/main.ts) filed it. The npm 0.3.0 also lacks 'aeat contacto'. package.json is still 0.3.0, so nothing marks the published build as older. 'ventanilla-unica' is not on PATH and dist/ is not built, so npx is what agents reach for. Smallest step: put the repo build on PATH (pnpm build && pnpm link --global, or a wrapper running src/cli/main.ts), and bump + republish to npm only with owner approval.",
+    "2026-12-26: Referenced changes present in local history: `83bde81`. Referenced in this checkout: `src/cli/main.ts`, `package.json`."
+  ],
+  "done_when": [
+    "Replay the reported case and a nearby working case. Record the corrected result and confirm the working case still passes."
   ]
 }

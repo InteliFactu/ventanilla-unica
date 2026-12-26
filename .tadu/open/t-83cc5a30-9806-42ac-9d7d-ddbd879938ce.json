@@ -4,15 +4,22 @@
   "title": "AEAT `carta-pago` and `domicilio`",
   "state": "blocked",
   "category": "testing",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
   "kind": "decision",
+  "labels": [
+    "decision-record"
+  ],
   "blocker": "The planned payment-letter and address flows have no verified post-signature response.",
   "unblock": "Provide redacted receipts from already completed procedures or authorize each intended live act separately.",
   "notes": [
     "ran live only in plan mode; the",
     "",
     "pages after the signature are inferred from the wiki flows and fail safe. Done",
-    "when each has one owner-authorised live run and its receipt parsed."
+    "when each has one owner-authorised live run and its receipt parsed.",
+    "2026-12-26: Verify the payment letter and address workflows separately, distinguishing read access from any submission."
+  ],
+  "done_when": [
+    "Record the chosen option, who approved it and which follow-up it enables."
   ]
 }

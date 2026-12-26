@@ -4,9 +4,12 @@
   "title": "dgt: `dgt domicilio` (CDI change of address), plan only so far",
   "state": "blocked",
   "category": "integrations",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "bug",
+  "priority": "normal",
   "kind": "waiting",
+  "labels": [
+    "external-input"
+  ],
   "blocker": "The address command remains plan-only. The owner deferred the change and the logged-in lookup and final write payload are unverified.",
   "unblock": "Choose the intended address and supply a redacted read-only lookup capture before implementing the write.",
   "notes": [
@@ -20,6 +23,10 @@
     "`service_cond.jsp` plus the `service_rele.jsp` call, from the logged-in page's",
     "inline JS; then submit with the `token-tramite-cond` cookie (16 random chars",
     "set by JS, 5 s expiry) behind `--confirmar si`, once the owner chooses a new",
-    "domicile (deferred 2026-10-11)."
+    "domicile (deferred 2026-10-11).",
+    "2026-12-26: Review related change `f910a5e` against the remaining acceptance criteria."
+  ],
+  "done_when": [
+    "Record the dated reply or delivery and check that it satisfies the outstanding request before releasing dependent work."
   ]
 }

@@ -4,9 +4,12 @@
   "title": "Read Rayuela message attachments without changing read status",
   "state": "blocked",
   "category": "future-ideas",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "bug",
+  "priority": "low",
   "kind": "waiting",
+  "labels": [
+    "external-input"
+  ],
   "related": [
     "t-7588aabf-ac22-401b-947a-3eff0eea7d17",
     "t-c49d3582-dbdc-445f-a7f8-664bd912ff39"
@@ -22,6 +25,10 @@
     "    step: capture the grades menu entry for one child during an evaluation",
     "    period. Flow notes: `~/p/wiki/brain/topics/rayuela-headless.md`.",
     "2026-11-27: The CLI now reads verified numbered pages and current or historical grades. The live attachment flow and the previously noted empty timetable, teachers and inbox layouts remain unverified.",
-    "2026-11-27: Checked all three inbox pages and the complete sent tray with a transport that refused message detail and download endpoints. The 443 inbox rows flagged 119 messages with attachments. None of those pages exposed a DOCADJMEN or X_FICMENUSU identifier, download locator, or attachment handler. The sent tray contained three rows and no attachments."
+    "2026-11-27: Checked all three inbox pages and the complete sent tray with a transport that refused message detail and download endpoints. The 443 inbox rows flagged 119 messages with attachments. None of those pages exposed a DOCADJMEN or X_FICMENUSU identifier, download locator, or attachment handler. The sent tray contained three rows and no attachments.",
+    "2026-12-26: Cross-check the original evidence for `PrincipalPPL.jsp`, `idPPL=DOCADJMEN`, `EnviarFichero.jsp`."
+  ],
+  "done_when": [
+    "Record the dated reply or delivery and check that it satisfies the outstanding request before releasing dependent work."
   ]
 }

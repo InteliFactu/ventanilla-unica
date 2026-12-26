@@ -4,8 +4,12 @@
   "title": "TGSS `aplazamiento` and `adjuntar` refuse `--confirmar si`",
   "state": "blocked",
   "category": "blocked-tasks",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "regression-test"
+  ],
   "blocker": "The optimized signing flow is tested locally. The TGSS portal still constructs the CEUS attachment and deferral signing requests in the browser.",
   "unblock": "Capture a sanitized CEUS request flow within an authorized session. Capture the deferral submit requests only when the holder authorizes a specific filing.",
   "notes": [
@@ -23,6 +27,10 @@
     "the CEUS bodies, then port; the deferral bodies need the next real deferral",
     "the owner authorises.",
     "2026-12-08: the descriptions at src/cli/commands/tgssAplazamiento.ts:10 and tgssAdjuntar.ts:10 still end with '--confirmar si to submit' although confirmation always throws (requestDeferral.ts:21-24, attachToExpediente.ts:23-26); README.md:144-145 says 'Plan only for now'. Until the submit exists, reword both descriptions to plan only, as tgssDomicilio.ts:10 does.",
-    "The descriptions of aplazamiento and adjuntar now say they only plan. Sending still needs captures."
+    "The descriptions of aplazamiento and adjuntar now say they only plan. Sending still needs captures.",
+    "2026-12-26: Referenced in this checkout: `src/cli/commands/tgssAplazamiento.ts`, `src/cli/commands/tgssAdjuntar.ts`, `src/tgss/deferral/requestDeferral.ts`."
+  ],
+  "done_when": [
+    "Replay the reported case and a nearby working case. Record the corrected result and confirm the working case still passes."
   ]
 }

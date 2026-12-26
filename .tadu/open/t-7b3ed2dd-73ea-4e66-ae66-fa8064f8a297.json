@@ -7,6 +7,9 @@
   "type": "feature",
   "priority": "normal",
   "kind": "waiting",
+  "labels": [
+    "external-input"
+  ],
   "started": "2026-11-27",
   "assignees": [
     "agent:codex"
@@ -59,6 +62,10 @@
     "and `www.sexpe.es` did not answer on 2026-10-11.",
     "Seven synthetic parser and CLI tests passed. Verified the parser against a sealed archived SNE response while emitting only a pass flag.",
     "2026-11-27: The official Mi Carpeta Ciudadana employment lookup returned validated current and historical registration responses using the authorized personal certificate. The working read-only endpoints are GET /api/empleo and GET /api/empleo/fecha with fechaInscripcion. The native SEXPE report path still needs its own holder-completed SNE CAPTCHA. Source: https://masinformacioncarpeta.carpetaciudadana.gob.es/infocc/masInformacion/mis-datos.",
-    "The built carpeta demanda-empleo command passed both the current lookup and an explicit past-date lookup, returning the validated registration status and local registration date through the official service. It only returns the registration fields."
+    "The built carpeta demanda-empleo command passed both the current lookup and an explicit past-date lookup, returning the validated registration status and local registration date through the official service. It only returns the registration fields.",
+    "2026-12-26: Possible starting point in the checkout: `src/sexpe/parsers/parseSexpeDemandStatus.ts`."
+  ],
+  "done_when": [
+    "Record the dated reply or delivery and check that it satisfies the outstanding request before releasing dependent work."
   ]
 }

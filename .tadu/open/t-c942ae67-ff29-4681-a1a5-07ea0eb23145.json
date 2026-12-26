@@ -4,9 +4,12 @@
   "title": "**Garantía Juvenil inscription: steps 4 and 5 sub-flows and the SMS",
   "state": "blocked",
   "category": "blocked-tasks",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
   "kind": "waiting",
+  "labels": [
+    "external-input"
+  ],
   "blocker": "The step-4/5 add-row requests and final SMS response lack a complete redacted fixture. Only the manual completion is evidenced.",
   "unblock": "Provide sanitized sub-flow forms, intermediate replies and the successful receipt from an authorized filing before automating the remaining steps.",
   "notes": [
@@ -28,6 +31,10 @@
     "lands on `solicitudFinalizada.action` (\"Solicitud en estado Finalizado\"),",
     "which the status reader reports as unknown. Next: drive the two sub-flows from",
     "`--respuestas`, sign with the PIN file, parse the acuse, and read the",
-    "finalizada page as pending."
+    "finalizada page as pending.",
+    "2026-12-26: Referenced changes present in local history: `a856df6`. Resolve the recorded dependency before verifying the outcome: The step-4/5 add-row requests and final SMS response lack a complete redacted fixture. Only the manual completion is evidenced."
+  ],
+  "done_when": [
+    "Record the dated reply or delivery and check that it satisfies the outstanding request before releasing dependent work."
   ]
 }

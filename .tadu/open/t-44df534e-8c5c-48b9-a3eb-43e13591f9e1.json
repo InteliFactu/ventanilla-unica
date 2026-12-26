@@ -7,6 +7,9 @@
   "type": "feature",
   "priority": "normal",
   "kind": "waiting",
+  "labels": [
+    "external-input"
+  ],
   "started": "2026-11-27",
   "assignees": [
     "agent:codex"
@@ -22,6 +25,10 @@
     "    address change at AEAT/DEHU/Carpeta on 2026-10-11 (it fixes where a future",
     "    self-employment counts as located for an aid); build it plan-only when",
     "    that is decided.",
-    "Carpeta avisos lists group channels and lead times. Carpeta activar-avisos verifies the current configuration and produces a plan that preserves unrelated settings; confirmation is refused before login. The public frontend replaces all groups and provides no observed concurrency protection."
+    "Carpeta avisos lists group channels and lead times. Carpeta activar-avisos verifies the current configuration and produces a plan that preserves unrelated settings; confirmation is refused before login. The public frontend replaces all groups and provides no observed concurrency protection.",
+    "2026-12-26: Possible starting point in the checkout: `src/carpeta/alerts/planAlertGroups.test.ts`."
+  ],
+  "done_when": [
+    "Record the dated reply or delivery and check that it satisfies the outstanding request before releasing dependent work."
   ]
 }

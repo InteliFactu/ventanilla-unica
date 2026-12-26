@@ -4,11 +4,18 @@
   "title": "Verify caceres certificado-padron live: the issuing POST to GetDocumentServlet is derived from the page script",
   "state": "pending",
   "category": "general",
-  "type": "task",
+  "type": "chore",
   "priority": "normal",
   "kind": "decision",
+  "labels": [
+    "decision-record"
+  ],
   "created": "2026-12-13",
   "notes": [
-    "Plan runs verified 2026-12-13 for one holder (individual, historico, colectivo). The confirmed request was never sent. Smallest next step: owner approves one run of 'caceres certificado-padron --tipo individual --confirmar si --out d'; adjust fetchStaPadronCertificate if GetDocumentServlet answers anything but a PDF. A second holder is blocked by the sede contact-data gate (needs caceres datos-contacto --confirmar si)."
+    "Plan runs verified 2026-12-13 for one holder (individual, historico, colectivo). The confirmed request was never sent. Smallest next step: owner approves one run of 'caceres certificado-padron --tipo individual --confirmar si --out d'; adjust fetchStaPadronCertificate if GetDocumentServlet answers anything but a PDF. A second holder is blocked by the sede contact-data gate (needs caceres datos-contacto --confirmar si).",
+    "2026-12-26: Possible starting point in the checkout: `src/cli/commands/caceresCertificadoPadron.ts`."
+  ],
+  "done_when": [
+    "Record the chosen option, who approved it and which follow-up it enables."
   ]
 }

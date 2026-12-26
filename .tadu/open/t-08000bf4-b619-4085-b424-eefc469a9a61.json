@@ -4,9 +4,12 @@
   "title": "**morosos: `experian acceso` and `equifax acceso` for the debtor files",
   "state": "blocked",
   "category": "integrations",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
   "kind": "decision",
+  "labels": [
+    "decision-record"
+  ],
   "blocker": "The credit-file workflows require holder-specific account access and MFA, and their access request files an external act.",
   "unblock": "Identify the holder and provider, then authorize the precise access request or provide a redacted earlier run for implementation.",
   "notes": [
@@ -39,6 +42,10 @@
     "    otherwise.",
     "2026-12-16: branch bot/00caabc2 (a30ff407e4) retired unmerged; it is in ~/Backups/git-archive-2026-12-16/ventanilla-unica.bundle. Reusable: the Okta factor type, the e-mail factor selector and the credentials reader, with tests. Before reusing the rest: keep tokens out of any output, accept a factor given as an object or as an array, drop its changes to the shared HTTP client, and build the acceso request and PDF download themselves, which are missing.",
     "2026-12-17: a tested Experian login (password and mailed code, stops at the Okta token) exists on branch bot/00caabc2-morosos-experian-acceso-and-equi-revision, commit a8f87b5, kept in the owner's 2026-12-16 git archive of the mini as ventanilla-unica.bundle. It predates the history rewrite: copy the files under src, never push the branch. The portal session, the BADEXCUG request and Equifax were not started.",
-    "2026-12-24 Experian portal, dispute flow: Inicio > BADEXCUG. 'Otros Derechos' offers Limitación, but its form (/limitacion/LIMITACIÓN/BADEXCUG/TITULAR) only lists open expedientes, so with none it cannot be filed. Rectificación (/holder/rco-request/BADEXCUG/RECTIFICACIÓN): Para mí mismo > Siguiente > tick the operation > Siguiente > one attachment (.pdf .png .jpg .jpeg, no text field) > Enviar > Finalizar. The final step failed three times on 2026-12-24 with 'error de comunicaciones, Vuelva a intentarlo mas tarde'. Success must be read in Mis Solicitudes, not from the click."
+    "2026-12-24 Experian portal, dispute flow: Inicio > BADEXCUG. 'Otros Derechos' offers Limitación, but its form (/limitacion/LIMITACIÓN/BADEXCUG/TITULAR) only lists open expedientes, so with none it cannot be filed. Rectificación (/holder/rco-request/BADEXCUG/RECTIFICACIÓN): Para mí mismo > Siguiente > tick the operation > Siguiente > one attachment (.pdf .png .jpg .jpeg, no text field) > Enviar > Finalizar. The final step failed three times on 2026-12-24 with 'error de comunicaciones, Vuelva a intentarlo mas tarde'. Success must be read in Mis Solicitudes, not from the click.",
+    "2026-12-26: Resolve the recorded dependency before verifying the outcome: The credit-file workflows require holder-specific account access and MFA, and their access request files an external act."
+  ],
+  "done_when": [
+    "Record the chosen option, who approved it and which follow-up it enables."
   ]
 }

@@ -7,6 +7,9 @@
   "type": "feature",
   "priority": "normal",
   "kind": "waiting",
+  "labels": [
+    "external-input"
+  ],
   "started": "2026-11-27",
   "assignees": [
     "agent:codex"
@@ -28,6 +31,10 @@
     "register merely to obtain a trace. 2026-11-04 live acceptance: the",
     "owner-approved padrón alta of [redacted] registered successfully, all three PDFs on the justificante, `caceres registros`",
     "lists it. Still open: procedure fields beyond Asunto.",
-    "2026-11-27: Compared the public municipal catalogue detail pages for padrón, personal data changes and the general form with the authenticated Relec route. The public pages did not expose the form controls. The caceres procedimiento result now includes editableFields, selected by the same predicate used by caceres tramite --campos. Synthetic CLI coverage proves that hidden fields and Asunto are excluded and the reader stops after opening the form."
+    "2026-11-27: Compared the public municipal catalogue detail pages for padrón, personal data changes and the general form with the authenticated Relec route. The public pages did not expose the form controls. The caceres procedimiento result now includes editableFields, selected by the same predicate used by caceres tramite --campos. Synthetic CLI coverage proves that hidden fields and Asunto are excluded and the reader stops after opening the form.",
+    "2026-12-26: Cross-check the original evidence for `caceres tramite`, `TramitaSign`, `TramitaJustif`."
+  ],
+  "done_when": [
+    "Record the dated reply or delivery and check that it satisfies the outstanding request before releasing dependent work."
   ]
 }

@@ -4,9 +4,12 @@
   "title": "`aeat aportar` act and receipt unverified",
   "state": "blocked",
   "category": "testing",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
   "kind": "decision",
+  "labels": [
+    "decision-record"
+  ],
   "blocker": "The filing flow has local coverage and the portal reached the signature preview. A confirmed filing response has not been preserved.",
   "unblock": "Provide an existing redacted receipt or authorize one needed response to a specific notification CSV.",
   "notes": [
@@ -18,6 +21,10 @@
     "sent, so `parseFilingReceipt` is lenient and the receipt page is always saved",
     "with `--out`. Smallest next step: after the first real filing, rewrite the",
     "receipt fixture from the saved page and tighten the parser. Files over 2 MiB",
-    "go in one request where the dialog would chunk; also unverified."
+    "go in one request where the dialog would chunk; also unverified.",
+    "2026-12-26: Resolve the recorded dependency before verifying the outcome: The filing flow has local coverage and the portal reached the signature preview. A confirmed filing response has not been preserved."
+  ],
+  "done_when": [
+    "Record the chosen option, who approved it and which follow-up it enables."
   ]
 }

@@ -4,9 +4,12 @@
   "title": "**`reg presentar`, the first `signAutoScript` consumer, never ran",
   "state": "blocked",
   "category": "integrations",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
   "kind": "decision",
+  "labels": [
+    "decision-record"
+  ],
   "blocker": "The REG general-registry submission is implemented from the frontend and tested locally. No real confirmed receipt has been obtained.",
   "unblock": "Authorize one needed filing in the holder's own name and retain its receipt and redacted response structure.",
   "notes": [
@@ -20,6 +23,10 @@
     "AutoScript requires, are unverified. Scope: own name only (no representation),",
     "Spanish address, PDFs only. ROLECE, NIC, TGSS and Caceres keep their",
     "live-verified hand-copied calls on purpose. Next: the first owner-authorised",
-    "REG filing confirms it; save its receipt."
+    "REG filing confirms it; save its receipt.",
+    "2026-12-26: Resolve the recorded dependency before verifying the outcome: The REG general-registry submission is implemented from the frontend and tested locally. No real confirmed receipt has been obtained."
+  ],
+  "done_when": [
+    "Record the chosen option, who approved it and which follow-up it enables."
   ]
 }

@@ -4,15 +4,22 @@
   "title": "AEAT avisos channels write",
   "state": "blocked",
   "category": "integrations",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
   "kind": "waiting",
+  "labels": [
+    "external-input"
+  ],
   "blocker": "The contact reader exists. The portal save request and independent readback for notice channel changes are unavailable.",
   "unblock": "Capture the save request and readback on the next owner-authorized channel update.",
   "notes": [
     "`aeat contacto` reads the mobile and",
     "",
     "    e-mail of `TOAG-JDIT` (MDAPL); the modification form behind it is not",
-    "    mapped. Map it when a holder's channels need changing."
+    "    mapped. Map it when a holder's channels need changing.",
+    "2026-12-26: Resolve the recorded dependency before verifying the outcome: The contact reader exists. The portal save request and independent readback for notice channel changes are unavailable."
+  ],
+  "done_when": [
+    "Record the dated reply or delivery and check that it satisfies the outstanding request before releasing dependent work."
   ]
 }

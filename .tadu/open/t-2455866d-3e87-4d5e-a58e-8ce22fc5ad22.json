@@ -7,6 +7,9 @@
   "type": "bug",
   "priority": "normal",
   "kind": "waiting",
+  "labels": [
+    "external-input"
+  ],
   "blocker": "Only the empty TEA case list is evidenced. A non-empty case list and its detail response are unavailable.",
   "unblock": "Provide sanitized list and detail captures from a holder with an open claim.",
   "notes": [
@@ -15,6 +18,10 @@
     "    expedientes\" page has been seen live. Next step: capture the page of a",
     "    holder with an open reclamación and map its rows and detail.",
     "Authorized live read in November found no cases for seven accessible holders and one explicit authorization refusal. No populated list sample was available.",
-    "The official Mis expedientes route redirected an anonymous request to the AEAT certificate identification error, which rendered with HTTP 200. The built reader reproduced and reported the identification error separately. It now checks the HTTP status and final endpoint before reading holder or case markup. This still leaves the populated list and detail to verify. Sources: https://sede.tea.hacienda.gob.es/TEA/reclamaciones.html and https://sede.agenciatributaria.gob.es/Sede/errores/erro4033.html"
+    "The official Mis expedientes route redirected an anonymous request to the AEAT certificate identification error, which rendered with HTTP 200. The built reader reproduced and reported the identification error separately. It now checks the HTTP status and final endpoint before reading holder or case markup. This still leaves the populated list and detail to verify. Sources: https://sede.tea.hacienda.gob.es/TEA/reclamaciones.html and https://sede.agenciatributaria.gob.es/Sede/errores/erro4033.html",
+    "2026-12-26: Resolve the recorded dependency before verifying the outcome: Only the empty TEA case list is evidenced. A non-empty case list and its detail response are unavailable."
+  ],
+  "done_when": [
+    "Record the dated reply or delivery and check that it satisfies the outstanding request before releasing dependent work."
   ]
 }

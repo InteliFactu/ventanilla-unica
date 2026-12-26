@@ -7,6 +7,9 @@
   "type": "test",
   "priority": "low",
   "kind": "waiting",
+  "labels": [
+    "external-input"
+  ],
   "created": "2026-11-27",
   "related": [
     "t-bb7ff1a3-d0e0-4524-a195-fd00929611db"
@@ -14,7 +17,8 @@
   "blocker": "No populated live table was present for either section in the two authorized pupil views.",
   "unblock": "Provide a redacted populated table from each section or verify when the portal shows entries.",
   "notes": [
-    "Both authorized pupils returned the explicit No existen datos layout for Trabajos and Conductas contrarias. The CLI reads their live menu entries and rejects an unrecognized table."
+    "Both authorized pupils returned the explicit No existen datos layout for Trabajos and Conductas contrarias. The CLI reads their live menu entries and rejects an unrecognized table.",
+    "2026-12-26: Resolve the recorded dependency before verifying the outcome: No populated live table was present for either section in the two authorized pupil views."
   ],
   "done_when": [
     "A sanitized populated response for each section verifies that displayed rows and headings are retained."

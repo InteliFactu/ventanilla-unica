@@ -7,6 +7,9 @@
   "type": "bug",
   "priority": "normal",
   "kind": "waiting",
+  "labels": [
+    "external-input"
+  ],
   "blocker": "The authorized retry was registered successfully. The original attachment error has not recurred and no response capture is available.",
   "unblock": "Capture a naturally recurring failed response privately before retrying the submission.",
   "notes": [
@@ -16,6 +19,10 @@
     "JSF markup, with a regression for the line break between \"registrada\" and the",
     "registry number. Next: retain a private capture if the persistence error",
     "recurs naturally; inspect it before another submission. Live identities and",
-    "registry identifiers stay in the holder's fiscal archive."
+    "registry identifiers stay in the holder's fiscal archive.",
+    "2026-12-26: Resolve the recorded dependency before verifying the outcome: The authorized retry was registered successfully. The original attachment error has not recurred and no response capture is available."
+  ],
+  "done_when": [
+    "Record the dated reply or delivery and check that it satisfies the outstanding request before releasing dependent work."
   ]
 }

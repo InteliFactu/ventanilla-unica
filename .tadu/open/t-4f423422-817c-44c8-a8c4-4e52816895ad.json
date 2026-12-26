@@ -4,9 +4,12 @@
   "title": "Re-propose to `awesome-spain`",
   "state": "blocked",
   "category": "integrations",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
   "kind": "waiting",
+  "labels": [
+    "external-input"
+  ],
   "blocker": "The original proposal remains closed. The repository still has no public stars or forks. npm shows download activity, while independent adoption and completion of the remaining plan-only write paths have yet to be verified.",
   "unblock": "Collect attributable third-party usage and acceptance evidence for the remaining plan-only write paths, then obtain approval to submit a new proposal.",
   "notes": [
@@ -16,6 +19,10 @@
     "paid closed product. He invited a new proposal once it has use and stars and",
     "the write side is closed. Unblock: a few months of use, then reopen with that",
     "evidence.",
-    "2026-11-27: The original maintainer response remains at https://github.com/GeiserX/awesome-spain/pull/45. GitHub shows zero stars and forks. The public npm downloads API records 48 downloads from 2026-10-28 through 2026-11-26. This aggregate does not identify users. The Writing table still lists seven commands with a plan-only case, including the represented general registry and social security or address workflows."
+    "2026-11-27: The original maintainer response remains at https://github.com/GeiserX/awesome-spain/pull/45. GitHub shows zero stars and forks. The public npm downloads API records 48 downloads from 2026-10-28 through 2026-11-26. This aggregate does not identify users. The Writing table still lists seven commands with a plan-only case, including the represented general registry and social security or address workflows.",
+    "2026-12-26: Check the last contact and outstanding deliverable before following up. A request alone does not establish receipt."
+  ],
+  "done_when": [
+    "Record the dated reply or delivery and check that it satisfies the outstanding request before releasing dependent work."
   ]
 }

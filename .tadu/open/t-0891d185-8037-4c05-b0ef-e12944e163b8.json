@@ -4,9 +4,12 @@
   "title": "Rayuela: `responder` accents, second fix not proven live",
   "state": "blocked",
   "category": "future-ideas",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "low",
   "kind": "waiting",
+  "labels": [
+    "external-input"
+  ],
   "blocker": "The charset=UTF-8 fix was disproven live on 2026-12-17. The payload is now ASCII-only JSON, covered by unit tests; no reply has been sent with it yet.",
   "unblock": "On the next separately authorized reply, read it back from the sent box and compare its accented text.",
   "notes": [
@@ -19,6 +22,10 @@
     "`rayuela mensajes --bandeja ENV` and check the accents, then decode entities",
     "in the list mapper.",
     "2026-12-17 13:29: the reply to Jorge Alcalá (sent-box id 325851388) arrived garbled again ('Tutor&Atilde;&shy;a') although charset=UTF-8 was sent; so did the earlier one to Míriam (321559145). Third occurrence. New fix: stringifyAsciiJson writes every non-ASCII character of paramsComponente as a \\uXXXX escape, body and subject included.",
-    "The duplicate guard compares the sent text with the sent box, so a garbled reply is not recognised as already sent: never re-run a confirmed reply without reading the sent box."
+    "The duplicate guard compares the sent text with the sent box, so a garbled reply is not recognised as already sent: never re-run a confirmed reply without reading the sent box.",
+    "2026-12-26: Resolve the recorded dependency before verifying the outcome: The charset=UTF-8 fix was disproven live on 2026-12-17. The payload is now ASCII-only JSON, covered by unit tests; no reply has been sent with it yet."
+  ],
+  "done_when": [
+    "Record the dated reply or delivery and check that it satisfies the outstanding request before releasing dependent work."
   ]
 }

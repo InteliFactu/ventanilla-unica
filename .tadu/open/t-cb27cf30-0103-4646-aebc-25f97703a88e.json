@@ -7,6 +7,9 @@
   "type": "bug",
   "priority": "normal",
   "kind": "waiting",
+  "labels": [
+    "external-input"
+  ],
   "started": "2026-11-27",
   "assignees": [
     "agent:codex"
@@ -21,6 +24,10 @@
     "    error interno en el Sistema\". Next: capture the portal's",
     "    existing-appointment page and report it (with its `gestioncita` link)",
     "    instead of failing.",
-    "2026-11-27: Read the official ADN1-JDIT Mis citas entry with three authorized personal certificates. Each HTTP 200 response identified its expected holder. Every page showed the past panel and lacked an upcoming panel or actions to cancel or change a booking. This did not yield an eligible booked-holder example. Reference: https://sede.agenciatributaria.gob.es/Sede/ayuda/consultas-informaticas/otros-servicios-ayuda-tecnica/citas.html."
+    "2026-11-27: Read the official ADN1-JDIT Mis citas entry with three authorized personal certificates. Each HTTP 200 response identified its expected holder. Every page showed the past panel and lacked an upcoming panel or actions to cancel or change a booking. This did not yield an eligible booked-holder example. Reference: https://sede.agenciatributaria.gob.es/Sede/ayuda/consultas-informaticas/otros-servicios-ayuda-tecnica/citas.html.",
+    "2026-12-26: Cross-check the original evidence for `aeat cita`, `procedimiento`, `gestioncita`."
+  ],
+  "done_when": [
+    "Record the dated reply or delivery and check that it satisfies the outstanding request before releasing dependent work."
   ]
 }

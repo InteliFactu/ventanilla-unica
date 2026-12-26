@@ -7,6 +7,9 @@
   "type": "feature",
   "priority": "normal",
   "kind": "task",
+  "labels": [
+    "implementation"
+  ],
   "created": "2026-12-24",
   "started": "2026-12-24",
   "assignees": [
@@ -17,7 +20,8 @@
     "Evidence: src/tools/calendar/verifiedCalendars.ts lists 2025 and 2026 only. The AEAT 2027 page exists (same address as the 2026 one in calendar2026.ts, with 2027 in place of 2026; read on 2026-12-24). It gives, for the fourth quarter of 2026: 111 and 115 from 1 to 20 January, direct debit until 15 January; 303 and 130 from 1 January to 1 February, direct debit until 27 January.",
     "Smallest next step: add src/tools/calendar/data/2027 with the quarterly VAT and withholding groups first, then the rest.",
     "Watch: the 2027 dates are not the 2026 ones moved by weekday. The monthly 111 for September 2027, for example, closes its direct debit on 14 October, so copy each row from the page.",
-    "calendar2027 holds the fourth quarter of 2026 for models 303, 130, 111 and 115, and cobertura in the answer says that is all it holds. Left: copy every other row from the 2027 public page of the AEAT, a read an unattended run may not make, then drop the coverage note."
+    "calendar2027 holds the fourth quarter of 2026 for models 303, 130, 111 and 115, and cobertura in the answer says that is all it holds. Left: copy every other row from the 2027 public page of the AEAT, a read an unattended run may not make, then drop the coverage note.",
+    "2026-12-26: Referenced in this checkout: `src/tools/calendar/verifiedCalendars.ts`, `src/tools/calendar/data/calendar2026.ts`."
   ],
   "done_when": [
     "calendario fiscal --ejercicio 2027 lists the deadlines of the same modelos as 2026, read from the AEAT 2027 calendar, and the test that expects 2027 to be refused uses another year."

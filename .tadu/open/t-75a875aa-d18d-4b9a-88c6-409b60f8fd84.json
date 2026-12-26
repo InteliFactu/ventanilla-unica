@@ -4,9 +4,12 @@
   "title": "Junta `carpeta-comparecer` and `carpeta-descargar`",
   "state": "blocked",
   "category": "testing",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
   "kind": "decision",
+  "labels": [
+    "decision-record"
+  ],
   "blocker": "Already-served download is evidenced. Confirmed comparison of a pending Junta notification and its readback remain unverified.",
   "unblock": "Identify the exact pending item and authorize formal access for its holder.",
   "notes": [
@@ -18,6 +21,10 @@
     "cert, <id>): `carpeta-descargar --out` saved a PDF identical",
     "byte for byte to the hand download (`acuse: null`), and `carpeta-comparecer`",
     "without confirm answered `accepted: 'already'`. Done when one owner-authorised",
-    "confirmed acceptance of a Pendiente row runs through the CLI."
+    "confirmed acceptance of a Pendiente row runs through the CLI.",
+    "2026-12-26: Resolve the recorded dependency before verifying the outcome: Already-served download is evidenced. Confirmed comparison of a pending Junta notification and its readback remain unverified."
+  ],
+  "done_when": [
+    "Record the chosen option, who approved it and which follow-up it enables."
   ]
 }

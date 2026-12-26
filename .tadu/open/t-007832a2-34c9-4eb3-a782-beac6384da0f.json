@@ -4,9 +4,12 @@
   "title": "`junta pagos` answers HTTP 500 for [redacted]",
   "state": "blocked",
   "category": "integrations",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
   "kind": "waiting",
+  "labels": [
+    "external-input"
+  ],
   "started": "2026-11-27",
   "assignees": [
     "agent:codex"
@@ -17,6 +20,10 @@
     "returns 500 with an empty body for that holder only, every year tried; the",
     "other five certificates answer. Still 500 on 2026-10-15 and 2026-10-16.",
     "Server-side; recheck later and, if it persists, try the search per sociedad in",
-    "the browser to see whether the sede itself fails there too."
+    "the browser to see whether the sede itself fails there too.",
+    "2026-12-26: Resolve the recorded dependency before verifying the outcome: The official 2026 MisPagos lookup still returned HTTP 500 after the holder login on 2026-11-27."
+  ],
+  "done_when": [
+    "Record the dated reply or delivery and check that it satisfies the outstanding request before releasing dependent work."
   ]
 }

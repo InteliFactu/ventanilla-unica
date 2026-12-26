@@ -4,8 +4,12 @@
   "title": "PLACSP `pregunta` refuses `--confirmar si`",
   "state": "blocked",
   "category": "blocked-tasks",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "regression-test"
+  ],
   "blocker": "The operator account existed in the last verified session. The current authenticated question form has not been captured.",
   "unblock": "Capture the current authenticated Nueva Pregunta form with an authorized operator session, independently of sending any question.",
   "notes": [
@@ -50,7 +54,11 @@
     "accepts the subsanación (the nota goes only to notasregistrales@), and make",
     "`registradores nota --confirmar si` hand the payment to the real Chrome",
     "(Orca's embedded browser failed the card payment twice).",
-    "The official operator guide documents the specific question cutoff in Solicitar Información. Nueva Pregunta opens the editor and the separate Enviar action creates a pending row. The read-only planner now labels the Article 138.3 calculation as an ordinary reference, with the tender-specific cutoff, the tender-document exception and the restricted urgent rule. The authenticated JSF form and a submitted-question receipt remain unverified."
+    "The official operator guide documents the specific question cutoff in Solicitar Información. Nueva Pregunta opens the editor and the separate Enviar action creates a pending row. The read-only planner now labels the Article 138.3 calculation as an ordinary reference, with the tender-specific cutoff, the tender-document exception and the restricted urgent rule. The authenticated JSF form and a submitted-question receipt remain unverified.",
+    "2026-12-26: Possible starting point in the checkout: `src/cli/commands/placspPregunta.test.ts`."
+  ],
+  "done_when": [
+    "Replay the reported case and a nearby working case. Record the corrected result and confirm the working case still passes."
   ],
   "links": [
     "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12902#a138",

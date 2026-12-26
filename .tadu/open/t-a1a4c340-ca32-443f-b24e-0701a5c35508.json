@@ -4,9 +4,12 @@
   "title": "registro: cuentas anuales and legalised books have no free read route",
   "state": "blocked",
   "category": "integrations",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
   "kind": "decision",
+  "labels": [
+    "decision-record"
+  ],
   "blocker": "The free plan checks availability of deposited accounts. Reading legalised books still needs an authorized paid order.",
   "unblock": "Choose the exact company and authorize its specific paid order after reviewing the quoted cost.",
   "notes": [
@@ -21,6 +24,10 @@
     "    `accountsDepositAvailable` from the tipos-informacion page (\"no tiene",
     "    depósito de cuentas disponibles\"), so whether accounts are deposited is",
     "    now a free read; legalised books still need the paid nota. Next: decide",
-    "    whether to buy one per SL."
+    "    whether to buy one per SL.",
+    "2026-12-26: Resolve the recorded dependency before verifying the outcome: The free plan checks availability of deposited accounts. Reading legalised books still needs an authorized paid order."
+  ],
+  "done_when": [
+    "Record the chosen option, who approved it and which follow-up it enables."
   ]
 }

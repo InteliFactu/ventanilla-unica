@@ -7,6 +7,9 @@
   "type": "test",
   "priority": "normal",
   "kind": "decision",
+  "labels": [
+    "decision-record"
+  ],
   "blocker": "Contact and address plans exist. There is no confirmed contact save receipt, and the current address payload and receipt have not been captured.",
   "unblock": "Authorize a needed change for its holder and capture its write and independent readback.",
   "notes": [
@@ -18,6 +21,10 @@
     "page (the command re-reads it and fails otherwise). `domicilio` refuses",
     "`--confirmar si`: capture the `ACC_GUARDAR_DOMICILIO` answer (it may chain a",
     "locality lookup, `urlCodPostal` `AC_CARGA_LOCALIDADES`) on an owner-authorised",
-    "change. Done when each has one live confirmed run."
+    "change. Done when each has one live confirmed run.",
+    "2026-12-26: Resolve the recorded dependency before verifying the outcome: Contact and address plans exist. There is no confirmed contact save receipt, and the current address payload and receipt have not been captured."
+  ],
+  "done_when": [
+    "Record the chosen option, who approved it and which follow-up it enables."
   ]
 }

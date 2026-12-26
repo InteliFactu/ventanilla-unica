@@ -4,9 +4,12 @@
   "title": "Cáceres general registry: `caceres instancia` files nothing yet",
   "state": "blocked",
   "category": "integrations",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
   "kind": "waiting",
+  "labels": [
+    "external-input"
+  ],
   "blocker": "The own-name catalogue route exists. The represented general-registry submission and its fixed-row payload still lack a verified capture.",
   "unblock": "Provide a redacted represented filing response or authorize one required represented filing to capture its request and receipt.",
   "notes": [
@@ -22,6 +25,10 @@
     "`DinVarANNOT_TEXT_EXTRACT`. The own-name catalogue pipeline is now available",
     "through `caceres tramite`; this command still refuses confirmation and its",
     "representation path remains unverified. Next: capture a separately",
-    "owner-authorized represented filing before extending `caceres instancia`."
+    "owner-authorized represented filing before extending `caceres instancia`.",
+    "2026-12-26: Possible starting point in the checkout: `src/cli/commands/caceresInstancia.test.ts`."
+  ],
+  "done_when": [
+    "Record the dated reply or delivery and check that it satisfies the outstanding request before releasing dependent work."
   ]
 }
