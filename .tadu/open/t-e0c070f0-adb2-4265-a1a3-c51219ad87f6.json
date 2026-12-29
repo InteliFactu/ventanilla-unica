@@ -21,7 +21,8 @@
     "Also capture the DGT page Mis vehiculos of a holder without vehicles: dgt vehiculos fails on a page without its table because that wording is unknown.",
     "The 036 page 13 limit of 12 sucesores in deregistrationProblems.ts has no source: capture the form with the largest list it accepts, or cite an AEAT document.",
     "Also capture the presentation answer of a filed 036 (domicilio, baja or actividades): saveFiledM036 looks for a CSV=<16 characters> link in it and no fixture shows that link.",
-    "2026-12-26: Referenced in this checkout: `src/aeat/selfAssessmentDraft/fetchers/identifyCensusHolder.ts`, `src/aeat/powers/acceptance/fetchers/postPowerSignature.ts`, `src/aeat/deregistration/validators/deregistrationProblems.ts`."
+    "2026-12-26: Referenced in this checkout: `src/aeat/selfAssessmentDraft/fetchers/identifyCensusHolder.ts`, `src/aeat/powers/acceptance/fetchers/postPowerSignature.ts`, `src/aeat/deregistration/validators/deregistrationProblems.ts`.",
+    "2026-12-30: aeat informativas also lacks the captured no-results answer. On 2026-12-29 the search for modelos 232 and 349 answered without its list (HTTP 200) for holders with probably no such filing, and for modelo 390 with HTTP 299 (the 390 is listed by aeat declaraciones instead). Next: capture the page, recognise the no-results text, and make the 390 error point to aeat declaraciones."
   ],
   "done_when": [
     "Revisit only when the recorded trigger occurs. Document the outcome or the explicit decision to retire this request."
