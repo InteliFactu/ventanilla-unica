@@ -24,5 +24,5 @@ export const fetchProsaAction = async (
       [`SPM.ACC.${action}`]: action,
     },
   })
-  return readProsaPayload(response.text)
+  return readProsaPayload(response)
 }

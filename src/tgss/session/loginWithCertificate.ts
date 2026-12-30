@@ -17,7 +17,7 @@ export const loginWithCertificate = async (
   const prosaHost = 'sp.seg-social.es'
   const entry = await client.request(tgssUrls.loginEntry(app))
   const landed = await walkSamlChain(client, entry)
-  const payload = readProsaPayload(landed.text)
+  const payload = readProsaPayload(landed)
   const sessionId = client.cookie(prosaHost, 'JSESSIONID_endPoint')
   if (!sessionId)
     throw new Error('TGSS: no JSESSIONID_endPoint cookie after login')

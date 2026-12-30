@@ -37,7 +37,7 @@ export const driveProsaEmission = async (
     method: 'POST',
     form: entryFields,
   })
-  let payload = readProsaPayload(entryResponse.text)
+  let payload = readProsaPayload(entryResponse)
   if (!readXmlField(payload.xml, 'tipoEjecucion'))
     return {
       issued: false,
@@ -51,7 +51,7 @@ export const driveProsaEmission = async (
       [`SPM.ACC.${action}`]: action,
     }
     const response = await client.request(url, { method: 'POST', form: fields })
-    payload = readProsaPayload(response.text)
+    payload = readProsaPayload(response)
     if (action === 'IMPRIMIR') break
   }
   const [refusal] = readXmlErrorMessages(payload.xml)
