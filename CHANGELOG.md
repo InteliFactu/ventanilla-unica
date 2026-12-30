@@ -237,6 +237,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- The Seguridad Social readers enter again, up to three times, when its identity
+  provider answers the login with an HTTP 400, which it does at random.
 - `junta notificaciones` and `caceres notificaciones` list a notification the
   sede repeats only once, and count it once as pending also when the holder has
   it both as interested party and as representative.

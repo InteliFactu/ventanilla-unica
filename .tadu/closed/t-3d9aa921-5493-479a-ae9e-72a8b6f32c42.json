@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-3d9aa921-5493-479a-ae9e-72a8b6f32c42",
   "title": "tgss deuda: 'no Prosa ticket or XML payload' again on 2026-12-30; the error does not say what the portal answered",
-  "state": "pending",
+  "state": "done",
   "category": "integrations",
   "type": "bug",
   "priority": "normal",
@@ -11,5 +11,10 @@
   "notes": [
     "2026-12-30: three runs of 'tgss deuda --tipo total' with a natural-person certificate failed between about 03:00 and 05:38 with this error, exit without output. 'dehu' worked with the same certificate. It is the server-side failure noted in the task closed on 2026-12-22, but here a second and third run did not help, so the portal may be in night maintenance. Reproduce: run the same command. Smallest next step: make readProsaPayload name the HTTP status, the URL path without its query and the page title, then run it once in office hours.",
     "2026-12-30: the error now names the HTTP status, host, path without query or session id, and page title (src/http/describeResponse.ts). Built. Next: repeat the reading in office hours and act on what the message says."
+  ],
+  "closed": "2026-12-30",
+  "result": "tgss deuda: 'no Prosa ticket or XML payload' again on 2026-12-30; the error does not say what the portal answered",
+  "evidence": [
+    "2026-12-30: idp.seg-social.es/PGIS/Login answered HTTP 400 to 2 of 24 identical first SAML posts, before the certificate step; entering again with the same session worked. landOnProsa enters up to three times (landOnProsa.test.ts); the debt report was read live at 08:06."
   ]
 }
